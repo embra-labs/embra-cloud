@@ -1,6 +1,6 @@
 # Embra
 
-> Hosting app và PostgreSQL cho developer và team nhỏ tại Việt Nam, hướng tới build, deploy và theo dõi app trong cùng một project. Cập nhật 05/11/2026: beta trả phí, nhận app production trong giới hạn từng gói; tự đăng ký được: đăng nhập console bằng GitHub (tài khoản từ 30 ngày tuổi) là có workspace dùng thử miễn phí 14 ngày (tài khoản mới). Giá theo usage: phí tài khoản 49.000đ, mỗi database production 79.000đ, RAM 260.000đ mỗi GiB dùng thật.
+> Hosting app và PostgreSQL cho developer và team nhỏ tại Việt Nam, hướng tới build, deploy và theo dõi app trong cùng một project. Cập nhật 08/12/2026: beta trả phí, nhận app production trong giới hạn từng gói; tự đăng ký được: đăng nhập console bằng GitHub (tài khoản từ 30 ngày tuổi) là có workspace dùng thử miễn phí 14 ngày (tài khoản mới). Giá theo usage: phí tài khoản 49.000đ, mỗi database production 79.000đ, RAM 260.000đ mỗi GiB dùng thật.
 
 ## Tình huống phù hợp
 
@@ -23,7 +23,7 @@ VND mỗi tháng, nạp trước bằng VietQR (tối thiểu 100.000đ), hết 
 
 ## Tính năng và mức sẵn sàng
 
-- Đã có trong beta (cập nhật 05/11/2026): deploy từ GitHub qua dashboard, Embra tự build từ source; PostgreSQL riêng; review migration; backup liên tục và restore theo thời điểm; worker, cron và bucket lưu file theo gói; domain riêng + HTTPS; log/metrics; CLI và MCP (`embra mcp`: agent build, tạo plan, chạy thử migration và đọc log; không duyệt, xoá, export hay restore; production chờ owner duyệt); export tự phục vụ trên dashboard (Cài đặt → Export). Đăng ký tự phục vụ: đăng nhập console bằng GitHub (tài khoản từ 30 ngày tuổi) là có workspace dùng thử miễn phí 7 ngày.
+- Đã có trong beta (cập nhật 05/11/2026): deploy từ GitHub qua dashboard, Embra tự build từ source; PostgreSQL riêng; review migration; backup liên tục và restore theo thời điểm; worker, cron và bucket lưu file theo gói; domain riêng + HTTPS; log/metrics; CLI và MCP (`embra mcp`: agent build, tạo plan, chạy thử migration và đọc log; không duyệt, xoá, export hay restore; production chờ owner duyệt); export tự phục vụ trên dashboard (Cài đặt → Export). Đăng ký tự phục vụ: đăng nhập console bằng GitHub (tài khoản từ 30 ngày tuổi) là có workspace dùng thử miễn phí 14 ngày.
 - Chưa có: queue, auth, email, realtime (roadmap).
 - Beta tập trung vào frontend, Node.js / Next.js và PostgreSQL.
 - Màn hình demo trên trang chủ là minh hoạ, không phải giao diện phát hành. Không suy tính năng từ demo.
@@ -43,7 +43,7 @@ VND mỗi tháng, nạp trước bằng VietQR (tối thiểu 100.000đ), hết 
 
 ## Bắt đầu và giới hạn
 
-Người dùng tự đăng nhập console (https://console.embra.cloud/) bằng GitHub; workspace dùng thử 14 ngày được tạo ngay, nạp tiền bằng VietQR khi muốn giữ app. Backup PostgreSQL có bản sao ngoài máy chủ, trên object storage tại Hà Nội.
+Người dùng tự đăng nhập console (https://console.embra.cloud/) bằng GitHub; workspace dùng thử 14 ngày được tạo ngay, hết dùng thử thì workspace chạy tiếp và tính theo usage, trừ vào số dư nạp bằng VietQR. Backup PostgreSQL có bản sao ngoài máy chủ, trên object storage tại Hà Nội.
 
 Giá: xem mục Bảng giá. Máy chủ đặt tại TP.HCM, Việt Nam. Vị trí xử lý dữ liệu của từng dịch vụ và bên tích hợp được công bố theo phạm vi cung cấp. Kết quả lab không phải SLA hoặc cam kết phục hồi không mất dữ liệu; restore mốc cũ có thể bỏ các lần ghi sau mốc đó.
 
