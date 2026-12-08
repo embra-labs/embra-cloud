@@ -1,22 +1,25 @@
 # Embra
 
-> Hosting app và PostgreSQL cho developer và team nhỏ tại Việt Nam, hướng tới build, deploy và theo dõi app trong cùng một project. Cập nhật 05/11/2026: beta trả phí, nhận app production trong giới hạn từng gói; tự đăng ký được: đăng nhập console bằng GitHub (tài khoản từ 30 ngày tuổi) là có workspace dùng thử miễn phí 7 ngày. Giá từ 249.000đ mỗi tháng cho cả workspace (gói pool).
+> Hosting app và PostgreSQL cho developer và team nhỏ tại Việt Nam, hướng tới build, deploy và theo dõi app trong cùng một project. Cập nhật 05/11/2026: beta trả phí, nhận app production trong giới hạn từng gói; tự đăng ký được: đăng nhập console bằng GitHub (tài khoản từ 30 ngày tuổi) là có workspace dùng thử miễn phí 14 ngày (tài khoản mới). Giá theo usage: phí tài khoản 49.000đ, mỗi database production 79.000đ, RAM 260.000đ mỗi GiB dùng thật.
 
 ## Tình huống phù hợp
 
 Bạn đang xây website, web app hoặc API; người viết code cũng là người cấu hình server và deploy. Embra hướng tới việc giảm phần vận hành bạn phải tự nối giữa app và database. Có thể bắt đầu từ frontend rồi thêm backend. Beta nhận app production có người dùng thật trong giới hạn gói; chưa có SLA.
 
-## Bảng giá (beta, gói pool, cập nhật 17/11/2026)
+## Bảng giá (beta, giá theo usage, cập nhật 08/12/2026)
 
-Một pool RAM và disk cho cả workspace; mọi app, PostgreSQL, staging, preview và bucket dùng chung pool. VND mỗi tháng, chuyển khoản VietQR. Embra chưa có pháp nhân nên chưa xuất hoá đơn VAT; giá niêm yết là số tiền chuyển, không cộng VAT. Chi tiết: https://embra.cloud/bang-gia/
+VND mỗi tháng, nạp trước bằng VietQR (tối thiểu 100.000đ), hết chu kỳ hoá đơn được trừ vào số dư. Embra chưa có pháp nhân nên chưa xuất hoá đơn VAT; giá là số tiền chuyển, không cộng VAT. Chi tiết: https://embra.cloud/bang-gia/
 
-- Khởi đầu 249.000đ: 768 MiB RAM + 3 GB disk, đã gồm Bảo hiểm dữ liệu.
-- Tăng trưởng 649.000đ: 2,5 GiB RAM + 15 GB disk, đã gồm Bảo hiểm dữ liệu.
-- Lớn (6 GiB RAM + 50 GB disk): liên hệ, chỉ bán khi máy còn chỗ.
-- Đơn giá: RAM 20.000đ / 128 MiB (tối thiểu 512 MiB, 1 vCPU mỗi GiB), disk 10.000đ / GB (1 GB = 1 GiB, tối đa 50 GB mỗi workspace), Bảo hiểm dữ liệu 99.000đ mỗi tài khoản thanh toán (một lần dù nhiều workspace gói pool). Chi tiết: https://embra.cloud/bang-gia/#goi-pool
-- PostgreSQL mới nhận 1,5 GB, mỗi bucket 512 MiB, lấy từ disk của pool. PostgreSQL đang chạy tăng được RAM và disk trong console hoặc API, không restart; chưa giảm được.
-- Chỉ trả theo tháng (chưa có trả trước cho gói pool). Mua từ workspace dùng thử; pool kích hoạt khi tiền về, app và dữ liệu giữ nguyên. Hoá đơn lặp lại hằng tháng, hạn 7 ngày; xác nhận chuyển khoản tự động. Tăng pool giữa kỳ trả phần theo ngày tới hết kỳ; giảm pool áp dụng ngay, phần chưa dùng thành số dư.
-- Gói cũ Start, Build, Grow (theo project) không mở cho khách mới.
+- Phí tài khoản 49.000đ.
+- Database production: 79.000đ mỗi database cho database thứ 1 đến 3, 49.000đ từ database thứ 4; tính theo giờ database tồn tại.
+- RAM 260.000đ mỗi GiB, tính trên RAM dùng thật (p95 mỗi ngày), không phải RAM đặt trước.
+- Database disk 8.000đ mỗi GB; bucket 3.500đ mỗi GB.
+- Băng thông không giới hạn theo fair-use: 1 TB egress đầu miễn phí mỗi tài khoản mỗi tháng, vượt 2.000đ mỗi GB. Không dùng làm CDN video hoặc file tải lớn.
+- Staging, preview, fork database: không tính phí database nếu không gắn tên miền riêng; gắn tên miền thì tính như production. RAM vẫn tính theo dùng thật. CPU không tính tiền.
+- Hết số dư: không dừng gì, Embra gửi email nhắc. Hoá đơn quá hạn đi theo thang quá hạn trong điều khoản; database và backup không bao giờ bị dừng vì tiền.
+- Dùng thử 14 ngày miễn phí với 1 database (tài khoản mới).
+- Ví dụ: app nhỏ 1 database, RAM 0,15 GiB, database 0,5 GB khoảng 171.000đ mỗi tháng; app không database RAM 0,15 GiB khoảng 88.000đ.
+- Gói pool (Khởi đầu, Tăng trưởng) và gói cũ Start, Build, Grow không bán cho tài khoản mới; gói đã trả giữ giá tới hết kỳ đã trả.
 
 ## Tính năng và mức sẵn sàng
 
@@ -40,7 +43,7 @@ Một pool RAM và disk cho cả workspace; mọi app, PostgreSQL, staging, prev
 
 ## Bắt đầu và giới hạn
 
-Người dùng tự đăng nhập console (https://console.embra.cloud/) bằng GitHub; workspace dùng thử 7 ngày được tạo ngay, chọn gói và trả bằng VietQR khi muốn giữ app. Backup PostgreSQL có bản sao ngoài máy chủ, trên object storage tại Hà Nội.
+Người dùng tự đăng nhập console (https://console.embra.cloud/) bằng GitHub; workspace dùng thử 14 ngày được tạo ngay, nạp tiền bằng VietQR khi muốn giữ app. Backup PostgreSQL có bản sao ngoài máy chủ, trên object storage tại Hà Nội.
 
 Giá: xem mục Bảng giá. Máy chủ đặt tại TP.HCM, Việt Nam. Vị trí xử lý dữ liệu của từng dịch vụ và bên tích hợp được công bố theo phạm vi cung cấp. Kết quả lab không phải SLA hoặc cam kết phục hồi không mất dữ liệu; restore mốc cũ có thể bỏ các lần ghi sau mốc đó.
 
