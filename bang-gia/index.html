@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Bảng giá hosting Node.js + PostgreSQL, trả bằng VND · Embra</title>
-<meta name="description" content="Giá Embra tính theo usage: phí tài khoản 49.000đ, mỗi database production 79.000đ, RAM 260.000đ mỗi GiB dùng thật. Băng thông không giới hạn (fair-use). PostgreSQL riêng, backup liên tục, review migration. Nạp trước bằng VietQR.">
+<meta name="description" content="Giá Embra tính theo usage: phí tài khoản 49.000đ, mỗi database production 79.000đ, RAM 260.000đ mỗi GiB dùng thật. 1 TB băng thông đầu miễn phí mỗi tháng. PostgreSQL riêng, backup liên tục, review migration. Nạp trước bằng VietQR.">
 <link rel="canonical" href="https://embra.cloud/bang-gia/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"><meta name="theme-color" content="#232323">
 <meta property="og:type" content="website"><meta property="og:locale" content="vi_VN"><meta property="og:site_name" content="Embra"><meta property="og:title" content="Bảng giá Embra: trả theo usage, từ 88.000đ mỗi tháng cho app không database"><meta property="og:description" content="Phí tài khoản, phí mỗi database, RAM theo dùng thật. Staging miễn phí phí database. Nạp trước bằng VietQR."><meta property="og:url" content="https://embra.cloud/bang-gia/"><meta property="og:image" content="https://embra.cloud/og-beta-launch.png?v=20261208"><meta name="twitter:card" content="summary_large_image">
@@ -31,10 +31,10 @@ a{color:inherit}:focus-visible{outline:2px solid var(--lime);outline-offset:3px}
 .plan .name{font:600 13px/1 var(--mono);letter-spacing:.1em;color:#bfbfb2}
 .plan .price{font-size:52px;line-height:1;margin-top:14px;white-space:nowrap}.plan .price small{font-size:.38em;margin-left:4px}
 .plan .per{font:13px/1.4 var(--mono);color:#9c9c90}
-.plan .spec{font:15px/1.4 var(--mono);margin:14px 0 22px;color:#F2F2E6}
+.plan .spec{font:15px/1.4 var(--mono);margin:14px 0 4px;color:#F2F2E6}
 .plan .go{margin-top:auto;display:block;text-align:center;text-decoration:none;padding:14px 12px;font:500 15px/1 var(--mono);border:1px solid #F2F2E6;transition:background .2s,color .2s}
 .plan .go:hover{background:#F2F2E6;color:var(--char)}.plan.hi .go{background:var(--lime);color:var(--char);border-color:var(--lime)}
-.hero .fine{font:13px/1.5 var(--mono);color:#9c9c90;margin:18px 0 0}.hero .fine a{color:#d9d9cd}
+.hero .formula{font:15px/1.5 var(--mono);color:#d9d9cd;margin:22px 0 16px}.hero .cta-main{display:inline-block;background:var(--lime);color:var(--char);text-decoration:none;padding:16px 28px;font:500 16px/1 var(--mono)}.hero .fine{font:13px/1.5 var(--mono);color:#9c9c90;margin:18px 0 0}.hero .fine a{color:#d9d9cd}
 
 main section.wrap{padding-top:88px}
 .sec-h{font-size:clamp(40px,5vw,64px);line-height:1;margin:0 0 12px;text-transform:uppercase}
@@ -129,10 +129,12 @@ main section.wrap{padding-top:88px}
  <h1 class="px">Bảng giá</h1>
  <p class="lead">Trả theo thứ bạn dùng, bằng VND. Nạp tiền trước, cuối tháng trừ hoá đơn vào số dư.</p>
  <div class="plans">
-  <div class="plan"><span class="name">PHÍ TÀI KHOẢN</span><span class="price px">49.000<small>đ</small></span><span class="per">mỗi tháng</span><p class="spec">Một lần cho cả tài khoản</p><a class="go" href="https://console.embra.cloud/">Dùng thử 14 ngày</a></div>
-  <div class="plan hi"><span class="name">DATABASE PRODUCTION</span><span class="price px">79.000<small>đ</small></span><span class="per">mỗi database, mỗi tháng</span><p class="spec">Từ database thứ 4: 49.000đ</p><a class="go" href="https://console.embra.cloud/">Dùng thử 14 ngày</a></div>
-  <div class="plan"><span class="name">RAM</span><span class="price px">260.000<small>đ</small></span><span class="per">mỗi GiB, mỗi tháng</span><p class="spec">Tính trên RAM dùng thật</p><a class="go" href="https://console.embra.cloud/">Dùng thử 14 ngày</a></div>
+  <div class="plan"><span class="name">PHÍ TÀI KHOẢN</span><span class="price px">49.000<small>đ</small></span><span class="per">mỗi tháng</span><p class="spec">Một lần cho cả tài khoản</p></div>
+  <div class="plan hi"><span class="name">DATABASE PRODUCTION</span><span class="price px">79.000<small>đ</small></span><span class="per">mỗi database, mỗi tháng</span><p class="spec">Từ database thứ 4: 49.000đ</p></div>
+  <div class="plan"><span class="name">RAM</span><span class="price px">260.000<small>đ</small></span><span class="per">mỗi GiB, mỗi tháng</span><p class="spec">Tính trên RAM dùng thật</p></div>
  </div>
+ <p class="formula">Hoá đơn = phí tài khoản + database + RAM + disk, bucket, egress nếu dùng</p>
+ <a class="cta-main" href="https://console.embra.cloud/">Dùng thử 14 ngày</a>
  <p class="fine">Không cộng VAT. Dùng thử 14 ngày miễn phí với 1 database. <a href="#vi-du">Xem ví dụ hoá đơn ↓</a></p>
 </div></div>
 
@@ -147,7 +149,7 @@ main section.wrap{padding-top:88px}
 <tr><td>RAM</td><td class="p">260.000đ / GiB</td><td>RAM dùng thật (p95 mỗi ngày), không phải RAM đặt trước.</td></tr>
 <tr><td>Database disk</td><td class="p">8.000đ / GB</td><td>Dung lượng database đo thật.</td></tr>
 <tr><td>Bucket</td><td class="p">3.500đ / GB</td><td>Dung lượng bucket.</td></tr>
-<tr><td>Băng thông (egress)</td><td class="p">1 TB đầu miễn phí</td><td>Mỗi tài khoản mỗi tháng. Vượt: 2.000đ / GB. Không giới hạn theo fair-use, xem hỏi đáp.</td></tr>
+<tr><td>Băng thông (egress)</td><td class="p">1 TB đầu miễn phí</td><td>Mỗi tài khoản mỗi tháng. Vượt 1 TB: 2.000đ / GB.</td></tr>
 <tr><td>Staging, preview, fork database</td><td class="p">0đ phí database</td><td>Khi không gắn tên miền riêng. Gắn tên miền thì tính như production. RAM vẫn tính theo dùng thật.</td></tr>
 <tr><td>CPU</td><td class="p">0đ</td><td>Không tính tiền.</td></tr>
 </tbody></table></div>
