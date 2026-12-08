@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<!-- Source of /og-beta-launch.png: the 25/10 render (og-base-20261025.png, its own source is lost) with the price line
+     replaced. The patch copies the grid from one 48px cell lower so the lines stay aligned. Render: tools/og/render.mjs -->
+<html lang="vi"><head><meta charset="utf-8">
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<style>
+*{margin:0;padding:0}
+html,body{width:1200px;height:630px;overflow:hidden;background:#232323}
+.base{position:absolute;left:0;top:0}
+.patch{position:absolute;left:56px;top:508px;width:520px;height:48px;
+ background:url(og-base-20261025.png) -56px -556px}
+.line{position:absolute;left:64px;top:520px;font-family:'IBM Plex Mono';font-size:18px;color:#D3F28C;white-space:pre}
+</style></head><body>
+<img class="base" src="og-base-20261025.png" width="1200" height="630">
+<div class="patch"></div>
+<div class="line">[ Trả theo dùng thật · dùng thử 14 ngày ]</div>
+</body></html>
