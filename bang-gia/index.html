@@ -91,7 +91,7 @@ main section.wrap{padding-top:88px}
 .tbl thead th{border-bottom:1px solid var(--char);font:600 13px/1.3 var(--mono);letter-spacing:.04em}
 .tbl td.n,.tbl th.n{text-align:right;font-family:var(--mono);white-space:nowrap;padding-right:0;padding-left:14px}
 .tbl tfoot td,.tbl tfoot th{border-bottom:0;font-weight:600}
-.tblwrap{overflow-x:auto}
+.tblwrap{overflow-x:auto}.tblwrap .tbl{min-width:620px}.tbl td.p{font-family:var(--mono);white-space:nowrap;padding-right:24px}.tbl td:first-child{padding-right:24px}
 .note{font-size:14px;line-height:1.6;color:var(--grey);margin:14px 0 0;max-width:60em}
 .faq details{border-top:1px solid var(--char)}.faq details:last-of-type{border-bottom:1px solid var(--char)}
 .faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:20px;padding:18px 0;font:500 17px/1.4 var(--sans)}.faq summary::-webkit-details-marker{display:none}
@@ -142,14 +142,14 @@ main section.wrap{padding-top:88px}
 <div class="tblwrap"><table class="tbl">
 <thead><tr><th>Khoản</th><th>Giá</th><th>Tính thế nào</th></tr></thead>
 <tbody>
-<tr><td>Phí tài khoản</td><td class="n">49.000đ</td><td>Một lần mỗi tài khoản.</td></tr>
-<tr><td>Database production</td><td class="n">79.000đ</td><td>Mỗi database, cho database thứ 1 đến 3. Từ database thứ 4: 49.000đ. Tính theo giờ database tồn tại.</td></tr>
-<tr><td>RAM</td><td class="n">260.000đ / GiB</td><td>RAM dùng thật (p95 mỗi ngày), không phải RAM đặt trước.</td></tr>
-<tr><td>Database disk</td><td class="n">8.000đ / GB</td><td>Dung lượng database đo thật.</td></tr>
-<tr><td>Bucket</td><td class="n">3.500đ / GB</td><td>Dung lượng bucket.</td></tr>
-<tr><td>Băng thông (egress)</td><td class="n">1 TB đầu miễn phí</td><td>Mỗi tài khoản mỗi tháng. Vượt: 2.000đ / GB. Không giới hạn theo fair-use, xem hỏi đáp.</td></tr>
-<tr><td>Staging, preview, fork database</td><td class="n">0đ phí database</td><td>Khi không gắn tên miền riêng. Gắn tên miền thì tính như production. RAM vẫn tính theo dùng thật.</td></tr>
-<tr><td>CPU</td><td class="n">0đ</td><td>Không tính tiền.</td></tr>
+<tr><td>Phí tài khoản</td><td class="p">49.000đ</td><td>Một lần mỗi tài khoản.</td></tr>
+<tr><td>Database production</td><td class="p">79.000đ</td><td>Mỗi database, cho database thứ 1 đến 3. Từ database thứ 4: 49.000đ. Tính theo giờ database tồn tại.</td></tr>
+<tr><td>RAM</td><td class="p">260.000đ / GiB</td><td>RAM dùng thật (p95 mỗi ngày), không phải RAM đặt trước.</td></tr>
+<tr><td>Database disk</td><td class="p">8.000đ / GB</td><td>Dung lượng database đo thật.</td></tr>
+<tr><td>Bucket</td><td class="p">3.500đ / GB</td><td>Dung lượng bucket.</td></tr>
+<tr><td>Băng thông (egress)</td><td class="p">1 TB đầu miễn phí</td><td>Mỗi tài khoản mỗi tháng. Vượt: 2.000đ / GB. Không giới hạn theo fair-use, xem hỏi đáp.</td></tr>
+<tr><td>Staging, preview, fork database</td><td class="p">0đ phí database</td><td>Khi không gắn tên miền riêng. Gắn tên miền thì tính như production. RAM vẫn tính theo dùng thật.</td></tr>
+<tr><td>CPU</td><td class="p">0đ</td><td>Không tính tiền.</td></tr>
 </tbody></table></div>
 <p class="note">1 GB = 1 GiB. Phí database là giá cho cả tháng; database tồn tại một phần tháng thì trả theo số giờ. Chưa xuất hoá đơn VAT.</p>
 </section>
