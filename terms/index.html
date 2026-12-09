@@ -27,6 +27,7 @@
   .meta { font-family: "IBM Plex Mono", monospace; font-size: 13px; color: var(--grey); margin: 0 0 40px; }
   h2 { font-family: "IBM Plex Mono", monospace; font-weight: 500; font-size: 15px; letter-spacing: .06em; text-transform: uppercase; margin: 44px 0 14px; padding-top: 18px; border-top: 1px solid rgba(35,35,35,.25); }
   p, li { font-size: 17px; line-height: 1.75; max-width: 70ch; }
+  h3 { font-size: 17px; font-weight: 600; margin: 28px 0 10px; }
   p { margin: 0 0 12px; }
   ul { margin: 0 0 12px; padding-left: 22px; }
   code { font-family: "IBM Plex Mono", monospace; font-size: .9em; overflow-wrap: anywhere; }
@@ -47,13 +48,13 @@
 <main>
   <h1>Điều khoản sử dụng Embra</h1>
   <p>Đây là thoả thuận giữa bạn và Embra khi bạn dùng console, CLI, API hoặc chạy app trên Embra. Khi tạo workspace, chọn gói hoặc tiếp tục dùng dịch vụ, bạn đồng ý với các điều khoản này. Cách Embra xử lý dữ liệu nằm ở <a href="/privacy/">Chính sách quyền riêng tư</a>.</p>
-  <p class="meta">Phiên bản 2026-12-08 · Áp dụng pháp luật Việt Nam · Giá theo usage, nạp tiền, băng thông và dùng thử 14 ngày (mục 3, 4, 5, 7) áp dụng từ 08/12/2026; Quy định đổi gói mới (mục 4) áp dụng từ 31/10/2026; quy định tạm ngưng khi chậm thanh toán (mục 4) áp dụng từ 14/11/2026; quy định credit khuyến mãi (mục 4) áp dụng từ 05/11/2026; quy định gói pool (mục 4) áp dụng từ 15/11/2026; ngừng bán Start, Build, Grow cho workspace mới, tăng PostgreSQL đang chạy và phí Bảo hiểm dữ liệu (trước đây là phí nền, mục 4) áp dụng từ 17/11/2026</p>
+  <p class="meta">Phiên bản 2026-12-09 · Áp dụng pháp luật Việt Nam · <a href="#lich-su">Lịch sử thay đổi</a></p>
 
   <ol class="toc">
     <li><a href="#dich-vu">Embra là gì, giai đoạn beta</a></li>
     <li><a href="#tai-khoan">Tài khoản và vai trò</a></li>
     <li><a href="#dung-thu">Dùng thử</a></li>
-    <li><a href="#goi">Gói, giá và thanh toán</a></li>
+    <li><a href="#goi">Giá và thanh toán</a></li>
     <li><a href="#su-dung">Sử dụng hợp lệ</a></li>
     <li><a href="#trach-nhiem">Trách nhiệm của bạn</a></li>
     <li><a href="#tam-ngung">Tạm ngưng và chấm dứt</a></li>
@@ -65,85 +66,117 @@
 
   <h2 id="dich-vu">1. Embra là gì, giai đoạn beta</h2>
   <p>Embra chạy app của bạn từ repo GitHub (hoặc mã nguồn upload): build trong microVM, deploy, cấp cho mỗi environment một database Postgres riêng, kiểm tra migration trước khi chạy, sao lưu và khôi phục database, cấp bucket lưu file, tên miền <code>*.onembra.com</code> và tên miền riêng. Máy chủ đặt tại Việt Nam.</p>
-  <p>Embra do Hoàng Xuân vận hành với tư cách cá nhân, chưa có pháp nhân. Dịch vụ đang ở giai đoạn <strong>beta trả phí</strong>:</p>
+  <p>Embra do Hoàng Xuân vận hành với tư cách cá nhân, chưa có pháp nhân. Dịch vụ đang ở giai đoạn beta trả phí:</p>
   <ul>
-    <li>Embra <strong>không cam kết mức sẵn sàng (SLA)</strong> và không bồi hoàn khi dịch vụ gián đoạn. Trạng thái hệ thống xem ở <a href="https://status.embra.cloud">status.embra.cloud</a>.</li>
+    <li>Embra không cam kết mức sẵn sàng (SLA) và không bồi hoàn khi dịch vụ gián đoạn. Trạng thái hệ thống xem ở <a href="https://status.embra.cloud">status.embra.cloud</a>.</li>
     <li>Tính năng, giới hạn và giao diện có thể thay đổi. Thay đổi làm mất tính năng bạn đang dùng sẽ được báo trước.</li>
-    <li>Hiện Embra chạy trên một máy chủ. Backup database của app và database điều khiển có bản sao ngoài máy chủ tại Hà Nội; <strong>file trong bucket chưa có bản sao ngoài máy chủ</strong> (xem <a href="/privacy/#backup">mục Bản sao lưu</a>).</li>
+    <li>Hiện Embra chạy trên một máy chủ. Backup database của app và database điều khiển có bản sao ngoài máy chủ tại Hà Nội. <strong>File trong bucket chưa có bản sao ngoài máy chủ</strong> (xem <a href="/privacy/#backup">mục Bản sao lưu</a>).</li>
   </ul>
 
   <h2 id="tai-khoan">2. Tài khoản và vai trò</h2>
   <ul>
     <li>Bạn đăng nhập bằng GitHub. Người được owner mời vào workspace có thể đăng nhập bằng Google với đúng email được mời.</li>
     <li>Workspace có bốn vai trò: owner, admin, developer, viewer. Owner chịu trách nhiệm về những ai được mời, những token được tạo và mọi việc làm bằng các tài khoản, token đó.</li>
-    <li>Giữ kín token CLI, MCP và CI. Nếu nghi token bị lộ, thu hồi ngay trong console và báo cho Embra.</li>
+    <li>Giữ kín token CLI, MCP và CI. Nghi token bị lộ thì thu hồi ngay trong console và báo cho Embra.</li>
     <li>Thông tin bạn cung cấp (email, tên người trả tiền) phải đúng để Embra liên hệ và đối soát thanh toán.</li>
   </ul>
 
   <h2 id="dung-thu">3. Dùng thử</h2>
   <ul>
-    <li>Gói dùng thử miễn phí, kéo dài 14 ngày với tài khoản mới (7 ngày với workspace tạo trước 08/12/2026), gồm 1 app và 1 database, có giới hạn tài nguyên, không gắn được tên miền riêng và kết nối ra ngoài bị giới hạn. Tài khoản GitHub cần từ 30 ngày tuổi.</li>
-    <li class="note"><strong>Hết dùng thử, workspace chạy tiếp và được tính theo usage</strong> (<a href="#goi">mục 4</a>), trừ vào số dư. App và dữ liệu giữ nguyên. Khoảng 72 giờ trước ngày hết, Embra gửi email báo. Không muốn trả phí thì xoá workspace trước ngày đó.</li>
-    <li>Workspace dùng thử tạo trước 08/12/2026: khi hết hạn, workspace và toàn bộ dữ liệu bị xoá tự động. Khoảng 24 giờ trước đó, console hiện cảnh báo. Muốn giữ dữ liệu thì chọn gói trả phí trước khi hết hạn, hoặc export.</li>
+    <li>Dùng thử miễn phí 14 ngày với tài khoản mới (7 ngày với workspace tạo trước 08/12/2026). Gồm 1 app và 1 database, có giới hạn tài nguyên, không gắn được tên miền riêng, kết nối ra ngoài bị giới hạn. Tài khoản GitHub cần từ 30 ngày tuổi.</li>
+    <li class="note"><strong>Đã nạp tiền ít nhất một lần trong lúc dùng thử:</strong> hết dùng thử, workspace chạy tiếp và được tính theo usage (<a href="#theo-usage">mục 4</a>), trừ vào số dư. App và dữ liệu giữ nguyên. Khoảng 72 giờ trước ngày hết, Embra gửi email báo. Không muốn trả phí thì xoá workspace trước ngày đó.</li>
+    <li id="tam-dung-dung-thu" class="note"><strong>Chưa từng nạp tiền:</strong> hết dùng thử, workspace bị tạm dừng. Embra không tính tiền và không lập hoá đơn cho workspace này.
+      <ul>
+        <li>Embra báo trước ít nhất 7 ngày bằng email, tính từ lúc email đã gửi đi. Email chưa gửi được thì workspace chưa bị tạm dừng.</li>
+        <li>Khi tạm dừng: app dừng và bị gỡ khỏi Internet; database và backup vẫn chạy; dữ liệu giữ 30 ngày. Trong thời gian này bạn chỉ nạp tiền, export dữ liệu hoặc xoá workspace được.</li>
+        <li>Nạp tiền trong 30 ngày đó thì app chạy lại trong khoảng 10 phút, và tính tiền theo usage từ ngày nạp.</li>
+        <li>Hết 30 ngày mà chưa nạp tiền thì workspace và toàn bộ dữ liệu bị xoá.</li>
+        <li>Mở workspace mới sau khi bị tạm dừng không có thêm lần dùng thử.</li>
+      </ul>
+    </li>
+    <li>Workspace dùng thử tạo trước 08/12/2026: hết hạn thì workspace và toàn bộ dữ liệu bị xoá tự động. Khoảng 24 giờ trước đó, console hiện cảnh báo. Muốn giữ dữ liệu thì chọn gói trả phí trước khi hết hạn, hoặc export.</li>
   </ul>
 
-  <h2 id="goi">4. Gói, giá và thanh toán</h2>
+  <h2 id="goi">4. Giá và thanh toán</h2>
   <ul>
-    <li>Giá ở <a href="/bang-gia/">Bảng giá</a>. Từ 08/12/2026 tài khoản mới dùng giá theo usage (xem mục bên dưới) và gói pool không bán cho tài khoản mới. Từ 17/11/2026 gói Start, Build, Grow không bán cho workspace mới. Gói đã trả giữ nguyên gói và giá tới hết kỳ đã trả; các quy định về kỳ trả trước, nâng, hạ gói và gói pool bên dưới áp dụng cho các gói đó. Giá chưa gồm VAT. Embra hiện <strong>không xuất hoá đơn VAT</strong>.</li>
-    <li><strong>Gói pool và gói cũ: trả trước, theo tháng hoặc theo kỳ.</strong> Bạn chọn gói trong console, chọn trả 1 tháng hoặc trả trước 3, 6, 12 tháng (giảm 5%, 10%, 20%), rồi chuyển khoản qua VietQR kèm mã thanh toán. Gói chỉ có hiệu lực khi tiền về tài khoản của Embra.</li>
-    <li><strong>Cách tính kỳ trả trước.</strong> Giá mỗi tháng của kỳ = giá tháng (gói, staging, phần mua thêm) sau khi giảm, làm tròn xuống 1.000đ; số tiền của kỳ = giá mỗi tháng đó × số tháng. Mọi khoản điều chỉnh hoặc hoàn trong kỳ đều tính trên giá mỗi tháng này.</li>
-    <li><strong>Trả theo tháng:</strong> mỗi kỳ Embra tạo hoá đơn trả trước vào ngày đầu kỳ, hạn thanh toán 7 ngày. Thêm staging hoặc phần mua thêm có hiệu lực ngay, phần tính theo ngày tới hết kỳ vào hoá đơn sau; bỏ đi thì phần chưa dùng thành số dư.</li>
-    <li><strong>Nâng gói</strong> (giá tháng mới cao hơn): console báo số tiền trả ngay, là chênh lệch theo ngày từ hôm nay tới hết kỳ hiện tại (đang trả trước 3, 6, 12 tháng thì tới hết kỳ trả trước, ở mức giảm của kỳ), làm tròn xuống 1.000đ. Gói chỉ đổi khi tiền về; nếu số dư của bạn đủ, gói đổi ngay và trừ vào số dư. Mã thanh toán dùng được tới hết ngày cuối của kỳ hiện tại; tiền về sau ngày đó hoặc chưa đủ được ghi vào số dư và gói không đổi. Chênh lệch dưới 1.000đ hoặc hai gói cùng giá: đổi ngay, phần lẻ vào hoá đơn sau.</li>
-    <li><strong>Hạ gói</strong> (giá tháng mới thấp hơn): gói hiện tại giữ tới hết kỳ (đang trả trước thì tới hết kỳ trả trước). Gói mới áp dụng từ ngày đầu kỳ kế và hoá đơn kỳ đó tính theo giá mới; Embra không hoàn phần chênh lệch của kỳ đang chạy. Bạn đổi ý được trước ngày đó bằng cách chọn lại gói hiện tại. Hạ gói bị từ chối nếu workspace đang vượt giới hạn của gói thấp hơn ở những thứ bạn tự gỡ được (tên miền riêng, staging, preview, dung lượng, số database); cỡ app được tự giảm cho vừa gói mới, áp dụng ở lần deploy sau. Tới ngày đổi mà workspace vẫn vượt giới hạn, gói hiện tại được giữ và tính tiền, Embra thử lại mỗi ngày.</li>
-    <li><strong>Staging và phần mua thêm trong kỳ trả trước 3, 6, 12 tháng:</strong> được báo giá cho phần còn lại của kỳ ở mức giảm của kỳ và chỉ có hiệu lực khi bạn đã thanh toán khoản đó. Console chưa làm được việc này; gửi email tới <a href="mailto:hello@embra.cloud">hello@embra.cloud</a> để mình làm giúp. Giá mỗi tháng của kỳ đã trả không đổi trong suốt kỳ.</li>
-    <li><strong>Hết kỳ trả trước:</strong> hoá đơn quay về theo tháng, theo giá niêm yết lúc đó. Mình báo trước qua console và email, ít nhất 7 ngày làm việc trước ngày hết kỳ (kỳ 12 tháng: từ 30 ngày trước), kèm giá tháng sẽ áp dụng. Bạn có thể gia hạn trước để giữ mức giảm.</li>
-    <li><strong>Hoàn tiền kỳ trả trước:</strong> trong 14 ngày kể từ ngày kỳ trả trước bắt đầu (ngày Embra nhận đủ tiền), nếu bạn ngừng dùng (xoá workspace hoặc báo qua email), Embra hoàn lại 100% số tiền của kỳ: hệ thống ghi phần chưa dùng vào số dư, phần còn lại mình chuyển khoản cùng lúc xử lý yêu cầu hoàn. Sau 14 ngày, phần còn lại chưa dùng của kỳ (tính theo ngày, ở giá mỗi tháng đã giảm của kỳ) được ghi thành số dư của bạn.</li>
-    <li><strong>Số dư và hoàn tiền:</strong> số dư gồm tiền bạn nạp (xem mục giá theo usage); tiền chuyển dư; tiền về cho đơn nâng gói đã huỷ hoặc chưa đủ; phần chưa dùng khi bỏ staging, bỏ phần mua thêm hoặc xoá workspace (trừ phần đã trả bằng <a href="#credit-khuyen-mai">credit khuyến mãi</a>). Số dư tự trừ vào hoá đơn sau và vào lần nâng gói kế tiếp. Bạn có thể yêu cầu hoàn số dư bằng chuyển khoản qua <a href="mailto:hello@embra.cloud">hello@embra.cloud</a>; mình xử lý trong 14 ngày làm việc. Embra chỉ hoàn trên số tiền đã thực nhận, sau khi trừ các hoá đơn còn mở.</li>
-    <li id="credit-khuyen-mai"><strong>Credit khuyến mãi</strong> là khoản Embra tặng, ví dụ bù cho sự cố hoặc thưởng của một chương trình giới thiệu. Nó khác với số dư:
-      <ul>
-        <li>Credit gắn với một workspace và chỉ trả hoá đơn hoặc đơn chọn gói của workspace đó. Hoá đơn trừ credit khuyến mãi trước, rồi mới trừ số dư.</li>
-        <li>Mỗi khoản có hạn dùng ghi trong console, mặc định 12 tháng kể từ ngày tặng. Mình báo qua email 7 ngày trước khi một khoản còn tiền hết hạn. Hết hạn thì phần chưa dùng mất đi.</li>
-        <li>Credit khuyến mãi không hoàn, không quy đổi thành tiền, không chuyển sang workspace hay người khác, và mất khi workspace bị xoá.</li>
-        <li>Khi bạn hạ gói, bỏ staging, bỏ phần mua thêm hoặc xoá workspace giữa kỳ, phần chưa dùng của kỳ đã trả bằng credit khuyến mãi quay về credit khuyến mãi trước; chỉ phần vượt mới thành số dư.</li>
-        <li>Workspace do tài khoản đối tác (agency) trả không nhận credit khuyến mãi.</li>
-        <li>Mỗi chương trình (ví dụ giới thiệu) có thể lệ riêng, công bố kèm chương trình. Embra có thể thu hồi phần chưa dùng nếu credit được nhận trái thể lệ.</li>
-      </ul>
-    </li>
-    <li id="gioi-thieu"><strong>Chương trình giới thiệu</strong> (mã <code>referral-2026-11</code>):
-      <ul>
-        <li>Người giới thiệu phải là owner của một workspace tự trả tiền (không qua tài khoản agency) và đã thanh toán ít nhất một hoá đơn. Link giới thiệu nằm ở trang Thanh toán trong console.</li>
-        <li>Người được giới thiệu phải là người dùng mới, đăng ký dùng thử qua link đó. Họ được thêm 14 ngày dùng thử.</li>
-        <li>Khi người được giới thiệu trả hoá đơn đầu tiên bằng tiền (không tính credit khuyến mãi), sau 30 ngày người giới thiệu nhận một lần credit khuyến mãi bằng giá niêm yết một tháng gói của người được giới thiệu, tối đa bằng số tiền họ đã trả. Credit này theo các quy định credit khuyến mãi ở trên.</li>
-        <li>Không có thưởng nếu trong 30 ngày đó người được giới thiệu được hoàn tiền hoặc xoá workspace; nếu cả hai cùng một công ty (cùng tên miền email riêng); hoặc tự giới thiệu chính mình. Mỗi người giới thiệu nhận tối đa 12 lần thưởng trong 12 tháng. Khi có nhiều lượt đăng ký dồn dập, Embra duyệt tay trước khi cấp thưởng.</li>
-        <li>Người giới thiệu chỉ thấy số lượt đăng ký, đang chờ và đã thưởng, không thấy danh tính người được giới thiệu.</li>
-        <li>Embra có thể huỷ lượt giới thiệu và thu hồi credit chưa dùng khi có dấu hiệu gian lận, ví dụ một người tạo nhiều tài khoản. Embra có thể dừng hoặc đổi chương trình bằng cách báo trước trên trang này; lượt đã đăng ký trước đó được tính theo thể lệ lúc đăng ký.</li>
-      </ul>
-    </li>
-    <li><strong>Chuyển project sang người trả tiền khác</strong> (ví dụ agency bàn giao cho khách) trong kỳ trả trước: kỳ đã trả đi theo project. Việc này mình làm thủ công khi bạn yêu cầu.</li>
-    <li><strong>Chậm thanh toán:</strong> khi còn hoá đơn quá hạn, bạn chưa nâng hay hạ gói, thêm staging, mua thêm hay trả trước mới được cho tới khi thanh toán xong; đơn nâng gói đặt trước đó cũng chỉ có hiệu lực sau khi hoá đơn quá hạn đã được trả. Mình liên hệ nhắc bạn. Từ 14/11/2026, nếu hoá đơn quá hạn 14 ngày, Embra có thể tạm ngưng workspace sau khi đã báo trước ít nhất 3 ngày làm việc qua email; khi tạm ngưng, dữ liệu được giữ nguyên như mục 7, và workspace mở lại sau khi Embra nhận đủ tiền. Với tài khoản giá theo usage, mức tạm ngưng chỉ áp dụng cho app web; database và backup không bị dừng vì tiền.</li>
-    <li id="goi-pool"><strong>Gói pool</strong> (từ 15/11/2026; giá ở <a href="/bang-gia/#goi-pool">Bảng giá</a>). Workspace gói pool mua một pool RAM (bước 128 MiB) và disk (bước 1 GB = 1 GiB) dùng chung cho mọi app, PostgreSQL, bucket, staging và preview của nó. Các quy định ở trên áp dụng cho gói pool, trừ những điểm sau:
-      <ul>
-        <li><strong>Giá:</strong> mỗi workspace trả phần RAM và disk của pool. Tài khoản thanh toán trả thêm phí <strong>Bảo hiểm dữ liệu</strong> (trước đây gọi là phí nền) mỗi tháng, một lần dù có nhiều workspace gói pool, chỉ khi còn ít nhất một workspace gói pool đang chạy. Mỗi dòng làm tròn xuống 1.000đ.</li>
-        <li><strong>Mua:</strong> từ workspace chưa có tài khoản thanh toán (ví dụ đang dùng thử), chỉ trả theo tháng. Số tiền gồm pool và phí Bảo hiểm dữ liệu cho một kỳ, tính từ ngày pool được kích hoạt. Pool chỉ kích hoạt khi Embra nhận đủ tiền; khi đó workspace hết thời hạn dùng thử, app và dữ liệu giữ nguyên. Credit khuyến mãi trả tối đa bằng phần pool, không trả phí Bảo hiểm dữ liệu.</li>
-        <li><strong>Chưa kích hoạt được:</strong> nếu tiền về đủ mà pool chưa kích hoạt được (ví dụ máy đã đầy), tiền nằm trong số dư, console ghi lý do và Embra tự thử lại khi có thể. Bạn có thể yêu cầu hoàn số dư như quy định ở trên.</li>
-        <li><strong>Tăng pool giữa kỳ:</strong> trả trước phần theo ngày từ hôm nay (tính cả hôm nay) tới hết kỳ, làm tròn xuống 1.000đ, phần lẻ vào hoá đơn sau; số dư được trừ trước. Pool tăng khi đã trả đủ. Mã thanh toán dùng được tới hết ngày cuối của kỳ hiện tại; tiền về sau ngày đó hoặc chưa đủ được ghi vào số dư và pool không đổi. Hoá đơn quá hạn không chặn việc tăng hay giảm pool. Tăng RAM có thể bị từ chối khi máy không đủ chỗ; nếu tiền đã về mà pool chưa tăng được, tiền nằm trong số dư.</li>
-        <li><strong>Giảm pool giữa kỳ:</strong> áp dụng ngay. Phần chưa dùng, tính từ ngày mai tới hết kỳ và làm tròn lên, thành số dư; phần đã trả bằng credit khuyến mãi quay về credit khuyến mãi. Pool mới phải đủ cho cỡ đã cấp cho app và PostgreSQL; dung lượng một PostgreSQL đã tạo không giảm được.</li>
-        <li><strong>PostgreSQL đang chạy</strong> giữ RAM và dung lượng hiện có khi bạn mua hoặc tăng pool. Bạn tăng được RAM và disk của PostgreSQL đang chạy trong phần còn trống của pool, không khởi động lại; tham số bộ nhớ của PostgreSQL (shared_buffers) áp ở lần PostgreSQL khởi động kế. Chưa giảm được.</li>
-        <li><strong>Xoá workspace gói pool:</strong> phần chưa dùng của kỳ, tính từ ngày mai, thành số dư (phần trả bằng credit khuyến mãi quay về credit, credit khuyến mãi của workspace mất như quy định ở trên). Nếu đó là workspace gói pool cuối cùng của tài khoản, phí Bảo hiểm dữ liệu dừng và phần chưa dùng của phí Bảo hiểm dữ liệu cũng thành số dư.</li>
-        <li>Gói pool chưa có trả trước 3, 6, 12 tháng. Workspace ở Start, Build, Grow hoặc do agency trả chưa chuyển được sang gói pool trong console.</li>
-      </ul>
-    </li>
-    <li id="theo-usage"><strong>Giá theo usage</strong> (từ 08/12/2026; giá ở <a href="/bang-gia/">Bảng giá</a>). Tài khoản mới trả phí tài khoản, phí mỗi database production và phần tài nguyên dùng thật. Các quy định về kỳ trả trước, nâng gói, hạ gói và gói pool ở trên không áp dụng cho tài khoản này, trừ những điểm sau:
-      <ul>
-        <li><strong>Tính sau:</strong> hết mỗi chu kỳ tháng, Embra lập hoá đơn từ số liệu usage đo trong chu kỳ đó và trừ vào số dư. Phí database tính theo giờ database tồn tại. RAM tính theo mức dùng thật (p95 mỗi ngày), không theo mức đặt trước. Giá chưa gồm VAT. Bảng giá có phiên bản; giá mới chỉ áp dụng từ chu kỳ sau ngày báo, mỗi hoá đơn ghi phiên bản giá đã dùng.</li>
-        <li><strong>Nạp tiền:</strong> bạn nạp trước qua VietQR kèm mã thanh toán, tối thiểu 100.000đ mỗi lần. Tiền nạp vào số dư của tài khoản thanh toán. Console hiện mục "Dự kiến tháng này" tính từ usage đã đo; đây là ước tính, hoá đơn thật theo usage cuối chu kỳ.</li>
-        <li><strong>Hết số dư:</strong> Embra không dừng gì giữa chu kỳ, chỉ gửi email nhắc. Hoá đơn không đủ số dư để trừ trở thành hoá đơn cần chuyển khoản và đi theo quy định chậm thanh toán ở trên; trong thời gian quá hạn, bạn chưa tạo thêm database production hay mua thêm được. Database và backup không bao giờ bị dừng hoặc xoá vì tiền.</li>
-        <li><strong>Staging, preview, fork database:</strong> không tính phí database nếu environment không gắn tên miền riêng đã xác minh; gắn tên miền thì tính như production theo giờ từ lúc xác minh. RAM của các environment này vẫn tính theo dùng thật. CPU không tính tiền.</li>
-        <li><strong>Hoàn tiền:</strong> hoá đơn đã lập theo usage đã dùng không hoàn. Số dư chưa dùng hoàn theo quy định "Số dư và hoàn tiền" ở trên. Xoá workspace thì ngừng tính từ lúc xoá, phần usage tới lúc đó vẫn vào hoá đơn.</li>
-        <li><strong>Băng thông:</strong> không giới hạn theo fair-use. Mỗi tài khoản có 1 TB egress miễn phí mỗi chu kỳ, vượt tính 2.000đ mỗi GB. Cách dùng bị coi là quá mức ở mục 5.</li>
-      </ul>
-    </li>
-    <li>Nếu bảng giá thay đổi, Embra báo trước qua email; giá mới chỉ áp dụng từ kỳ thanh toán bắt đầu sau ngày báo, kỳ đã trả giữ nguyên giá.</li>
+    <li>Giá ở <a href="/bang-gia/">Bảng giá</a>. Từ 08/12/2026 tài khoản mới dùng giá theo usage (4.1). Gói pool không bán cho tài khoản mới từ 08/12/2026; Start, Build, Grow không bán cho workspace mới từ 17/11/2026. Quy định cho các gói cũ này ở 4.5.</li>
+    <li>Giá chưa gồm VAT. Embra hiện <strong>không xuất hoá đơn VAT</strong>.</li>
+    <li>Bảng giá thay đổi thì Embra báo trước qua email. Giá mới chỉ áp dụng từ kỳ thanh toán bắt đầu sau ngày báo; kỳ đã trả giữ nguyên giá.</li>
+  </ul>
+
+  <h3 id="theo-usage">4.1. Giá theo usage (từ 08/12/2026)</h3>
+  <p>Tài khoản mới trả phí tài khoản, phí mỗi database production và phần tài nguyên dùng thật. Các quy định về kỳ trả trước, nâng gói, hạ gói và gói pool ở 4.5 không áp dụng cho tài khoản này.</p>
+  <ul>
+    <li><strong>Tính sau.</strong> Hết mỗi chu kỳ tháng, Embra lập hoá đơn từ usage đo trong chu kỳ đó và trừ vào số dư. Phí database tính theo giờ database tồn tại. RAM tính theo mức dùng thật (p95 mỗi ngày), không theo mức đặt trước. Bảng giá có phiên bản; giá mới chỉ áp dụng từ chu kỳ sau ngày báo, mỗi hoá đơn ghi phiên bản giá đã dùng.</li>
+    <li><strong>Nạp tiền.</strong> Bạn nạp trước qua VietQR kèm mã thanh toán, tối thiểu 100.000đ mỗi lần. Tiền nạp vào số dư của tài khoản thanh toán. Console hiện mục "Dự kiến tháng này" tính từ usage đã đo. Đây là ước tính; hoá đơn thật theo usage cuối chu kỳ.</li>
+    <li><strong>Hết số dư.</strong> Embra không dừng gì giữa chu kỳ, chỉ gửi email nhắc. Hoá đơn không đủ số dư để trừ thành hoá đơn cần chuyển khoản và theo quy định chậm thanh toán (4.4). Trong thời gian quá hạn, bạn chưa tạo thêm database production hay tăng cỡ app, database được; giảm thì vẫn được. Database và backup không bao giờ bị dừng hoặc xoá vì tiền.</li>
+    <li><strong>Staging, preview, fork database.</strong> Không tính phí database nếu environment không gắn tên miền riêng đã xác minh. Gắn tên miền thì tính như production, theo giờ từ lúc xác minh. RAM của các environment này vẫn tính theo dùng thật. CPU không tính tiền.</li>
+    <li><strong>Hoàn tiền.</strong> Hoá đơn đã lập theo usage đã dùng không hoàn. Số dư chưa dùng hoàn theo 4.2. Xoá workspace thì ngừng tính usage của workspace đó từ lúc xoá; usage tới lúc đó vẫn vào hoá đơn. Phí tài khoản của chu kỳ đang chạy vẫn tính đủ, không chia theo ngày. Chu kỳ không có usage nào thì không có hoá đơn.</li>
+    <li><strong>Băng thông.</strong> Không giới hạn theo fair-use. Mỗi tài khoản có 1 TB egress miễn phí mỗi chu kỳ, vượt tính 2.000đ mỗi GB. Cách dùng bị coi là quá mức ở mục 5.</li>
+  </ul>
+
+  <h3 id="so-du">4.2. Số dư và hoàn tiền</h3>
+  <ul>
+    <li>Số dư gồm: tiền bạn nạp (4.1); tiền chuyển dư; tiền về cho đơn nâng gói đã huỷ hoặc chưa đủ; phần chưa dùng khi bỏ staging, bỏ phần mua thêm hoặc xoá workspace (trừ phần đã trả bằng <a href="#credit-khuyen-mai">credit khuyến mãi</a>).</li>
+    <li>Số dư tự trừ vào hoá đơn sau và vào lần nâng gói kế tiếp.</li>
+    <li>Bạn yêu cầu hoàn số dư bằng chuyển khoản qua <a href="mailto:hello@embra.cloud">hello@embra.cloud</a>. Embra xử lý trong 14 ngày làm việc, chỉ hoàn trên số tiền đã thực nhận, sau khi trừ các hoá đơn còn mở.</li>
+  </ul>
+
+  <h3 id="credit-khuyen-mai">4.3. Credit khuyến mãi (từ 05/11/2026)</h3>
+  <p>Credit khuyến mãi là khoản Embra tặng, ví dụ bù cho sự cố hoặc thưởng giới thiệu. Nó khác số dư:</p>
+  <ul>
+    <li>Tài khoản giá theo usage: credit gắn với tài khoản thanh toán, không gắn workspace. Credit trừ được mọi dòng của hoá đơn usage: phí tài khoản, database, RAM, egress. Xoá workspace không làm mất credit.</li>
+    <li>Gói cũ (4.5): credit gắn với một workspace, chỉ trả hoá đơn hoặc đơn chọn gói của workspace đó.</li>
+    <li>Hoá đơn trừ credit khuyến mãi trước, rồi mới trừ số dư.</li>
+    <li>Mỗi khoản có hạn dùng ghi trong console, mặc định 12 tháng kể từ ngày tặng. Embra báo qua email 7 ngày trước khi một khoản còn tiền hết hạn. Hết hạn thì phần chưa dùng mất.</li>
+    <li>Credit khuyến mãi không hoàn, không quy đổi thành tiền, không chuyển sang workspace hay người khác. Với gói cũ, credit mất khi workspace bị xoá.</li>
+    <li>Hạ gói, bỏ staging, bỏ phần mua thêm hoặc xoá workspace giữa kỳ thì phần chưa dùng của kỳ đã trả bằng credit khuyến mãi quay về credit khuyến mãi trước; chỉ phần vượt mới thành số dư.</li>
+    <li>Workspace do tài khoản đối tác (agency) trả không nhận credit khuyến mãi.</li>
+    <li>Mỗi chương trình (ví dụ giới thiệu) có thể lệ riêng, công bố kèm chương trình. Embra có thể thu hồi phần chưa dùng nếu credit được nhận trái thể lệ.</li>
+  </ul>
+
+  <p id="gioi-thieu"><strong>Chương trình giới thiệu</strong> (mã <code>referral-2026-11</code>):</p>
+  <ul>
+    <li>Người giới thiệu là owner của một workspace tự trả tiền (không qua tài khoản agency) và đã thanh toán ít nhất một hoá đơn. Link giới thiệu nằm ở trang Thanh toán trong console.</li>
+    <li>Người được giới thiệu là người dùng mới, đăng ký dùng thử qua link đó. Họ được thêm 14 ngày dùng thử.</li>
+    <li>Khi người được giới thiệu trả hoá đơn đầu tiên bằng tiền (không tính credit khuyến mãi), sau 30 ngày người giới thiệu nhận một lần credit khuyến mãi. Người được giới thiệu dùng giá theo usage: thưởng bằng phần trả bằng tiền của hoá đơn usage đầu tiên, tối đa 249.000đ. Người được giới thiệu dùng gói cũ: thưởng bằng giá niêm yết một tháng gói của họ, tối đa bằng số tiền họ đã trả. Credit này theo quy định 4.3.</li>
+    <li>Không có thưởng nếu: trong 30 ngày đó người được giới thiệu được hoàn tiền hoặc xoá workspace; hai người cùng một công ty (cùng tên miền email riêng); hoặc tự giới thiệu chính mình.</li>
+    <li>Mỗi người giới thiệu nhận tối đa 12 lần thưởng trong 12 tháng. Khi có nhiều lượt đăng ký dồn dập, Embra duyệt tay trước khi cấp thưởng.</li>
+    <li>Người giới thiệu chỉ thấy số lượt đăng ký, đang chờ và đã thưởng, không thấy danh tính người được giới thiệu.</li>
+    <li>Embra có thể huỷ lượt giới thiệu và thu hồi credit chưa dùng khi có dấu hiệu gian lận, ví dụ một người tạo nhiều tài khoản. Embra có thể dừng hoặc đổi chương trình bằng cách báo trước trên trang này; lượt đã đăng ký trước đó tính theo thể lệ lúc đăng ký.</li>
+  </ul>
+
+  <h3 id="cham-thanh-toan">4.4. Chậm thanh toán</h3>
+  <ul>
+    <li>Khi còn hoá đơn quá hạn, bạn chưa nâng hay hạ gói, thêm staging, mua thêm hay trả trước mới được cho tới khi thanh toán xong. Đơn nâng gói đặt trước đó cũng chỉ có hiệu lực sau khi hoá đơn quá hạn đã được trả. Embra liên hệ nhắc bạn.</li>
+    <li>Từ 14/11/2026: hoá đơn quá hạn 14 ngày thì Embra có thể tạm ngưng workspace, sau khi báo trước ít nhất 3 ngày làm việc qua email. Khi tạm ngưng, dữ liệu giữ nguyên như mục 7; workspace mở lại sau khi Embra nhận đủ tiền.</li>
+    <li>Tài khoản giá theo usage: Embra không tự động tạm ngưng khi quá hạn và không xoá dữ liệu vì nợ. Nếu Embra tạm ngưng theo điều kiện ở trên thì như mục 7: app dừng, database và backup vẫn chạy.</li>
+  </ul>
+
+  <h3 id="goi-cu">4.5. Gói cũ: pool, Start, Build, Grow</h3>
+  <p>Phần này áp dụng cho workspace đang trả các gói cũ. Gói đã trả giữ nguyên gói và giá tới hết kỳ đã trả.</p>
+  <ul>
+    <li><strong>Trả trước theo tháng hoặc theo kỳ.</strong> Bạn chọn gói trong console, chọn trả 1 tháng hoặc trả trước 3, 6, 12 tháng (giảm 5%, 10%, 20%), rồi chuyển khoản qua VietQR kèm mã thanh toán. Gói chỉ có hiệu lực khi tiền về tài khoản của Embra.</li>
+    <li><strong>Cách tính kỳ trả trước.</strong> Giá mỗi tháng của kỳ = giá tháng (gói, staging, phần mua thêm) sau khi giảm, làm tròn xuống 1.000đ. Số tiền của kỳ = giá mỗi tháng đó × số tháng. Mọi khoản điều chỉnh hoặc hoàn trong kỳ tính trên giá mỗi tháng này.</li>
+    <li><strong>Trả theo tháng.</strong> Mỗi kỳ Embra tạo hoá đơn trả trước vào ngày đầu kỳ, hạn thanh toán 7 ngày. Thêm staging hoặc phần mua thêm có hiệu lực ngay; phần tính theo ngày tới hết kỳ vào hoá đơn sau. Bỏ đi thì phần chưa dùng thành số dư.</li>
+    <li><strong>Nâng gói</strong> (giá tháng mới cao hơn, từ 31/10/2026). Console báo số tiền trả ngay: chênh lệch theo ngày từ hôm nay tới hết kỳ hiện tại (đang trả trước 3, 6, 12 tháng thì tới hết kỳ trả trước, ở mức giảm của kỳ), làm tròn xuống 1.000đ. Gói chỉ đổi khi tiền về; số dư đủ thì gói đổi ngay và trừ vào số dư. Mã thanh toán dùng được tới hết ngày cuối của kỳ hiện tại; tiền về sau ngày đó hoặc chưa đủ thì ghi vào số dư và gói không đổi. Chênh lệch dưới 1.000đ hoặc hai gói cùng giá: đổi ngay, phần lẻ vào hoá đơn sau.</li>
+    <li><strong>Hạ gói</strong> (giá tháng mới thấp hơn, từ 31/10/2026). Gói hiện tại giữ tới hết kỳ (đang trả trước thì tới hết kỳ trả trước). Gói mới áp dụng từ ngày đầu kỳ kế, hoá đơn kỳ đó tính theo giá mới; Embra không hoàn phần chênh lệch của kỳ đang chạy. Bạn đổi ý được trước ngày đó bằng cách chọn lại gói hiện tại. Hạ gói bị từ chối nếu workspace đang vượt giới hạn của gói thấp hơn ở những thứ bạn tự gỡ được (tên miền riêng, staging, preview, dung lượng, số database). Cỡ app được tự giảm cho vừa gói mới, áp dụng ở lần deploy sau. Tới ngày đổi mà workspace vẫn vượt giới hạn thì gói hiện tại được giữ và tính tiền, Embra thử lại mỗi ngày.</li>
+    <li><strong>Staging và phần mua thêm trong kỳ trả trước 3, 6, 12 tháng.</strong> Được báo giá cho phần còn lại của kỳ ở mức giảm của kỳ, chỉ có hiệu lực khi bạn đã thanh toán khoản đó. Console chưa làm được việc này; gửi email tới <a href="mailto:hello@embra.cloud">hello@embra.cloud</a> để Embra làm giúp. Giá mỗi tháng của kỳ đã trả không đổi trong suốt kỳ.</li>
+    <li><strong>Hết kỳ trả trước.</strong> Hoá đơn quay về theo tháng, theo giá niêm yết lúc đó. Embra báo trước qua console và email ít nhất 7 ngày làm việc trước ngày hết kỳ (kỳ 12 tháng: từ 30 ngày trước), kèm giá tháng sẽ áp dụng. Bạn gia hạn trước được để giữ mức giảm.</li>
+    <li><strong>Hoàn tiền kỳ trả trước.</strong> Trong 14 ngày kể từ ngày kỳ trả trước bắt đầu (ngày Embra nhận đủ tiền), nếu bạn ngừng dùng (xoá workspace hoặc báo qua email), Embra hoàn 100% số tiền của kỳ: hệ thống ghi phần chưa dùng vào số dư, phần còn lại Embra chuyển khoản cùng lúc xử lý yêu cầu hoàn. Sau 14 ngày, phần còn lại chưa dùng của kỳ (tính theo ngày, ở giá mỗi tháng đã giảm của kỳ) ghi thành số dư của bạn.</li>
+    <li><strong>Chuyển project sang người trả tiền khác</strong> (ví dụ agency bàn giao cho khách) trong kỳ trả trước: kỳ đã trả đi theo project. Embra làm thủ công khi bạn yêu cầu.</li>
+  </ul>
+
+  <p id="goi-pool"><strong>Gói pool</strong> (từ 15/11/2026; giá ở <a href="/bang-gia/#goi-pool">Bảng giá</a>). Workspace gói pool mua một pool RAM (bước 128 MiB) và disk (bước 1 GB = 1 GiB) dùng chung cho mọi app, PostgreSQL, bucket, staging và preview của nó. Các quy định ở trên áp dụng cho gói pool, trừ những điểm sau:</p>
+  <ul>
+    <li><strong>Giá.</strong> Mỗi workspace trả phần RAM và disk của pool. Tài khoản thanh toán trả thêm phí <strong>Bảo hiểm dữ liệu</strong> (trước đây gọi là phí nền, từ 17/11/2026) mỗi tháng, một lần dù có nhiều workspace gói pool, chỉ khi còn ít nhất một workspace gói pool đang chạy. Mỗi dòng làm tròn xuống 1.000đ.</li>
+    <li><strong>Mua.</strong> Từ workspace chưa có tài khoản thanh toán (ví dụ đang dùng thử), chỉ trả theo tháng. Số tiền gồm pool và phí Bảo hiểm dữ liệu cho một kỳ, tính từ ngày pool được kích hoạt. Pool chỉ kích hoạt khi Embra nhận đủ tiền; khi đó workspace hết thời hạn dùng thử, app và dữ liệu giữ nguyên. Credit khuyến mãi trả tối đa bằng phần pool, không trả phí Bảo hiểm dữ liệu.</li>
+    <li><strong>Chưa kích hoạt được.</strong> Tiền về đủ mà pool chưa kích hoạt được (ví dụ máy đã đầy) thì tiền nằm trong số dư, console ghi lý do và Embra tự thử lại khi có thể. Bạn yêu cầu hoàn số dư được theo 4.2.</li>
+    <li><strong>Tăng pool giữa kỳ.</strong> Trả trước phần theo ngày từ hôm nay (tính cả hôm nay) tới hết kỳ, làm tròn xuống 1.000đ, phần lẻ vào hoá đơn sau; số dư được trừ trước. Pool tăng khi đã trả đủ. Mã thanh toán dùng được tới hết ngày cuối của kỳ hiện tại; tiền về sau ngày đó hoặc chưa đủ thì ghi vào số dư và pool không đổi. Hoá đơn quá hạn không chặn việc tăng hay giảm pool. Tăng RAM có thể bị từ chối khi máy không đủ chỗ; tiền đã về mà pool chưa tăng được thì tiền nằm trong số dư.</li>
+    <li><strong>Giảm pool giữa kỳ.</strong> Áp dụng ngay. Phần chưa dùng, tính từ ngày mai tới hết kỳ và làm tròn lên, thành số dư; phần đã trả bằng credit khuyến mãi quay về credit khuyến mãi. Pool mới phải đủ cho cỡ đã cấp cho app và PostgreSQL; dung lượng một PostgreSQL đã tạo không giảm được.</li>
+    <li><strong>PostgreSQL đang chạy</strong> (từ 17/11/2026) giữ RAM và dung lượng hiện có khi bạn mua hoặc tăng pool. Bạn tăng được RAM và disk của PostgreSQL đang chạy trong phần còn trống của pool, không khởi động lại; tham số bộ nhớ của PostgreSQL (shared_buffers) áp ở lần PostgreSQL khởi động kế. Chưa giảm được.</li>
+    <li><strong>Xoá workspace gói pool.</strong> Phần chưa dùng của kỳ, tính từ ngày mai, thành số dư (phần trả bằng credit khuyến mãi quay về credit; credit khuyến mãi của workspace mất như 4.3). Nếu đó là workspace gói pool cuối cùng của tài khoản, phí Bảo hiểm dữ liệu dừng và phần chưa dùng của phí này cũng thành số dư.</li>
+    <li>Gói pool chưa có trả trước 3, 6, 12 tháng. Workspace ở Start, Build, Grow hoặc do agency trả chưa chuyển được sang gói pool trong console.</li>
   </ul>
 
   <h2 id="su-dung">5. Sử dụng hợp lệ</h2>
@@ -156,47 +189,60 @@
     <li>dùng Embra làm CDN video hoặc phân phối file tải lớn;</li>
     <li>tìm cách vượt giới hạn tài nguyên, vượt cách ly giữa các workspace, hoặc dùng tài nguyên theo cách làm ảnh hưởng tới khách hàng khác (ví dụ đào tiền mã hoá).</li>
   </ul>
-  <p><strong>Băng thông fair-use.</strong> Băng thông không giới hạn theo nghĩa không có hạn mức riêng, nhưng máy chủ dùng chung. Khi một environment chiếm băng thông đủ làm ảnh hưởng khách khác, Embra liên hệ bạn và có thể giới hạn tốc độ của environment đó. Khi một environment bị tấn công DDoS, Embra có thể giới hạn hoặc chặn traffic của environment bị tấn công thay vì tắt cả máy; trong thời gian đó app đó có thể chậm hoặc không truy cập được.</p>
+  <p id="fair-use"><strong>Băng thông fair-use.</strong> Băng thông không giới hạn theo nghĩa không có hạn mức riêng, nhưng máy chủ dùng chung. Khi một environment chiếm băng thông đủ làm ảnh hưởng khách khác, Embra liên hệ bạn và có thể giới hạn tốc độ của environment đó.</p>
+  <p><strong>DDoS.</strong> Khi một environment bị tấn công DDoS, Embra có thể giới hạn hoặc chặn traffic của environment bị tấn công thay vì tắt cả máy. Trong thời gian đó app có thể chậm hoặc không truy cập được.</p>
   <p>Báo cáo lạm dụng gửi tới <a href="mailto:abuse@embra.cloud">abuse@embra.cloud</a>.</p>
 
   <h2 id="trach-nhiem">6. Trách nhiệm của bạn</h2>
   <ul>
-    <li><strong>Mã nguồn và nội dung:</strong> bạn có quyền dùng mã nguồn, dữ liệu và nội dung bạn đưa lên Embra, và chịu trách nhiệm về chúng.</li>
-    <li><strong>Dữ liệu người dùng cuối:</strong> nếu app của bạn thu thập dữ liệu cá nhân, bạn là bên chịu trách nhiệm theo pháp luật về bảo vệ dữ liệu cá nhân với người dùng đó. Embra xử lý dữ liệu này thay mặt bạn.</li>
-    <li><strong>Secret:</strong> đặt mật khẩu, API key trong secret của Embra, không đưa vào repo, và không in chúng ra log.</li>
-    <li><strong>Sao lưu của riêng bạn:</strong> Embra chạy trên một máy chủ và file trong bucket chưa có bản sao ngoài máy chủ; hãy định kỳ export và giữ bản sao dữ liệu quan trọng ở nơi khác.</li>
-    <li><strong>Tên miền riêng:</strong> bạn quản lý DNS của tên miền mình gắn vào Embra.</li>
+    <li><strong>Mã nguồn và nội dung.</strong> Bạn có quyền dùng mã nguồn, dữ liệu và nội dung bạn đưa lên Embra, và chịu trách nhiệm về chúng.</li>
+    <li><strong>Dữ liệu người dùng cuối.</strong> App của bạn thu thập dữ liệu cá nhân thì bạn là bên chịu trách nhiệm theo pháp luật về bảo vệ dữ liệu cá nhân với người dùng đó. Embra xử lý dữ liệu này thay mặt bạn.</li>
+    <li><strong>Secret.</strong> Đặt mật khẩu, API key trong secret của Embra, không đưa vào repo, không in ra log.</li>
+    <li><strong>Sao lưu của riêng bạn.</strong> Embra chạy trên một máy chủ và file trong bucket chưa có bản sao ngoài máy chủ, nên bạn cần định kỳ export và giữ bản sao dữ liệu quan trọng ở nơi khác.</li>
+    <li><strong>Tên miền riêng.</strong> Bạn quản lý DNS của tên miền mình gắn vào Embra.</li>
   </ul>
 
   <h2 id="tam-ngung">7. Tạm ngưng và chấm dứt</h2>
   <ul>
-    <li>Khi nhận báo cáo lạm dụng, mình kiểm tra trước khi quyết định; Embra không tự quét nội dung của bạn và không tự động tạm ngưng. Nếu vi phạm mục 5, Embra có thể tạm ngưng một environment hoặc cả workspace.</li>
-    <li>Embra cũng có thể tạm ngưng workspace khi hoá đơn quá hạn, theo điều kiện ở mục 4.</li>
-    <li>Khi bị tạm ngưng: app bị gỡ khỏi Internet và dừng chạy, workspace chỉ đọc được, không export được trong thời gian tạm ngưng. Dữ liệu và bản sao lưu được giữ nguyên, không bị xoá tự động.</li>
-    <li>Nếu cho rằng bị tạm ngưng nhầm, gửi khiếu nại tới <a href="mailto:abuse@embra.cloud">abuse@embra.cloud</a>. Mình xem xét lại và gỡ tạm ngưng nếu báo cáo sai.</li>
-    <li>Bạn có thể ngừng dùng bất cứ lúc nào bằng cách xoá environment hoặc xoá workspace (owner). Embra ngừng tính tiền từ lúc xoá workspace.</li>
-    <li>Nếu Embra ngừng cung cấp dịch vụ, mình báo trước để bạn có thời gian export dữ liệu.</li>
+    <li>Khi nhận báo cáo lạm dụng, Embra kiểm tra trước khi quyết định. Embra không tự quét nội dung của bạn và không tự động tạm ngưng. Vi phạm mục 5 thì Embra có thể tạm ngưng một environment hoặc cả workspace.</li>
+    <li>Embra cũng có thể tạm ngưng workspace khi hoá đơn quá hạn, theo điều kiện ở <a href="#cham-thanh-toan">4.4</a>.</li>
+    <li>Khi bị tạm ngưng: app bị gỡ khỏi Internet và dừng chạy, workspace chỉ đọc được, không export được trong thời gian tạm ngưng. Database và backup vẫn chạy; dữ liệu và bản sao lưu được giữ nguyên, không bị xoá tự động.</li>
+    <li>Tạm dừng khi hết dùng thử mà chưa nạp tiền theo quy định riêng ở <a href="#tam-dung-dung-thu">mục 3</a>.</li>
+    <li>Cho rằng bị tạm ngưng nhầm thì gửi khiếu nại tới <a href="mailto:abuse@embra.cloud">abuse@embra.cloud</a>. Embra xem xét lại và gỡ tạm ngưng nếu báo cáo sai.</li>
+    <li>Bạn ngừng dùng được bất cứ lúc nào bằng cách xoá environment hoặc xoá workspace (owner). Embra ngừng tính tiền workspace từ lúc xoá; với tài khoản giá theo usage, phí tài khoản của chu kỳ đang chạy vẫn tính đủ (4.1).</li>
+    <li>Nếu Embra ngừng cung cấp dịch vụ, Embra báo trước để bạn có thời gian export dữ liệu.</li>
   </ul>
 
   <h2 id="du-lieu">8. Export và xoá dữ liệu</h2>
   <ul>
     <li>Owner hoặc admin export được từng environment: dump database, image app, cấu hình và (nếu chọn) file trong bucket. Link tải có hiệu lực 24 giờ.</li>
-    <li>Xoá environment hoặc workspace sẽ xoá database, bản sao lưu, bucket và log của chúng. Sau khi xoá, Embra không khôi phục lại được. Chi tiết những gì bị xoá và những gì được giữ lại nằm ở <a href="/privacy/#xoa">Chính sách quyền riêng tư</a>.</li>
+    <li>Xoá environment hoặc workspace sẽ xoá database, bản sao lưu, bucket và log của chúng. Sau khi xoá, Embra không khôi phục lại được. Những gì bị xoá và những gì được giữ lại ghi ở <a href="/privacy/#xoa">Chính sách quyền riêng tư</a>.</li>
   </ul>
 
   <h2 id="gioi-han">9. Giới hạn trách nhiệm</h2>
   <ul>
-    <li>Embra được cung cấp ở trạng thái beta, "như hiện có". Mình cố gắng giữ dịch vụ ổn định và dữ liệu an toàn, nhưng không bảo đảm dịch vụ không gián đoạn hay không có lỗi.</li>
+    <li>Embra được cung cấp ở trạng thái beta, "như hiện có". Embra cố giữ dịch vụ ổn định và dữ liệu an toàn, nhưng không bảo đảm dịch vụ không gián đoạn hay không có lỗi.</li>
     <li>Trong phạm vi pháp luật cho phép, Embra không chịu trách nhiệm về thiệt hại gián tiếp như mất doanh thu, mất cơ hội kinh doanh hay mất dữ liệu mà bạn có thể tránh bằng cách giữ bản export riêng.</li>
     <li>Trong phạm vi pháp luật cho phép, tổng trách nhiệm của Embra với bạn không vượt quá số tiền bạn đã trả cho Embra trong 3 tháng trước sự việc.</li>
   </ul>
 
   <h2 id="thay-doi">10. Thay đổi điều khoản</h2>
-  <p>Khi đổi điều khoản, mình cập nhật dòng "Phiên bản" ở đầu trang và báo trước qua email những thay đổi bất lợi cho bạn. Nếu không đồng ý, bạn có thể ngừng dùng và export dữ liệu trước ngày áp dụng.</p>
+  <p>Khi đổi điều khoản, Embra cập nhật dòng "Phiên bản" ở đầu trang, ghi vào <a href="#lich-su">Lịch sử thay đổi</a>, và báo trước qua email những thay đổi bất lợi cho bạn. Không đồng ý thì bạn ngừng dùng và export dữ liệu trước ngày áp dụng.</p>
 
   <h2 id="luat">11. Luật áp dụng và liên hệ</h2>
-  <p>Điều khoản này theo pháp luật Việt Nam. Khi có tranh chấp, hai bên thương lượng trước; nếu không thành, tranh chấp được giải quyết tại toà án có thẩm quyền tại Việt Nam.</p>
+  <p>Điều khoản này theo pháp luật Việt Nam. Khi có tranh chấp, hai bên thương lượng trước; không thành thì tranh chấp được giải quyết tại toà án có thẩm quyền tại Việt Nam.</p>
   <p>Liên hệ: <a href="mailto:hello@embra.cloud">hello@embra.cloud</a> · Zalo <a href="https://zalo.me/0329589421">0329589421</a> · Báo cáo lạm dụng: <a href="mailto:abuse@embra.cloud">abuse@embra.cloud</a>.</p>
+
+  <h2 id="lich-su">Lịch sử thay đổi</h2>
+  <ul>
+    <li><strong>09/12/2026:</strong> hết dùng thử mà chưa nạp tiền thì tạm dừng, giữ dữ liệu 30 ngày, không tính tiền; credit khuyến mãi và thưởng giới thiệu của tài khoản giá theo usage; phí tài khoản khi xoá workspace; tạm ngưng khi quá hạn (mục 3, 4, 7). Trình bày lại cho dễ đọc, phần gói cũ gom về 4.5.</li>
+    <li><strong>08/12/2026:</strong> giá theo usage, nạp tiền, băng thông và dùng thử 14 ngày (mục 3, 4, 5, 7).</li>
+    <li><strong>17/11/2026:</strong> ngừng bán Start, Build, Grow cho workspace mới; tăng PostgreSQL đang chạy; phí Bảo hiểm dữ liệu (trước đây là phí nền) (mục 4).</li>
+    <li><strong>15/11/2026:</strong> gói pool (mục 4).</li>
+    <li><strong>14/11/2026:</strong> tạm ngưng khi chậm thanh toán (mục 4).</li>
+    <li><strong>05/11/2026:</strong> credit khuyến mãi (mục 4).</li>
+    <li><strong>31/10/2026:</strong> quy định đổi gói mới (mục 4).</li>
+  </ul>
 </main>
 <footer><a href="/privacy/">Quyền riêng tư</a><a href="/bang-gia/">Bảng giá</a><a href="https://docs.embra.cloud/">Tài liệu</a><a href="https://status.embra.cloud/">Trạng thái hệ thống</a><a href="https://console.embra.cloud/">Đăng nhập console</a><a href="mailto:hello@embra.cloud">hello@embra.cloud</a><br>Embra là dịch vụ beta trả phí do một cá nhân vận hành. © 2026 Embra.</footer>
 </body>
