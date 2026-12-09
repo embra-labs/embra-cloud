@@ -34,8 +34,8 @@
       <button type="button" class="print" onclick="window.print()">In / Lưu PDF</button>
     </div>
     <dl class="meta">
-      <div><dt>Phiên bản</dt><dd>2026-11-16</dd></div>
-      <div><dt>Hiệu lực</dt><dd>Từ ngày công bố phiên bản này (2026-11-16)</dd></div>
+      <div><dt>Phiên bản</dt><dd>2026-12-09</dd></div>
+      <div><dt>Hiệu lực</dt><dd>Từ ngày công bố phiên bản này (2026-12-09)</dd></div>
       <div><dt>Áp dụng cho</dt><dd>Dịch vụ Embra: console, CLI, API, MCP và app chạy trên Embra</dd></div>
       <div><dt>Căn cứ pháp lý</dt><dd>Luật Bảo vệ dữ liệu cá nhân 91/2025/QH15; Nghị định 356/2025/NĐ-CP (sửa đổi bởi Nghị định 392/2026/NĐ-CP); Luật Bảo vệ quyền lợi người tiêu dùng 19/2023/QH15</dd></div>
       <div><dt>Ngôn ngữ</dt><dd>Tiếng Việt (bản gốc). <a href="/privacy/en/" hreflang="en">Bản tiếng Anh</a> là bản dịch.</dd></div>
@@ -244,8 +244,10 @@
       <li>Máy chủ điều khiển của Embra không ghi IP của bạn vào log. Ngoại lệ: đăng nhập CLI lưu IP như ở <a href="#tai-khoan">mục 3</a>; báo cáo lạm dụng chỉ lưu HMAC một chiều của IP người báo (IPv6 tính theo dải /64), không lưu IP gốc.</li>
       <li>Request từ người dùng cuối đi qua edge của Embra rồi tới app. App của bạn nhận địa chỉ IP của họ qua header <code>X-Forwarded-For</code>; app lưu gì là do bạn quyết định.</li>
     </ul>
+    <h3 id="thong-ke-console">Thống kê sử dụng console</h3>
+    <p>Để biết màn nào khó dùng, console gửi về Embra lượt xem từng màn và một số thao tác cố định (ví dụ mở hộp khôi phục, bấm "Cách sửa", mở ⌘K) kèm vai trò của bạn trong workspace. Đường dẫn được che mã trước khi gửi, ví dụ <code>/p/:project/e/:env</code>; không gửi mã workspace, project, environment, tên, email, nội dung lỗi hay số tiền. Console gửi tới chính máy chủ Embra, máy chủ chuyển tiếp sang Plausible do Embra tự chạy tại stats.embra.cloud. Plausible không đặt cookie, không lưu IP và không nhận diện từng người; số liệu chỉ ở dạng tổng. Trình duyệt bật Do Not Track thì console không gửi gì.</p>
     <h3 id="website">Website embra.cloud</h3>
-    <p>Website này được phục vụ qua GitHub Pages, nên GitHub nhận địa chỉ IP của người xem theo chính sách của GitHub. Để đếm lượt xem, Embra tự chạy Plausible tại stats.embra.cloud, không đặt cookie và không lưu IP, như mô tả ở <a href="/chinh-sach-du-lieu.html">thông báo của waitlist</a>. Trang chủ hiển thị badge của Unikorn.vn, ảnh được tải từ server của Unikorn nên Unikorn cũng nhận địa chỉ IP của người xem.</p>
+    <p>Website này được phục vụ qua GitHub Pages, nên GitHub nhận địa chỉ IP của người xem theo chính sách của GitHub. Để đếm lượt xem, Embra tự chạy Plausible tại stats.embra.cloud, không đặt cookie và không lưu IP, Trang chủ hiển thị badge của Unikorn.vn, ảnh được tải từ server của Unikorn nên Unikorn cũng nhận địa chỉ IP của người xem.</p>
   </section>
 
   <section class="s" id="truy-cap" aria-labelledby="h-truy-cap">
@@ -290,7 +292,7 @@
         <tr><td data-k="Bên">SePay</td><td data-k="Mục đích">Đọc giao dịch của tài khoản TPBank nhận tiền và báo cho Embra</td><td data-k="Dữ liệu">Số tiền, ngày, mã tham chiếu, nội dung chuyển khoản</td><td data-k="Nơi xử lý">Việt Nam</td></tr>
         <tr><td data-k="Bên">TPBank</td><td data-k="Mục đích">Ngân hàng nhận tiền chuyển khoản</td><td data-k="Dữ liệu">Thông tin giao dịch, như mọi chuyển khoản ngân hàng</td><td data-k="Nơi xử lý">Việt Nam</td></tr>
         <tr><td data-k="Bên">Telegram</td><td data-k="Mục đích">Gửi cảnh báo vận hành cho người vận hành</td><td data-k="Dữ liệu">Mã workspace, environment, tài khoản thanh toán, giao dịch, số tiền, loại và mã báo cáo lạm dụng. Không chứa email, tên người trả, nội dung chuyển khoản hay dữ liệu app.</td><td data-k="Nơi xử lý">Ngoài Việt Nam</td></tr>
-        <tr><td data-k="Bên">Oracle Cloud</td><td data-k="Mục đích">Máy chủ chạy trang trạng thái status.embra.cloud, Plausible (stats.embra.cloud) và API waitlist</td><td data-k="Dữ liệu">Số liệu lượt xem website (không cookie, không lưu IP); dữ liệu waitlist theo <a href="/chinh-sach-du-lieu.html">thông báo riêng</a></td><td data-k="Nơi xử lý">Amsterdam, Hà Lan</td></tr>
+        <tr><td data-k="Bên">Oracle Cloud</td><td data-k="Mục đích">Máy chủ chạy trang trạng thái status.embra.cloud và Plausible (stats.embra.cloud)</td><td data-k="Dữ liệu">Số liệu lượt xem website và thống kê sử dụng console ở dạng tổng (không cookie, không lưu IP)</td><td data-k="Nơi xử lý">Amsterdam, Hà Lan</td></tr>
         <tr><td data-k="Bên">Let's Encrypt</td><td data-k="Mục đích">Cấp chứng chỉ HTTPS</td><td data-k="Dữ liệu">Tên miền của app, kể cả tên miền riêng. Tên miền được công khai trong nhật ký Certificate Transparency.</td><td data-k="Nơi xử lý">Hoa Kỳ</td></tr>
         <tr><td data-k="Bên">Cloudflare</td><td data-k="Mục đích">Quản lý DNS cho onembra.com; chỉ làm DNS, lưu lượng tới app không đi qua Cloudflare</td><td data-k="Dữ liệu">Truy vấn DNS tới tên miền app</td><td data-k="Nơi xử lý">Ngoài Việt Nam</td></tr>
       </tbody>
@@ -469,6 +471,7 @@
     <p>Khi đổi nội dung, Embra cập nhật dòng "Phiên bản" ở đầu trang, thêm một dòng vào lịch sử dưới đây và sửa bản tiếng Anh cho khớp. Thay đổi bất lợi cho bạn (thu thêm dữ liệu, thêm bên nhận, giữ lâu hơn, dùng cho mục đích mới) được báo qua email cho owner các workspace trước khi áp dụng.</p>
     <h3 id="lich-su">Lịch sử phiên bản</h3>
     <ol class="history">
+      <li><span class="v">2026-12-09</span>Thêm mục Thống kê sử dụng console: lượt xem màn và một số thao tác, đường dẫn đã che mã, gửi qua máy chủ Embra tới Plausible tự chạy, không cookie, không lưu IP. Bỏ API waitlist khỏi bảng bên nhận (đã ngừng).</li>
       <li><span class="v">2026-11-16</span>Bản sao lưu database của app ở Cloudfly (gói trả phí) được khoá 3 tới 4 ngày, gia hạn liên tục, từ 2026-11-15: trong thời gian khoá không ai xoá hay sửa được, kể cả Embra, và không xoá sớm được theo yêu cầu. Bỏ "vùng riêng" cho file hết hạn hoặc bị thay thế (không còn dùng); thời hạn xoá không đổi: chậm nhất 7 ngày, cả khi xoá environment. Sửa mục 6, mục 11 và bảng thời hạn lưu cho khớp.</li>
       <li><span class="v">2026-11-13</span>Thêm sao lưu database điều khiển: mỗi giờ, mã hoá trên máy chủ, chép sang Cloudfly tại Hà Nội (Cloudfly không giải mã được), mỗi bản khoá 7 ngày và tự xoá chậm nhất 10 ngày sau khi tạo. Cloudfly nhận thêm bản sao đã mã hoá này. Sửa mục 6, bảng bên nhận dữ liệu, bảng thời hạn lưu và đoạn xoá tài khoản cho khớp.</li>
       <li><span class="v">2026-11-13</span>Sửa thời hạn xoá bản sao lưu khi xoá environment hoặc workspace: bản ở Cloudfly chậm nhất 7 ngày, thường vài phút tới vài giờ (trước đây trang ghi toàn bộ việc xoá "thường xong trong vài phút", không đúng với bản ở Cloudfly); bản trên máy chủ thường trong khoảng 1 phút. Thêm: file sao lưu đã hết hạn hoặc bị thay thế ở Cloudfly tự xoá sau 7 ngày; xác nhận đã xoá bằng email khi bạn yêu cầu.</li>
