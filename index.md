@@ -6,13 +6,13 @@ Embra là hosting app và PostgreSQL cho developer và team nhỏ tại Việt N
 
 Bạn đang xây website, web app hoặc API; người viết code cũng là người cấu hình server và deploy. Embra hướng tới việc giảm phần vận hành bạn phải tự nối giữa app và database. Có thể bắt đầu từ frontend rồi thêm backend.
 
-**Cập nhật 05/11/2026:** beta trả phí, nhận app production trong giới hạn từng gói; tự đăng ký được: đăng nhập console bằng GitHub (tài khoản từ 30 ngày tuổi) là có workspace dùng thử miễn phí 14 ngày. Giá theo usage: phí tài khoản 49.000đ, mỗi database production 79.000đ, RAM 260.000đ mỗi GiB dùng thật: [bảng giá](https://embra.cloud/bang-gia/).
+**Cập nhật 09/12/2026:** beta trả phí, nhận app production trong giới hạn tài nguyên của beta; tự đăng ký được: đăng nhập console bằng GitHub (tài khoản từ 30 ngày tuổi) là có workspace dùng thử miễn phí 14 ngày. Giá theo usage: phí tài khoản 49.000đ, mỗi database production 79.000đ, RAM 260.000đ mỗi GiB dùng thật: [bảng giá](https://embra.cloud/bang-gia/).
 
 [Bắt đầu ở đây](https://docs.embra.cloud/bat-dau/bat-dau-nhanh/) · [Tài liệu](https://docs.embra.cloud/) · [Trạng thái hệ thống](https://status.embra.cloud/) · [Đăng nhập console](https://console.embra.cloud/) · [Engineering](https://embra.cloud/engineering/) · [Bảng giá](https://embra.cloud/bang-gia/) · [Đăng ký](https://embra.cloud/#join) · [Hỗ trợ](https://github.com/embra-labs/.github/blob/main/SUPPORT.md)
 
-## Có gì trong beta (cập nhật 24/10/2026)
+## Có gì trong beta (cập nhật 09/12/2026)
 
-Deploy từ GitHub qua dashboard, Embra tự build từ source. PostgreSQL riêng, review migration trước khi chạy, backup liên tục và restore theo thời điểm. Worker, cron và bucket lưu file theo từng gói. Domain riêng + HTTPS, log và metrics, CLI và MCP (`embra mcp`: agent đề xuất và đọc trạng thái, chỉ owner duyệt production), tự xuất app và dữ liệu trên dashboard (Cài đặt → Export). Máy chủ tại TP.HCM.
+Deploy từ GitHub qua dashboard, Embra tự build từ source. PostgreSQL riêng, review migration trước khi chạy, backup liên tục và restore theo thời điểm. Worker, cron và bucket lưu file. Domain riêng + HTTPS, log và metrics, CLI và MCP (`embra mcp`: agent đề xuất và đọc trạng thái, chỉ owner duyệt production; agent chạy trong terminal đã `embra login` thì dùng quyền của người dùng trong 12 giờ), tự xuất app và dữ liệu trên dashboard (Cài đặt → Export). Máy chủ tại TP.HCM.
 
 Beta tập trung vào frontend, Node.js / Next.js và PostgreSQL. Chưa có: queue, auth, email, realtime (roadmap).
 
@@ -57,8 +57,8 @@ Bạn chịu trách nhiệm code và logic ứng dụng. Hoàng Xuân trực ti�
 
 1. Đăng nhập [console](https://console.embra.cloud/) bằng GitHub; workspace dùng thử 14 ngày được tạo ngay.
 2. Deploy theo [Bắt đầu nhanh](https://docs.embra.cloud/bat-dau/bat-dau-nhanh/).
-3. Chọn gói ([bảng giá](https://embra.cloud/bang-gia/)) và trả bằng VietQR khi muốn giữ app.
+3. Nạp tiền bằng VietQR trước khi hết dùng thử nếu muốn giữ app ([bảng giá](https://embra.cloud/bang-gia/)). Chưa từng nạp thì hết dùng thử app tạm dừng, dữ liệu giữ 30 ngày rồi bị xoá.
 
-Backup PostgreSQL có bản sao ngoài máy chủ, trên object storage tại Hà Nội. Beta nhận app production trong giới hạn từng gói. Giá theo usage: phí tài khoản 49.000đ, mỗi database production 79.000đ, RAM 260.000đ mỗi GiB dùng thật, nạp trước bằng VietQR ([bảng giá](https://embra.cloud/bang-gia/)); chưa xuất hoá đơn VAT vì chưa có pháp nhân. Máy chủ đặt tại Việt Nam.
+Backup PostgreSQL có bản sao ngoài máy chủ, trên object storage tại Hà Nội. Beta nhận app production trong giới hạn tài nguyên của beta. Giá theo usage: phí tài khoản 49.000đ, mỗi database production 79.000đ, RAM 260.000đ mỗi GiB dùng thật, nạp trước bằng VietQR ([bảng giá](https://embra.cloud/bang-gia/)); chưa xuất hoá đơn VAT vì chưa có pháp nhân. Máy chủ đặt tại Việt Nam.
 
 [Changelog](https://github.com/embra-labs/.github/blob/main/docs/changelog.md) · [Hỗ trợ / báo lỗi](https://github.com/embra-labs/.github/blob/main/SUPPORT.md) · [hello@embra.cloud](mailto:hello@embra.cloud) · [Thông báo xử lý dữ liệu](https://embra.cloud/chinh-sach-du-lieu.html) · [Thông tin cho agent](https://embra.cloud/llms.txt)
