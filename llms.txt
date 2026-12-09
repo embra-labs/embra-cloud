@@ -14,7 +14,7 @@ VND mỗi tháng, nạp trước bằng VietQR (tối thiểu 100.000đ), hết 
 - Database production: 79.000đ mỗi database cho database thứ 1 đến 3, 49.000đ từ database thứ 4; tính theo giờ database tồn tại.
 - RAM 260.000đ mỗi GiB, tính trên RAM dùng thật (p95 mỗi ngày), không phải RAM đặt trước.
 - Database disk 8.000đ mỗi GB; bucket 3.500đ mỗi GB.
-- Băng thông không giới hạn theo fair-use: 1 TB egress đầu miễn phí mỗi tài khoản mỗi tháng, vượt 2.000đ mỗi GB. Không dùng làm CDN video hoặc file tải lớn.
+- Băng thông không giới hạn theo fair-use: 1 TB egress đầu miễn phí mỗi tài khoản mỗi tháng, vượt 200đ mỗi GB. Không dùng làm CDN video hoặc file tải lớn.
 - Staging, preview, fork database: không tính phí database nếu không gắn tên miền riêng; gắn tên miền thì tính như production. RAM vẫn tính theo dùng thật. CPU không tính tiền.
 - Hết số dư: không dừng gì, Embra gửi email nhắc. Hoá đơn quá hạn đi theo thang quá hạn trong điều khoản; database và backup không bao giờ bị dừng vì tiền.
 - Dùng thử 14 ngày miễn phí với 1 database (tài khoản mới).

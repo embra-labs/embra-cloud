@@ -112,7 +112,7 @@
     <li><strong>Hết số dư.</strong> Embra không dừng gì giữa chu kỳ, chỉ gửi email nhắc. Hoá đơn không đủ số dư để trừ thành hoá đơn cần chuyển khoản và theo quy định chậm thanh toán (4.4). Trong thời gian quá hạn, bạn chưa tạo thêm database production hay tăng cỡ app, database được; giảm thì vẫn được. Database và backup không bao giờ bị dừng hoặc xoá vì tiền.</li>
     <li><strong>Staging, preview, fork database.</strong> Không tính phí database nếu environment không gắn tên miền riêng đã xác minh. Gắn tên miền thì tính như production, theo giờ từ lúc xác minh. RAM của các environment này vẫn tính theo dùng thật. CPU không tính tiền.</li>
     <li><strong>Hoàn tiền.</strong> Hoá đơn đã lập theo usage đã dùng không hoàn. Số dư chưa dùng hoàn theo 4.2. Xoá workspace thì ngừng tính usage của workspace đó từ lúc xoá; usage tới lúc đó vẫn vào hoá đơn. Phí tài khoản của chu kỳ đang chạy vẫn tính đủ, không chia theo ngày. Chu kỳ không có usage nào thì không có hoá đơn.</li>
-    <li><strong>Băng thông.</strong> Không giới hạn theo fair-use. Mỗi tài khoản có 1 TB egress miễn phí mỗi chu kỳ, vượt tính 2.000đ mỗi GB. Cách dùng bị coi là quá mức ở mục 5.</li>
+    <li><strong>Băng thông.</strong> Không giới hạn theo fair-use. Mỗi tài khoản có 1 TB egress miễn phí mỗi chu kỳ, vượt tính 200đ mỗi GB. Cách dùng bị coi là quá mức ở mục 5.</li>
   </ul>
 
   <h3 id="so-du">4.2. Số dư và hoàn tiền</h3>
@@ -190,7 +190,7 @@
     <li>tìm cách vượt giới hạn tài nguyên, vượt cách ly giữa các workspace, hoặc dùng tài nguyên theo cách làm ảnh hưởng tới khách hàng khác (ví dụ đào tiền mã hoá).</li>
   </ul>
   <p id="fair-use"><strong>Băng thông fair-use.</strong> Băng thông không giới hạn theo nghĩa không có hạn mức riêng, nhưng máy chủ dùng chung. Khi một environment chiếm băng thông đủ làm ảnh hưởng khách khác, Embra liên hệ bạn và có thể giới hạn tốc độ của environment đó.</p>
-  <p><strong>DDoS.</strong> Khi một environment bị tấn công DDoS, Embra có thể giới hạn hoặc chặn traffic của environment bị tấn công thay vì tắt cả máy. Trong thời gian đó app có thể chậm hoặc không truy cập được.</p>
+  <p><strong>DDoS.</strong> Khi một environment bị tấn công DDoS, Embra có thể giới hạn hoặc chặn traffic của environment bị tấn công thay vì tắt cả máy. Trong thời gian đó app có thể chậm hoặc không truy cập được. Traffic do tấn công không tính phí egress.</p>
   <p>Báo cáo lạm dụng gửi tới <a href="mailto:abuse@embra.cloud">abuse@embra.cloud</a>.</p>
 
   <h2 id="trach-nhiem">6. Trách nhiệm của bạn</h2>
@@ -235,6 +235,7 @@
 
   <h2 id="lich-su">Lịch sử thay đổi</h2>
   <ul>
+    <li><strong>09/12/2026:</strong> egress vượt 1 TB giảm từ 2.000đ xuống 200đ mỗi GB, áp dụng cho chu kỳ bắt đầu từ 10/12/2026; traffic do tấn công không tính phí (mục 4, 5).</li>
     <li><strong>09/12/2026:</strong> giá không cộng VAT, chưa xuất hoá đơn VAT vì Embra chưa có pháp nhân (mục 4).</li>
     <li><strong>09/12/2026:</strong> hết dùng thử mà chưa nạp tiền thì tạm dừng, giữ dữ liệu 30 ngày, không tính tiền; credit khuyến mãi và thưởng giới thiệu của tài khoản giá theo usage; phí tài khoản khi xoá workspace; tạm ngưng khi quá hạn (mục 3, 4, 7). Trình bày lại cho dễ đọc, phần gói cũ gom về 4.5.</li>
     <li><strong>08/12/2026:</strong> giá theo usage, nạp tiền, băng thông và dùng thử 14 ngày (mục 3, 4, 5, 7).</li>
