@@ -108,3 +108,15 @@ p:has(>em){color:var(--ink-3)}
 .pg-price .end p a{color:var(--ink)}
 .pg-price .end a.btn{padding:13px 18px}
 .pg-price .plan .name,.pg-price .plan .per,.pg-price .plan .spec,.pg-price .hero .formula,.pg-price .hero .fine{font-family:var(--font-sans)}
+
+/* dọn phần còn sót của style cũ: góc vuông, chữ mono viết hoa */
+button,textarea,input[type=text],input[type=email],select,.opts label,.tools button,.tools a.btn{border-radius:6px}
+button{font-family:var(--font-sans)}
+legend{font-family:var(--font-sans);text-transform:none;letter-spacing:0;font-size:15px;font-weight:600;color:var(--ink)}
+fieldset{border-top-color:var(--line)}
+.opts label,textarea{border-color:var(--line-strong)}
+.tools .lang{font-family:var(--font-sans)}
+dl.meta{border-radius:8px;overflow:hidden}
+.done h2{font-family:var(--font-sans)}
+table{font-variant-numeric:tabular-nums}
+button.print{font:500 13px/20px var(--font-sans);border-color:var(--line-strong);color:var(--ink)}button.print:hover{background:var(--surface-hover);color:var(--ink)}
