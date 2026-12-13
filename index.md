@@ -1,4 +1,4 @@
-# Embra · Production không phải chỗ để chạy thử
+# Embra · Hosting app và PostgreSQL cho code do AI agent viết
 
 Embra là hosting app và PostgreSQL cho developer và team nhỏ tại Việt Nam: build, deploy và theo dõi app trong cùng một project, với review thay đổi database và chuẩn bị phục hồi.
 
@@ -27,21 +27,11 @@ Beta tập trung vào frontend, Node.js / Next.js và PostgreSQL. Chưa có: que
 | [Một lần deploy ở Embra đi qua những đâu?](https://embra.cloud/engineering/how-embra-works/) | Kiến trúc đối chiếu ngày 09/10/2026: kế hoạch, migration, chuyển traffic và giới hạn phục hồi |
 | [Backfill 8 triệu dòng](https://embra.cloud/engineering/backfill-8m/) | Lab 28–30/09/2026: toàn vẹn đạt trong fixture; mục tiêu latency chưa đạt |
 | [backfill-demo](https://github.com/embra-labs/backfill-demo) | Fixture riêng 1.000 dòng, code + CI, kill trước/sau commit và đối chứng sai; không tái lập benchmark cũ |
-| [Flow sản phẩm](https://embra.cloud/#stage) | Minh hoạ flow sản phẩm; chưa phải giao diện phát hành, không chạy trên app thật |
+| [Minh hoạ plan migration](https://embra.cloud/#stage) | Minh hoạ; chưa phải giao diện phát hành, không chạy trên app thật |
 
 Các thử nghiệm dùng dữ liệu tổng hợp. Số thời gian và chi phí trong minh hoạ là ví dụ. Restore về mốc cũ có thể bỏ các lần ghi sau mốc đó; kết quả lab không phải SLA hoặc cam kết phục hồi không mất dữ liệu.
 
 ## Hoàng Xuân / Founder
-
-Mình từng phá hỏng database của công ty.
-
-Khi xây Embra, mình luôn nghĩ về tình huống đó: app đang lỗi, mọi người chờ hệ thống hoạt động lại, còn người xử lý phải tìm xem dữ liệu nào đã mất, backup có dùng được không và restore sẽ mất bao lâu.
-
-Với một team nhỏ, người viết code thường cũng là người deploy và xử lý sự cố. Bạn cần đưa tính năng mới lên, nhưng mỗi thay đổi database lại có thể ảnh hưởng tới dữ liệu đang chạy thật.
-
-Đó là vấn đề mình muốn giải quyết với Embra: thấy rủi ro trước khi chạy migration, có bước review rõ ràng và chuẩn bị đường restore trước khi cần đến nó.
-
-Mình kiểm tra riêng tính toàn vẹn dữ liệu và ảnh hưởng đến app. Trong [lab backfill 8 triệu dòng](https://embra.cloud/engineering/backfill-8m/), toàn vẹn đạt trong fixture nhưng latency chưa đạt mục tiêu. Kết quả và giới hạn phép đo được công bố để người đọc đối chiếu.
 
 Mình trực tiếp xây dựng và support. Embra hiện là dự án cá nhân, chưa có pháp nhân. [GitHub](https://github.com/hxuan190) · [LinkedIn](https://www.linkedin.com/in/hxuan190)
 
