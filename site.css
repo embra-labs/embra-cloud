@@ -129,3 +129,27 @@ dl.meta{border-radius:8px;overflow:hidden}
 .done h2{font-family:var(--font-sans)}
 table{font-variant-numeric:tabular-nums}
 button.print{font:500 13px/20px var(--font-sans);border-color:var(--line-strong);color:var(--ink)}button.print:hover{background:var(--surface-hover);color:var(--ink)}
+
+/* khung lưới như trang chủ: hai nét dọc chạy suốt trang, chữ tiêu đề nét vừa siết chặt */
+html{background:#fff}
+body{position:relative;background:none}
+body::before{content:"";position:absolute;z-index:-1;top:0;bottom:0;left:50%;width:min(1200px,100%);transform:translateX(-50%);border-left:1px solid var(--line);border-right:1px solid var(--line);pointer-events:none}
+.sx{max-width:1200px;padding:0 32px}
+.sf{position:relative;z-index:1}
+h1{font-weight:500;letter-spacing:-.045em;font-size:clamp(32px,5vw,56px);line-height:1.08;text-wrap:balance}
+h2{font-weight:500;letter-spacing:-.03em;font-size:clamp(22px,2.4vw,28px);line-height:1.2}
+h3{font-weight:600;letter-spacing:-.01em}
+.pg-price .px,.pg-price .odo{font-weight:500;letter-spacing:-.04em}
+.pg-price .hero,.pg-price .end{background:none}
+.pg-price .hero h1{font-size:clamp(40px,6.6vw,88px);line-height:1.04;letter-spacing:-.05em}
+.pg-price .sec-h,.pg-price .end h2{font-size:clamp(26px,3.5vw,44px);line-height:1.16;letter-spacing:-.035em;font-weight:500}
+@media (max-width:960px){.sx{padding:0 24px}}
+@media (max-width:600px){.sx{padding:0 16px}}
+@media print{body::before{display:none}}
+.kicker,.key-points .kp-title,.pg-price .plan .name,.pg-price .tbl thead th,.code-lang{text-transform:none;letter-spacing:0;font-family:var(--font-sans);font-size:13px;font-weight:500}
+.pg-price .plans{gap:0;border:1px solid var(--line)}
+.pg-price .plan,.pg-price .plan.hi{border:0;border-right:1px solid var(--line);border-radius:0}
+.pg-price .plan:last-child{border-right:0}
+.pg-price .plan.hi{background:var(--surface-sunk)}
+.pg-price .receipt,.notice,.key-points,.cta-box,.context-cta{border-radius:0}
+@media (max-width:760px){.pg-price .plan,.pg-price .plan.hi{border-right:0;border-bottom:1px solid var(--line)}.pg-price .plan:last-child{border-bottom:0}}
