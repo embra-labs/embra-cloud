@@ -8,7 +8,7 @@ Bạn đang xây website, web app hoặc API; người viết code cũng là ng�
 
 **Cập nhật 09/12/2026:** beta trả phí, nhận app production trong giới hạn tài nguyên của beta; tự đăng ký được: đăng nhập console bằng GitHub (tài khoản từ 30 ngày tuổi) là có workspace dùng thử miễn phí 14 ngày. Giá theo usage: phí tài khoản 49.000đ, mỗi database production 79.000đ, RAM 260.000đ mỗi GiB dùng thật: [bảng giá](https://embra.cloud/bang-gia/).
 
-[Bắt đầu ở đây](https://docs.embra.cloud/bat-dau/bat-dau-nhanh/) · [Tài liệu](https://docs.embra.cloud/) · [Trạng thái hệ thống](https://status.embra.cloud/) · [Đăng nhập console](https://console.embra.cloud/) · [Engineering](https://embra.cloud/engineering/) · [Bảng giá](https://embra.cloud/bang-gia/) · [Đăng ký](https://embra.cloud/#join) · [Hỗ trợ](https://github.com/embra-labs/.github/blob/main/SUPPORT.md)
+[Bắt đầu ở đây](https://docs.embra.cloud/bat-dau/bat-dau-nhanh/) · [Hỏi đáp và trạng thái beta](https://embra.cloud/hoi-dap/) · [Kết nối agent qua MCP](https://docs.embra.cloud/huong-dan/ket-noi-app/) · [Tài liệu](https://docs.embra.cloud/) · [Trạng thái hệ thống](https://status.embra.cloud/) · [Đăng nhập console](https://console.embra.cloud/) · [Engineering](https://embra.cloud/engineering/) · [Bảng giá](https://embra.cloud/bang-gia/) · [Đăng ký](https://embra.cloud/#join) · [Hỗ trợ](https://github.com/embra-labs/.github/blob/main/SUPPORT.md)
 
 ## Có gì trong beta (cập nhật 09/12/2026)
 

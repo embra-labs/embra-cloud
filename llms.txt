@@ -58,6 +58,8 @@ Hoàng Xuân, founder; dự án cá nhân, chưa có pháp nhân. [GitHub](https
 ## Điểm bắt đầu và liên hệ
 
 - [Bảng giá](https://embra.cloud/bang-gia/)
+- [Hỏi đáp và trạng thái beta](https://embra.cloud/hoi-dap/)
+- [Kết nối agent qua MCP](https://docs.embra.cloud/huong-dan/ket-noi-app/): server MCP remote https://mcp.embra.cloud/mcp, đăng nhập OAuth trên console; plan production mặc định chờ người duyệt.
 - [Console / dùng thử](https://console.embra.cloud/)
 - [Bắt đầu với Embra](https://docs.embra.cloud/bat-dau/bat-dau-nhanh/)
 - [Tài liệu](https://docs.embra.cloud/) (bản cho agent: https://docs.embra.cloud/llms.txt)
