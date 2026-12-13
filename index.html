@@ -89,7 +89,7 @@
   h1{font-size:clamp(34px,5vw,56px);line-height:1.08;font-weight:600;letter-spacing:-.03em;color:var(--ink);text-wrap:balance}
   h2{font-size:clamp(26px,3.2vw,36px);line-height:1.15;font-weight:600;letter-spacing:-.02em;color:var(--ink);text-wrap:balance}
   h3{font-size:16px;line-height:24px;font-weight:600;color:var(--ink)}
-  .lead{margin-top:16px;max-width:520px}
+  .lead{margin-top:16px;max-width:520px;text-wrap:balance}
   section{padding:88px 0;border-top:1px solid var(--line)}
   .sunk{background:var(--surface-sunk)}
   .split{display:grid;grid-template-columns:5fr 7fr;gap:64px;align-items:center}
@@ -99,7 +99,13 @@
   .hero{padding:104px 0 96px;border-top:0;text-align:center}
   .hero .lead{margin:20px auto 0;max-width:680px;font-size:18px;line-height:28px}
   .hero .acts{margin-top:32px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
-  .hero .meta{margin-top:20px;font-size:13px;line-height:20px;color:var(--ink-3)}
+  .cmd{margin:20px auto 0;max-width:100%;height:40px;display:inline-flex;align-items:center;gap:12px;padding:0 12px 0 14px;border:1px solid var(--line);border-radius:var(--r-sm);background:var(--surface-sunk);color:var(--ink);cursor:pointer}
+  .cmd:hover{border-color:var(--line-strong)}
+  .cmd .mono{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+  .cmd svg{width:14px;height:14px;flex:none;stroke:var(--ink-3);fill:none;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+  .cmd.done{border-color:var(--accent-line);background:var(--accent-soft)}
+  .chips .etc{color:var(--ink-3);font-weight:400}
+  .hero .meta{margin-top:16px;font-size:13px;line-height:20px;color:var(--ink-3)}
   .hero .meta a{color:var(--ink-2)}
 
   .chips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
@@ -207,15 +213,16 @@
 <main id="main">
   <section class="hero" aria-label="Embra">
     <div class="wrap">
-      <h1>Hosting app và PostgreSQL<br>cho code do AI agent viết</h1>
-      <p class="lead">Agent build và deploy qua MCP. Production chờ bạn duyệt. Server tại TP.HCM.</p>
+      <h1>Hosting app và PostgreSQL <br>cho code do AI agent viết</h1>
+      <p class="lead">Agent build và deploy qua MCP. Production mặc định chờ bạn duyệt. Server tại TP.HCM.</p>
       <div class="acts">
         <a class="btn pri xl" href="https://console.embra.cloud/">Dùng thử miễn phí</a>
-        <button class="btn xl" type="button" id="onboard" data-done="Đã copy prompt">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-          <span>Copy prompt cho agent</span>
-        </button>
+        <a class="btn xl" href="https://docs.embra.cloud/">Tài liệu</a>
       </div>
+      <button class="cmd" type="button" id="onboard" aria-label="Copy lệnh thêm MCP server Embra vào Claude Code">
+        <span class="mono">claude mcp add --transport http embra https://mcp.embra.cloud/mcp</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+      </button>
       <p class="meta">Dùng thử 14 ngày · từ 88.000đ / tháng · nạp bằng VietQR</p>
     </div>
   </section>
@@ -230,10 +237,7 @@
       <ul class="chips">
         <li>Claude Code</li>
         <li>Claude.ai</li>
-        <li>Cursor</li>
-        <li>Codex</li>
-        <li>VS Code</li>
-        <li>ChatGPT</li>
+        <li class="etc">Client MCP khác</li>
       </ul>
     </div>
   </section>
@@ -245,7 +249,7 @@
         <div class="card"><h3>Web app</h3><p>Frontend, storefront, dashboard. Deploy từ GitHub.</p></div>
         <div class="card"><h3>API</h3><p>Backend Node.js chạy cạnh database, cùng một project.</p></div>
         <div class="card"><h3>PostgreSQL</h3><p>PostgreSQL 18 riêng, không mở ra internet.</p></div>
-        <div class="card"><h3>Worker và cron</h3><p>Job nền và lịch chạy, cùng code với app.</p></div>
+        <div class="card"><h3>Worker và cron</h3><p>Job nền và lịch chạy, khai trong <span class="mono">embra.toml</span>.</p></div>
         <div class="card"><h3>Bucket</h3><p>Lưu file qua API tương thích S3.</p></div>
         <div class="card"><h3>Domain và HTTPS</h3><p>Gắn tên miền riêng, HTTPS tự động.</p></div>
       </div>
@@ -300,7 +304,7 @@
       <h2>Trả theo thứ bạn dùng</h2>
       <dl class="strip">
         <div><dt>Tài khoản</dt><dd>49.000đ <span>/ tháng</span></dd></div>
-        <div><dt>Database production</dt><dd>79.000đ <span>/ tháng</span></dd></div>
+        <div><dt>Database production</dt><dd>79.000đ <span>/ database / tháng</span></dd></div>
         <div><dt>RAM dùng thật</dt><dd>260.000đ <span>/ GiB</span></dd></div>
         <div><dt>Database disk</dt><dd>8.000đ <span>/ GB</span></dd></div>
       </dl>
@@ -310,14 +314,14 @@
 
   <section id="quyen">
     <div class="wrap">
-      <h2>Agent deploy được, không duyệt được</h2>
+      <h2>Agent qua MCP deploy được, không duyệt được</h2>
       <div class="grid4">
-        <div><h3>Production chờ bạn</h3><p>Plan production dừng ở chờ duyệt. Agent chỉ nhận link để đưa cho bạn.</p></div>
-        <div><h3>Server từ chối</h3><p>Approve, xoá, restore, export, billing: không quyền nào của agent mở được.</p></div>
+        <div><h3>Production chờ bạn</h3><p>Plan production dừng ở chờ duyệt, trừ khi owner bật cho agent tự deploy.</p></div>
+        <div><h3>Server từ chối</h3><p>Qua MCP, không quyền nào mở được approve, xoá, restore, export, billing.</p></div>
         <div><h3>Database kín</h3><p>Mỗi app một PostgreSQL riêng, không mở ra internet.</p></div>
         <div><h3>Có ghi lại</h3><p>Đội Embra truy cập phải ghi lý do, bạn thấy trong Activity.</p></div>
       </div>
-      <p class="links"><a class="more" href="https://docs.embra.cloud/huong-dan/ai-agent/">Quyền của agent →</a></p>
+      <p class="links"><a class="more" href="https://docs.embra.cloud/huong-dan/ai-agent/">Quyền của agent, kể cả agent chạy CLI →</a></p>
     </div>
   </section>
 
@@ -377,12 +381,11 @@
 <script>
   document.querySelectorAll("a[href^='https://console.embra.cloud']").forEach(a => a.addEventListener("click", () => window.plausible("Console")));
   (() => {
-    const b = document.getElementById("onboard"), label = b.querySelector("span"), text = label.textContent;
-    const prompt = "Đọc https://embra.cloud/llms.txt và https://docs.embra.cloud/huong-dan/ket-noi-app/, rồi nối MCP server https://mcp.embra.cloud/mcp để deploy repo này lên Embra.";
+    const b = document.getElementById("onboard");
     b.addEventListener("click", async () => {
-      try { await navigator.clipboard.writeText(prompt); } catch { return; }
-      label.textContent = b.dataset.done;
-      setTimeout(() => { label.textContent = text; }, 2000);
+      try { await navigator.clipboard.writeText(b.querySelector(".mono").textContent); } catch { return; }
+      b.classList.add("done");
+      setTimeout(() => b.classList.remove("done"), 1500);
     });
   })();
 </script>
