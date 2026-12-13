@@ -99,12 +99,41 @@
   .hero{padding:104px 0 96px;border-top:0;text-align:center}
   .hero .lead{margin:20px auto 0;max-width:680px;font-size:18px;line-height:28px}
   .hero .acts{margin-top:32px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
-  .cmd{margin:20px auto 0;max-width:100%;height:40px;display:inline-flex;align-items:center;gap:12px;padding:0 12px 0 14px;border:1px solid var(--line);border-radius:var(--r-sm);background:var(--surface-sunk);color:var(--ink);cursor:pointer}
+  .cmd{width:100%;height:40px;display:inline-flex;align-items:center;gap:12px;padding:0 12px 0 14px;border:1px solid var(--line);border-radius:var(--r-sm);background:var(--surface-sunk);color:var(--ink);cursor:pointer}
   .cmd:hover{border-color:var(--line-strong)}
   .cmd .mono{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
   .cmd svg{width:14px;height:14px;flex:none;stroke:var(--ink-3);fill:none;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
   .cmd.done{border-color:var(--accent-line);background:var(--accent-soft)}
   .chips .etc{color:var(--ink-3);font-weight:400}
+  .chips .wide{grid-column:1/-1;height:auto;border:0;background:none;display:block}
+  .cmd .mono{margin-right:auto}
+
+  /* hero: khoảnh khắc agent tạo plan, người duyệt. Chỗ duy nhất trên trang có chuyển động. */
+  .stage{margin:64px auto 0;max-width:960px;display:grid;grid-template-columns:5fr 7fr;text-align:left;border:1px solid var(--line);border-radius:12px;background:#fff;overflow:hidden;box-shadow:0 1px 2px #0000000a,0 24px 48px -24px #0000001f}
+  .stage .dim{color:var(--ink-3)}
+  .stage .grow{flex:1}
+  .stage .sh{height:48px;display:flex;align-items:center;gap:10px;padding:0 16px;border-bottom:1px solid var(--line);font-size:14px;line-height:20px;color:var(--ink);min-width:0}
+  .stage .sh .mono{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+  .stage .sh .badge{flex:none}
+  .ag{background:var(--surface-sunk);border-right:1px solid var(--line);min-width:0}
+  .ag .sh{justify-content:space-between}
+  .ab{padding:16px;display:grid;gap:10px;align-content:start}
+  .ab .mono{line-height:20px;color:var(--ink);overflow-wrap:anywhere}
+  .ab .warnt{color:var(--attention-ink)}
+  .ab .say{font-size:14px;line-height:22px;color:var(--ink-2);padding-left:10px;border-left:2px solid var(--line-strong)}
+  .cs{min-width:0;display:flex;flex-direction:column}
+  .cs li{height:48px;display:flex;align-items:center;gap:12px;padding:0 16px;border-bottom:1px solid var(--line)}
+  .cs li .badge{width:26px;justify-content:center;padding:0;flex:none}
+  .cs li .mono{color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+  .cs .sf{margin-top:auto;min-height:64px;display:flex;align-items:center;gap:8px;padding:12px 16px;background:var(--surface-sunk)}
+  .cs .sf .note{margin-right:auto;font-size:13px;line-height:20px;color:var(--ink-3)}
+  .btn:disabled{opacity:.45;cursor:default}
+  .stage[data-s="wait"] #st-approve{box-shadow:0 0 0 0 #0a0a0a40;animation:ask 1.8s ease-out infinite}
+  @keyframes ask{to{box-shadow:0 0 0 10px #0a0a0a00}}
+  .cap{margin-top:12px;font-size:12px;line-height:16px;color:var(--faint)}
+  .js .stage .st{opacity:0;transform:translateY(4px);transition:opacity .35s ease,transform .35s ease}
+  .js .stage .st.on{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){.js .stage .st{transition:none}.stage[data-s="wait"] #st-approve{animation:none}}
   .hero .meta{margin-top:16px;font-size:13px;line-height:20px;color:var(--ink-3)}
   .hero .meta a{color:var(--ink-2)}
 
@@ -121,18 +150,10 @@
   .dark code{font-family:var(--font-mono);font-size:.875em;color:#fff}
   .dark .chips li{background:transparent;border-color:#2a2a2a;color:#fff}
 
-  .facts{margin-top:28px;border-top:1px solid var(--line)}
+  .split.top-a{align-items:start}
+  .facts{border-top:1px solid var(--line)}
   .facts div{display:grid;grid-template-columns:132px minmax(0,1fr);gap:16px;padding:14px 0;border-bottom:1px solid var(--line);font-size:14px;line-height:22px}
   .facts dt{font-weight:600;color:var(--ink)}
-  .plan{border:1px solid var(--line);border-radius:var(--r-md);background:#fff;overflow:hidden}
-  .plan .ch{min-height:48px;display:flex;align-items:center;gap:12px;padding:0 16px;border-bottom:1px solid var(--line)}
-  .plan .ch .mono{color:var(--ink-3);margin-right:auto;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-  .plan li{min-height:48px;display:flex;align-items:center;gap:12px;padding:0 16px;border-bottom:1px solid var(--line)}
-  .plan li:last-child{border-bottom:0}
-  .plan li .badge{width:26px;justify-content:center;padding:0;flex:none}
-  .plan li .mono{color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
-  .plan .cf{padding:12px 16px;border-top:1px solid var(--line);background:var(--surface-sunk);font-size:13px;line-height:20px;color:var(--ink-3)}
-
   .strip{margin-top:40px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--line);border-radius:var(--r-md);background:#fff}
   .strip>div{padding:20px 24px}
   .strip>div+div{border-left:1px solid var(--line)}
@@ -171,6 +192,8 @@
     .strip{grid-template-columns:repeat(2,minmax(0,1fr))}
     .strip>div:nth-child(3){border-left:0}
     .strip>div:nth-child(n+3){border-top:1px solid var(--line)}
+    .stage{grid-template-columns:minmax(0,1fr);margin-top:48px}
+    .ag{border-right:0;border-bottom:1px solid var(--line)}
     .top nav{display:none}
     .top .acts{margin-left:auto}
   }
@@ -192,6 +215,7 @@
 </script>
 </head>
 <body>
+<script>document.documentElement.classList.add("js")</script>
 <a class="skip" href="#main">Bỏ qua, tới nội dung</a>
 
 <header class="top">
@@ -219,11 +243,35 @@
         <a class="btn pri xl" href="https://console.embra.cloud/">Dùng thử miễn phí</a>
         <a class="btn xl" href="https://docs.embra.cloud/">Tài liệu</a>
       </div>
-      <button class="cmd" type="button" id="onboard" aria-label="Copy lệnh thêm MCP server Embra vào Claude Code">
-        <span class="mono">claude mcp add --transport http embra https://mcp.embra.cloud/mcp</span>
-        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-      </button>
       <p class="meta">Dùng thử 14 ngày · từ 88.000đ / tháng · nạp bằng VietQR</p>
+
+      <div class="stage" id="stage" data-s="idle">
+        <div class="ag" aria-label="Minh hoạ: agent tạo plan production">
+          <div class="sh"><span class="mono">claude code</span><span class="mono dim">shop-vn</span></div>
+          <div class="ab">
+            <p class="mono st" data-at="0"><span class="dim">&gt;</span> deploy nhánh feat/orders-note lên production</p>
+            <p class="mono dim st" data-at="900">embra_plan(environment: "shop-vn/production")</p>
+            <p class="mono warnt st" data-at="3300">state: awaiting_approval</p>
+            <p class="say st" data-at="3900">Plan đã diễn tập xong, lớp nặng nhất B. Cần chủ workspace duyệt trên console.</p>
+            <p class="say st" data-at="done">Production đang chạy bản mới.</p>
+          </div>
+        </div>
+        <div class="cs">
+          <div class="sh"><b>Plan</b><span class="mono dim">production · 0013_orders.sql</span><span class="grow"></span>
+            <span class="badge st" data-at="900" id="st-badge" aria-live="polite">Đang diễn tập</span></div>
+          <ul>
+            <li class="st" data-at="1500"><span class="badge ok">A</span><span class="mono">ALTER TABLE orders ADD COLUMN note text;</span></li>
+            <li class="st" data-at="2100"><span class="badge warn">C</span><span class="mono">ALTER TABLE orders ALTER COLUMN status SET NOT NULL;</span></li>
+            <li class="st" data-at="2700"><span class="badge warn">B</span><span class="mono">ALTER TABLE orders DROP COLUMN legacy_ref;</span></li>
+          </ul>
+          <div class="sf">
+            <span class="note st" data-at="3300">Lớp nặng nhất B · có snapshot trước khi chạy</span>
+            <button class="btn ghost" type="button" id="st-again" hidden>Xem lại</button>
+            <button class="btn pri" type="button" id="st-approve" disabled>Duyệt</button>
+          </div>
+        </div>
+      </div>
+      <p class="cap">Minh hoạ</p>
     </div>
   </section>
 
@@ -238,6 +286,12 @@
         <li>Claude Code</li>
         <li>Claude.ai</li>
         <li class="etc">Client MCP khác</li>
+        <li class="wide">
+          <button class="cmd" type="button" id="onboard" aria-label="Copy lệnh thêm MCP server Embra vào Claude Code">
+            <span class="mono">claude mcp add --transport http embra https://mcp.embra.cloud/mcp</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          </button>
+        </li>
       </ul>
     </div>
   </section>
@@ -275,26 +329,19 @@
   </section>
 
   <section id="postgres">
-    <div class="wrap split even">
+    <div class="wrap split even top-a">
       <div>
         <h2>Dữ liệu có đường lui</h2>
+        <p class="lead">Thay đổi database được kiểm trước khi chạy. Sai thì quay lại được.</p>
+        <a class="more" href="https://docs.embra.cloud/huong-dan/migration-an-toan/">Migration an toàn →</a>
+      </div>
+      <div>
         <dl class="facts">
           <div><dt>Migration</dt><dd>Diễn tập trên bản sao, chấm rủi ro A–F trước khi chạy.</dd></div>
           <div><dt>Backup</dt><dd>Liên tục, có bản sao ngoài máy chủ tại Hà Nội.</dd></div>
           <div><dt>Restore</dt><dd>Ra database mới, bạn duyệt rồi mới chuyển. Bản cũ giữ 72 giờ.</dd></div>
           <div><dt>Export</dt><dd>Tải <span class="mono">pg_dump</span> và image để chạy ở nơi khác.</dd></div>
         </dl>
-        <a class="more" href="https://docs.embra.cloud/huong-dan/migration-an-toan/">Migration an toàn →</a>
-      </div>
-      <div class="plan" id="stage" role="img" aria-label="Minh hoạ: plan migration bị từ chối vì câu lệnh lớp E">
-        <div class="ch"><span class="mono">shop-vn / 0013_orders.sql</span><span class="badge bad">Bị từ chối</span></div>
-        <ul>
-          <li><span class="badge ok">A</span><span class="mono">ALTER TABLE orders ADD COLUMN note text;</span></li>
-          <li><span class="badge warn">C</span><span class="mono">ALTER TABLE orders ALTER COLUMN status SET NOT NULL;</span></li>
-          <li><span class="badge warn">B</span><span class="mono">ALTER TABLE orders DROP COLUMN legacy_ref;</span></li>
-          <li><span class="badge bad">E</span><span class="mono">DO $$ BEGIN … END $$;</span></li>
-        </ul>
-        <p class="cf">Minh hoạ. Embra không chạy lớp E và F.</p>
       </div>
     </div>
   </section>
@@ -380,6 +427,29 @@
 
 <script>
   document.querySelectorAll("a[href^='https://console.embra.cloud']").forEach(a => a.addEventListener("click", () => window.plausible("Console")));
+  (() => {
+    const stage = document.getElementById("stage"), badge = document.getElementById("st-badge"),
+          ok = document.getElementById("st-approve"), again = document.getElementById("st-again"),
+          steps = [...stage.querySelectorAll(".st")], calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let timers = [];
+    const later = (fn, ms) => timers.push(setTimeout(fn, calm ? 0 : ms));
+    const setBadge = (text, kind) => { badge.textContent = text; badge.className = "badge st on" + (kind ? " " + kind : ""); };
+    const run = () => {
+      timers.forEach(clearTimeout); timers = [];
+      steps.forEach(el => el.classList.remove("on"));
+      stage.dataset.s = "idle"; ok.disabled = true; ok.textContent = "Duyệt"; again.hidden = true;
+      badge.textContent = "Đang diễn tập"; badge.className = "badge st";
+      steps.filter(el => el.dataset.at !== "done").forEach(el => later(() => el.classList.add("on"), +el.dataset.at));
+      later(() => { setBadge("Chờ duyệt", "warn"); stage.dataset.s = "wait"; ok.disabled = false; }, 3300);
+    };
+    ok.addEventListener("click", () => {
+      ok.disabled = true; ok.textContent = "Đã duyệt"; stage.dataset.s = "run"; setBadge("Đang chạy");
+      later(() => { setBadge("Live", "ok"); stage.dataset.s = "live"; again.hidden = false;
+        stage.querySelector('[data-at="done"]').classList.add("on"); }, 1800);
+    });
+    again.addEventListener("click", run);
+    run();
+  })();
   (() => {
     const b = document.getElementById("onboard");
     b.addEventListener("click", async () => {
