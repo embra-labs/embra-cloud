@@ -169,9 +169,18 @@
   @media print{.sk{display:none}}
 
   /* Embra's own pixel agent: runs along the demo's top edge, waits at "Chờ duyệt", moves on after approval. */
-  .bot{position:absolute;left:0;top:0;width:33px;height:30px;z-index:3;pointer-events:none;will-change:transform}
+  .bot{position:absolute;left:0;top:0;width:33px;height:48px;z-index:3;pointer-events:none;will-change:transform}
   .bot svg{display:block;width:100%;height:100%;shape-rendering:crispEdges;fill:var(--ink)}
-  .bot .l2{visibility:hidden}
+  .bot .l2,.bot .f,.bot .m{visibility:hidden}
+  .bot[data-face="n"] .f-n,.bot[data-face="w"] .f-w,.bot[data-face="h"] .f-h,.bot[data-face="c"] .f-c,
+  .bot[data-emo="bang"] .m-bang,.bot[data-emo="dots"] .m-dots,.bot[data-emo="z"] .m-z,.bot[data-emo="ok"] .m-ok{visibility:visible}
+  .bot[data-emo="dots"] .m-dots{animation:bot-pulse 1.2s steps(2) infinite}
+  .bot[data-emo="z"] .m-z{animation:bot-z 2s ease-in-out infinite}
+  .bot[data-emo="bang"] .m-bang,.bot[data-emo="ok"] .m-ok{animation:bot-pop .25s ease-out}
+  .bot.wait.fast svg{animation-duration:.5s}
+  @keyframes bot-pulse{0%,49%{opacity:1}50%,100%{opacity:.3}}
+  @keyframes bot-z{0%{opacity:0;transform:translate(-1px,1px)}35%{opacity:1}100%{opacity:0;transform:translate(1px,-1px)}}
+  @keyframes bot-pop{0%{transform:translateY(2px)}100%{transform:none}}
   .bot.go svg{animation:bot-bob .26s steps(1) infinite}
   .bot.go .l1{animation:bot-a .26s steps(1) infinite}
   .bot.go .l2{animation:bot-b .26s steps(1) infinite}
@@ -574,14 +583,29 @@
     const later = (fn, ms) => timers.push(setTimeout(fn, calm ? 0 : ms));
     // The pixel agent. 11x10 grid, two leg frames; it stands on the demo's top edge.
     const bot = document.createElement("div"); bot.className = "bot"; bot.setAttribute("aria-hidden", "true");
-    bot.innerHTML = '<svg viewBox="0 0 11 10"><path d="M5 0h1v2H5zM2 2h7v1H2zM1 3h9v4H1zM2 7h7v1H2z"/><path fill="#fff" d="M5 4h1v2H5zM8 4h1v2H8z"/>' +
+    bot.innerHTML = '<svg viewBox="0 -6 11 16"><path d="M5 0h1v2H5zM2 2h7v1H2zM1 3h9v4H1zM2 7h7v1H2z"/>' +
+      // faces: normal, wide (startled), happy, closed (blink, asleep)
+      '<g fill="#fff"><path class="f f-n" d="M5 4h1v2H5zM8 4h1v2H8z"/><path class="f f-w" d="M4 4h2v2H4zM7 4h2v2H7z"/>' +
+      '<path class="f f-h" d="M3 5h1v1H3zM4 4h1v1H4zM5 5h1v1H5zM7 5h1v1H7zM8 4h1v1H8zM9 5h1v1H9z"/><path class="f f-c" d="M4 5h2v1H4zM7 5h2v1H7z"/></g>' +
+      // emotes above the head: "!", "...", "z", tick
+      '<path class="m m-bang" d="M9-6h1v3H9zM9-2h1v1H9z"/><path class="m m-dots" d="M6-3h1v1H6zM8-3h1v1H8zM10-3h1v1h-1z"/>' +
+      '<path class="m m-z" d="M8-5h3v1H8zM9-4h1v1H9zM8-3h3v1H8z"/><path class="m m-ok" d="M7-3h1v1H7zM8-2h1v1H8zM9-3h1v1H9zM10-4h1v1h-1z"/>' +
       '<g class="l1"><path d="M3 8h1v1H3zM7 8h1v1H7zM3 9h2v1H3zM7 9h2v1H7z"/></g><g class="l2"><path d="M4 8h1v1H4zM6 8h1v1H6zM4 9h2v1H4zM6 9h2v1H6z"/></g></svg>';
     stage.offsetParent.appendChild(bot);
     let spot = "start";
     const spots = () => { const w = stage.offsetWidth; return { start: 18, wait: Math.max(70, w - 190), end: w - 51 }; };
     const walk = (to, ms, cls) => { spot = to; bot.className = "bot" + (cls ? " " + cls : "");
       bot.style.transition = ms && !calm ? `transform ${ms}ms linear` : "none";
-      bot.style.transform = `translate(${stage.offsetLeft + spots()[to]}px,${stage.offsetTop - 30}px)`; };
+      bot.style.transform = `translate(${stage.offsetLeft + spots()[to]}px,${stage.offsetTop - 48}px)`; };
+    const feel = (face, emo) => { bot.dataset.face = face; bot.dataset.emo = emo || ""; };
+    feel("n");
+    // Blinks now and then, unless it is already making another face.
+    if (!calm) setInterval(() => { if (bot.dataset.face !== "n") return; bot.dataset.face = "c";
+      setTimeout(() => { if (bot.dataset.face === "c" && bot.dataset.emo !== "z") bot.dataset.face = "n"; }, 140); }, 3400);
+    const risky = steps.filter(el => /DROP COLUMN/.test(el.textContent)).sort((a, b) => a.textContent.length - b.textContent.length)[0];
+    // Leaning on the button wakes it up and makes it impatient.
+    ok.addEventListener("pointerenter", () => { if (stage.dataset.s === "wait") { feel("w", "bang"); bot.classList.add("wait", "fast"); } });
+    ok.addEventListener("pointerleave", () => { if (stage.dataset.s === "wait") { feel("n", "dots"); bot.classList.remove("fast"); } });
     walk("start", 0); addEventListener("resize", () => walk(spot, 0, bot.classList.contains("wait") ? "wait" : ""));
     const setBadge = (text, kind) => { badge.textContent = text; badge.className = "badge st on" + (kind ? " " + kind : ""); };
     const run = () => {
@@ -593,15 +617,19 @@
       const lead = calm ? 0 : 500 + prompt.length * 38 + 450;
       typed.textContent = calm ? prompt : ""; stage.classList.add("typing");
       steps[0].classList.add("on");
-      walk("start", 0); later(() => walk("wait", lead + 2300, "go"), 60);
+      walk("start", 0); feel("n"); later(() => walk("wait", lead + 2300, "go"), 60);
+      // Startled when the statement that drops a column shows up.
+      if (risky && !calm) { const at = lead + +risky.dataset.at - 900; later(() => feel("w", "bang"), at); later(() => { if (stage.dataset.s === "idle") feel("n"); }, at + 1000); }
+      // Left waiting too long, it dozes off.
+      later(() => { if (stage.dataset.s === "wait" && !calm) { feel("c", "z"); bot.classList.remove("wait"); } }, lead + 2400 + 9000);
       if (!calm) [...prompt].forEach((_, i) => later(() => { typed.textContent = prompt.slice(0, i + 1); }, 500 + i * 38));
       later(() => stage.classList.remove("typing"), lead);
       steps.filter(el => el.dataset.at !== "done" && el !== steps[0]).forEach(el => later(() => el.classList.add("on"), lead + +el.dataset.at - 900));
-      later(() => { setBadge("Chờ duyệt", "warn"); stage.dataset.s = "wait"; ok.disabled = false; walk("wait", 0, "wait"); }, lead + 2400);
+      later(() => { setBadge("Chờ duyệt", "warn"); stage.dataset.s = "wait"; ok.disabled = false; walk("wait", 0, "wait"); feel("n", "dots"); }, lead + 2400);
     };
     ok.addEventListener("click", () => {
-      ok.disabled = true; ok.textContent = "Đã duyệt"; stage.dataset.s = "run"; setBadge("Đang chạy"); window.plausible("Demo Approve"); walk("end", 1700, "go");
-      later(() => { setBadge("Live", "ok"); stage.dataset.s = "live"; again.hidden = false; walk("end", 0, "yay");
+      ok.disabled = true; ok.textContent = "Đã duyệt"; stage.dataset.s = "run"; setBadge("Đang chạy"); window.plausible("Demo Approve"); walk("end", 1700, "go"); feel("h");
+      later(() => { setBadge("Live", "ok"); stage.dataset.s = "live"; again.hidden = false; walk("end", 0, "yay"); feel("h", "ok");
         stage.querySelector('[data-at="done"]').classList.add("on"); }, 1800);
     });
     again.addEventListener("click", run);
