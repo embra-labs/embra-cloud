@@ -169,14 +169,14 @@
   @media print{.sk{display:none}}
 
   /* Embra's own pixel agent: runs along the demo's top edge, waits at "Chờ duyệt", moves on after approval. */
-  .bot{position:absolute;left:0;top:0;width:33px;height:48px;z-index:3;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;will-change:transform}
+  .bot{position:absolute;left:0;top:0;width:44px;height:64px;z-index:3;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;will-change:transform}
   .bot svg{display:block;width:100%;height:100%;shape-rendering:crispEdges;fill:var(--ink)}
   .bot svg{overflow:visible}
   .bot .l2,.bot .f,.bot .m,.bot .fire{visibility:hidden}
   .bot.fire .fr1{visibility:visible;animation:bot-a .14s steps(1) infinite}
   .bot.fire .fr2{animation:bot-b .14s steps(1) infinite}
   .bot.jump svg{animation:bot-jump .55s cubic-bezier(.2,.7,.3,1)!important}
-  @keyframes bot-jump{0%,100%{transform:none}42%{transform:translateY(-28px)}}
+  @keyframes bot-jump{0%,100%{transform:none}42%{transform:translateY(-36px)}}
   .bot[data-face="n"] .f-n,.bot[data-face="w"] .f-w,.bot[data-face="h"] .f-h,.bot[data-face="c"] .f-c,
   .bot[data-emo="bang"] .m-bang,.bot[data-emo="dots"] .m-dots,.bot[data-emo="z"] .m-z,.bot[data-emo="ok"] .m-ok{visibility:visible}
   .bot[data-emo="dots"] .m-dots{animation:bot-pulse 1.2s steps(2) infinite}
@@ -194,7 +194,7 @@
   @keyframes bot-a{0%,49%{visibility:visible}50%,100%{visibility:hidden}}
   @keyframes bot-b{0%,49%{visibility:hidden}50%,100%{visibility:visible}}
   @keyframes bot-bob{0%,49%{transform:none}50%,100%{transform:translateY(-1.5px)}}
-  @keyframes bot-hop{0%,62%,100%{transform:none}76%{transform:translateY(-8px)}88%{transform:none}94%{transform:translateY(-3px)}}
+  @keyframes bot-hop{0%,62%,100%{transform:none}76%{transform:translateY(-10px)}88%{transform:none}94%{transform:translateY(-3px)}}
   @media (prefers-reduced-motion:reduce){.bot svg,.bot g{animation:none!important}}
   @media print{.bot{display:none}}
 
@@ -601,10 +601,10 @@
       '<g class="l1"><path d="M3 8h1v1H3zM7 8h1v1H7zM3 9h2v1H3zM7 9h2v1H7z"/></g><g class="l2"><path d="M4 8h1v1H4zM6 8h1v1H6zM4 9h2v1H4zM6 9h2v1H6z"/></g></svg>';
     stage.offsetParent.appendChild(bot);
     let spot = "start";
-    const spots = () => { const w = stage.offsetWidth; return { start: 18, wait: Math.max(70, w - 190), end: w - 51 }; };
+    const spots = () => { const w = stage.offsetWidth; return { start: 18, wait: Math.max(70, w - 190), end: w - 62 }; };
     const walk = (to, ms, cls) => { spot = to; bot.className = "bot" + (cls ? " " + cls : "") + (bot.classList.contains("fire") ? " fire" : "");
       bot.style.transition = ms && !calm ? `transform ${ms}ms linear` : "none";
-      bot.style.transform = `translate(${stage.offsetLeft + spots()[to]}px,${stage.offsetTop - 48}px)`; };
+      bot.style.transform = `translate(${stage.offsetLeft + spots()[to]}px,${stage.offsetTop - 64}px)`; };
     const feel = (face, emo) => { bot.dataset.face = face; bot.dataset.emo = emo || ""; };
     feel("n");
     // Blinks now and then, unless it is already making another face.
