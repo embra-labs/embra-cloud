@@ -168,6 +168,22 @@
   .hero .sub{background:var(--paper);width:fit-content}
   @media print{.sk{display:none}}
 
+  /* Embra's own pixel agent: runs along the demo's top edge, waits at "Chờ duyệt", moves on after approval. */
+  .bot{position:absolute;left:0;top:0;width:33px;height:30px;z-index:3;pointer-events:none;will-change:transform}
+  .bot svg{display:block;width:100%;height:100%;shape-rendering:crispEdges;fill:var(--ink)}
+  .bot .l2{visibility:hidden}
+  .bot.go svg{animation:bot-bob .26s steps(1) infinite}
+  .bot.go .l1{animation:bot-a .26s steps(1) infinite}
+  .bot.go .l2{animation:bot-b .26s steps(1) infinite}
+  .bot.wait svg{animation:bot-hop 1.8s ease-out infinite}
+  .bot.yay svg{animation:bot-hop .55s ease-out 3}
+  @keyframes bot-a{0%,49%{visibility:visible}50%,100%{visibility:hidden}}
+  @keyframes bot-b{0%,49%{visibility:hidden}50%,100%{visibility:visible}}
+  @keyframes bot-bob{0%,49%{transform:none}50%,100%{transform:translateY(-1.5px)}}
+  @keyframes bot-hop{0%,62%,100%{transform:none}76%{transform:translateY(-8px)}88%{transform:none}94%{transform:translateY(-3px)}}
+  @media (prefers-reduced-motion:reduce){.bot svg,.bot g{animation:none!important}}
+  @media print{.bot{display:none}}
+
   /* ô kẻ chung viền */
   .cells{display:grid;border-top:1px solid var(--line)}
   .cells>*{padding:28px var(--pad);border-right:1px solid var(--line);min-width:0}
@@ -556,6 +572,17 @@
           steps = [...stage.querySelectorAll(".st")], calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
     let timers = [];
     const later = (fn, ms) => timers.push(setTimeout(fn, calm ? 0 : ms));
+    // The pixel agent. 11x10 grid, two leg frames; it stands on the demo's top edge.
+    const bot = document.createElement("div"); bot.className = "bot"; bot.setAttribute("aria-hidden", "true");
+    bot.innerHTML = '<svg viewBox="0 0 11 10"><path d="M5 0h1v2H5zM2 2h7v1H2zM1 3h9v4H1zM2 7h7v1H2z"/><path fill="#fff" d="M5 4h1v2H5zM8 4h1v2H8z"/>' +
+      '<g class="l1"><path d="M3 8h1v1H3zM7 8h1v1H7zM3 9h2v1H3zM7 9h2v1H7z"/></g><g class="l2"><path d="M4 8h1v1H4zM6 8h1v1H6zM4 9h2v1H4zM6 9h2v1H6z"/></g></svg>';
+    stage.offsetParent.appendChild(bot);
+    let spot = "start";
+    const spots = () => { const w = stage.offsetWidth; return { start: 18, wait: Math.max(70, w - 190), end: w - 51 }; };
+    const walk = (to, ms, cls) => { spot = to; bot.className = "bot" + (cls ? " " + cls : "");
+      bot.style.transition = ms && !calm ? `transform ${ms}ms linear` : "none";
+      bot.style.transform = `translate(${stage.offsetLeft + spots()[to]}px,${stage.offsetTop - 30}px)`; };
+    walk("start", 0); addEventListener("resize", () => walk(spot, 0, bot.classList.contains("wait") ? "wait" : ""));
     const setBadge = (text, kind) => { badge.textContent = text; badge.className = "badge st on" + (kind ? " " + kind : ""); };
     const run = () => {
       timers.forEach(clearTimeout); timers = [];
@@ -566,14 +593,15 @@
       const lead = calm ? 0 : 500 + prompt.length * 38 + 450;
       typed.textContent = calm ? prompt : ""; stage.classList.add("typing");
       steps[0].classList.add("on");
+      walk("start", 0); later(() => walk("wait", lead + 2300, "go"), 60);
       if (!calm) [...prompt].forEach((_, i) => later(() => { typed.textContent = prompt.slice(0, i + 1); }, 500 + i * 38));
       later(() => stage.classList.remove("typing"), lead);
       steps.filter(el => el.dataset.at !== "done" && el !== steps[0]).forEach(el => later(() => el.classList.add("on"), lead + +el.dataset.at - 900));
-      later(() => { setBadge("Chờ duyệt", "warn"); stage.dataset.s = "wait"; ok.disabled = false; }, lead + 2400);
+      later(() => { setBadge("Chờ duyệt", "warn"); stage.dataset.s = "wait"; ok.disabled = false; walk("wait", 0, "wait"); }, lead + 2400);
     };
     ok.addEventListener("click", () => {
-      ok.disabled = true; ok.textContent = "Đã duyệt"; stage.dataset.s = "run"; setBadge("Đang chạy"); window.plausible("Demo Approve");
-      later(() => { setBadge("Live", "ok"); stage.dataset.s = "live"; again.hidden = false;
+      ok.disabled = true; ok.textContent = "Đã duyệt"; stage.dataset.s = "run"; setBadge("Đang chạy"); window.plausible("Demo Approve"); walk("end", 1700, "go");
+      later(() => { setBadge("Live", "ok"); stage.dataset.s = "live"; again.hidden = false; walk("end", 0, "yay");
         stage.querySelector('[data-at="done"]').classList.add("on"); }, 1800);
     });
     again.addEventListener("click", run);
