@@ -158,3 +158,26 @@ h3{font-weight:600;letter-spacing:-.01em}
 @media (max-width:600px){.pg-price .wrap{padding-left:16px;padding-right:16px}}
 @media (max-width:1263px){body::before{display:none}}
 .toc,details.toc{border-color:var(--line)}
+
+/* một lưới chung cho trang con: nội dung bắt đầu ở mép trái khung như trang chủ, cột chữ 720px */
+body:not(.pg-price)>main{max-width:1200px;margin-left:auto;margin-right:auto;padding-left:32px;padding-right:32px}
+body:not(.pg-price)>main>:not(article):not(table):not(figure):not(.tblwrap):not(.table-wrap),
+body:not(.pg-price)>main>article>:not(table):not(figure):not(.tblwrap):not(.table-wrap){max-width:720px}
+body:not(.pg-price)>main figure{max-width:960px;margin-left:0;margin-right:0}
+@media screen and (min-width:1100px){.shell{max-width:1200px;padding-left:32px;padding-right:32px;justify-content:start}}
+@media (max-width:960px){body:not(.pg-price)>main{padding-left:24px;padding-right:24px}}
+@media (max-width:600px){body:not(.pg-price)>main{padding-left:16px;padding-right:16px}}
+.pg-price .sec-h{margin-bottom:20px}
+/* bảng giá trên điện thoại: mỗi dòng xếp chồng, không cuộn ngang */
+@media (max-width:600px){
+  .pg-price .tbl{min-width:0;display:block}
+  .pg-price .tbl thead{display:none}
+  .pg-price .tbl tbody,.pg-price .tbl tfoot{display:block}
+  .pg-price .tbl tr{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:16px;padding:12px 0;border-bottom:1px solid var(--line)}
+  .pg-price .tbl td,.pg-price .tbl th{border:0;padding:0}
+  .pg-price .tbl td:first-child{color:var(--ink);font-weight:500;padding-right:0}
+  .pg-price .tbl td.p{padding-right:0;white-space:normal;text-align:right}
+  .pg-price .tbl td:nth-child(3):not(.n){grid-column:1/-1;margin-top:4px;color:var(--ink-3)}
+  .pg-price .tbl td.n:not(:last-child){display:none}
+  .pg-price .tbl td.n:last-child{font-weight:600;color:var(--ink)}
+}

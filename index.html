@@ -419,7 +419,7 @@
       <dl class="cells c3" style="border-top:0">
         <div><dt>99,9%</dt><dd>Cam kết uptime mỗi tháng cho app và database production. <a href="/terms/#uptime">Điều khoản</a></dd></div>
         <div><dt>33 ms</dt><dd>Một vòng mạng từ Việt Nam tới TP.HCM. Tới Singapore là 66 ms. <a href="/engineering/do-tre-viet-nam/">Cách đo</a></dd></div>
-        <div><dt>72 giờ</dt><dd>Bản cũ được giữ sau mỗi lần restore database.</dd></div>
+        <div><dt>72 giờ</dt><dd>Bản cũ được giữ sau mỗi lần restore database. Dùng thử: 24 giờ.</dd></div>
         
       </dl>
     </div>
@@ -462,7 +462,7 @@
         <li><h3>Đổi</h3><p>Migration diễn tập trên bản sao, chấm rủi ro, chụp snapshot rồi mới áp.</p></li>
         <li><h3>Lưu</h3><p>Backup liên tục, có bản sao ngoài máy chủ tại Hà Nội.</p></li>
         <li><h3>Lùi</h3><p>Restore ra database mới, bạn duyệt rồi mới chuyển. Bản cũ giữ 72 giờ.</p></li>
-        <li><h3>Thử</h3><p>Mỗi PR một database trống, tự xoá sau 72 giờ.</p></li>
+        <li><h3>Thử</h3><p>Mỗi PR một database trống, tự xoá khi đóng PR hoặc sau 72 giờ không có push.</p></li>
         <li><h3>Mang đi</h3><p>Tải <span class="mono">pg_dump</span>, image và <span class="mono">compose.yaml</span> để chạy ở nơi khác.</p></li>
       </ol>
     </div>
