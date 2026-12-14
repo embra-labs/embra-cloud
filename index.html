@@ -3,701 +3,350 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Embra là hosting app và PostgreSQL cho developer và team nhỏ tại Việt Nam: deploy từ GitHub, database riêng có review migration, backup và restore theo thời điểm. Beta trả phí, tính theo usage từ 88.000đ/tháng.">
-<meta name="theme-color" content="#232323">
-<title>Embra Cloud · Hosting Node.js và PostgreSQL tại Việt Nam</title>
+<meta name="description" content="Embra là hosting app và PostgreSQL cho developer và team nhỏ tại Việt Nam: deploy từ GitHub, database riêng có review migration, backup và restore theo thời điểm. Tính theo usage từ 88.000đ/tháng.">
+<meta name="theme-color" content="#ffffff">
+<title>Embra · Hosting app và PostgreSQL cho code do AI agent viết</title>
 <link rel="canonical" href="https://embra.cloud/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Embra">
 <meta property="og:locale" content="vi_VN">
 <meta property="og:url" content="https://embra.cloud/">
-<meta property="og:title" content="EMBRA · Production không phải chỗ để chạy thử.">
-<meta property="og:description" content="Hosting app và PostgreSQL cho developer và team nhỏ tại Việt Nam: deploy từ GitHub, review migration, backup và restore theo thời điểm. Beta trả phí, tính theo usage từ 88.000đ/tháng.">
-<meta property="og:image" content="https://embra.cloud/og-beta-launch.png?v=20261208">
+<meta property="og:title" content="Embra · Hosting app và PostgreSQL cho code do AI agent viết">
+<meta property="og:description" content="Hosting app và PostgreSQL cho developer và team nhỏ tại Việt Nam: deploy từ GitHub, review migration, backup và restore theo thời điểm. Tính theo usage từ 88.000đ/tháng.">
+<meta property="og:image" content="https://embra.cloud/og-home.png?v=20261213">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="EMBRA: Mỗi lần deploy đều có đường lui.">
+<meta property="og:image:alt" content="Embra: Hosting app và PostgreSQL cho code do AI agent viết">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="EMBRA · Production không phải chỗ để chạy thử.">
-<meta name="twitter:description" content="Hosting app và PostgreSQL cho developer và team nhỏ tại Việt Nam: deploy từ GitHub, review migration, backup và restore theo thời điểm. Beta trả phí, tính theo usage từ 88.000đ/tháng.">
-<meta name="twitter:image" content="https://embra.cloud/og-beta-launch.png?v=20261208">
+<meta name="twitter:title" content="Embra · Hosting app và PostgreSQL cho code do AI agent viết">
+<meta name="twitter:description" content="Hosting app và PostgreSQL cho developer và team nhỏ tại Việt Nam: deploy từ GitHub, review migration, backup và restore theo thời điểm. Tính theo usage từ 88.000đ/tháng.">
+<meta name="twitter:image" content="https://embra.cloud/og-home.png?v=20261213">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="alternate" type="text/markdown" href="index.md" title="Embra (markdown)">
-<link rel="preload" href="fonts/Handjet-static-480-v1.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/IBMPlexSans-normal-400-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="fonts/fonts.css?v=20261007">
+<link rel="preload" href="fonts/Inter-latin-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/Inter-vietnamese-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts/console.css?v=20261213">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
  {"@type":"WebSite","@id":"https://embra.cloud/#website","url":"https://embra.cloud/","name":"Embra","inLanguage":"vi"},
  {"@type":"Organization","@id":"https://embra.cloud/#org","name":"Embra","alternateName":["Embra Cloud","embra.cloud"],"url":"https://embra.cloud/","logo":{"@type":"ImageObject","url":"https://embra.cloud/apple-touch-icon.png"},"email":"hello@embra.cloud","areaServed":"VN","founder":{"@id":"https://embra.cloud/#founder"},"sameAs":["https://github.com/embra-labs","https://www.facebook.com/embracloud"]},
- {"@type":"Person","@id":"https://embra.cloud/#founder","name":"Hoàng Xuân","jobTitle":"Founder","url":"https://embra.cloud/#nguoi-lam","sameAs":["https://github.com/hxuan190","https://www.linkedin.com/in/hxuan190"]},
- {"@type":"FAQPage","@id":"https://embra.cloud/#faq","inLanguage":"vi","isPartOf":{"@id":"https://embra.cloud/#website"},"mainEntity":[{"@type":"Question","name":"Đưa app production lên được chưa?","acceptedAnswer":{"@type":"Answer","text":"Được, trong giới hạn tài nguyên của beta. Trước khi chuyển dữ liệu, mình cùng bạn thử restore trên bản sao. Beta chưa có SLA."}},{"@type":"Question","name":"Restore có giữ mọi dữ liệu mới không?","acceptedAnswer":{"@type":"Answer","text":"Không. Restore về một mốc cũ bỏ các lần ghi sau mốc đó; Embra ghi rõ phần sẽ mất trước khi bạn duyệt."}},{"@type":"Question","name":"Có cần dùng AI agent không?","acceptedAnswer":{"@type":"Answer","text":"Không. Dashboard đủ để deploy và vận hành. Agent dùng MCP bằng token riêng: build, plan, diễn tập được; duyệt, xoá, export, restore thì không. Agent chạy trong terminal đã embra login thì dùng quyền của bạn trong 12 giờ."}},{"@type":"Question","name":"Lấy dữ liệu ra thế nào?","acceptedAnswer":{"@type":"Answer","text":"Owner tự export app và database trên dashboard bất cứ lúc nào. Đội Embra truy cập để hỗ trợ đều ghi lý do, bạn thấy trong Activity."}},{"@type":"Question","name":"Có hoá đơn VAT không?","acceptedAnswer":{"@type":"Answer","text":"Chưa. Embra là dự án cá nhân, chưa có pháp nhân. Trả bằng chuyển khoản VietQR."}},{"@type":"Question","name":"Ai hỗ trợ khi gặp sự cố?","acceptedAnswer":{"@type":"Answer","text":"Engineer xây dựng Embra trực tiếp support qua Zalo, Telegram hoặc hello@embra.cloud. Không gửi token, mật khẩu qua kênh công khai. Cách báo lỗi →"}}]}
+ {"@type":"Person","@id":"https://embra.cloud/#founder","name":"Hoàng Xuân","jobTitle":"Founder","url":"https://embra.cloud/#nguoi-lam","sameAs":["https://github.com/hxuan190","https://www.linkedin.com/in/hxuan190"]}
 ]}
 </script>
 <style>
-  /* Embra landing v3 — dựng lại 1:1 theo bố cục, nhịp và chi tiết của jointhehub.com (đo 26.09.2026).
-     Giữ nguyên: màu, IBM Plex Sans/Mono, góc vuông, viền 1px, ảnh hạt đen trắng, nét vẽ tay, bảng mã mờ, thước đo.
-     Thay: tiêu đề Self Modern -> Handjet (pixel, có dấu Việt); chữ E của wordmark -> blackletter.
-     Ảnh: public domain (NASA, HAER, bản đồ Bonne 1771), xử lý hạt. Không dùng lại ảnh, logo hay chữ của TheHub. */
-  :root {
-    --char:   #232323;
-    --cream:  #F6F6EA;
-    --ink:    #232323;
-    --grey:   #5A5A5A;
-    --faint:  #8C8C82;
-    --white:  #FAFAFA;
-    --lime:   #D3F28C;
-    --hl:     #C9EE85;
-    --hl-cyan:#8FE3EE;
-    --hl-red: #F58B78;
-    --hl-yel: #F3E77A;
-    --red:    #C8352B;
-
-    --pixel: "Embra Display", "IBM Plex Mono", monospace;
-    --sans:  "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
-    --mono:  "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
-    --gothic: "UnifrakturMaguntia", "Old English Text MT", serif;
-    --px: "ELSH" 2, "ELGR" 1, "wght" 430;
+  /* Landing v5. Khung: lưới nét mảnh kiểu vercel/linear (xem bằng mắt 13/12/2026), token lấy từ console.
+     Một chỗ được phép nổi: thang điểm migration A–F. Màu chỉ xuất hiện ở điểm số. */
+  :root{
+    --paper:#fff;--sunk:#fafafa;--hover:#f4f4f5;
+    --line:#eaeaea;--line-strong:#d4d4d8;
+    --ink:#0a0a0a;--ink-2:#404040;--ink-3:#6b6b6b;
+    --ok:#16a34a;--ok-ink:#15803d;--ok-soft:#f0fdf4;--ok-line:#bbf7d0;
+    --warn:#d97706;--warn-ink:#b45309;--warn-soft:#fffbeb;--warn-line:#fde68a;
+    --bad:#dc2626;--bad-ink:#b91c1c;--bad-soft:#fef2f2;--bad-line:#fecaca;
+    --font-sans:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+    --font-mono:"JetBrains Mono",ui-monospace,"SFMono-Regular",monospace;
+    --r-sm:6px;--r-md:8px;
+    --w:1200px;--pad:32px;
   }
-  * { box-sizing: border-box; border-radius: 0; }
-  [hidden] { display: none !important; }
-  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
-  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-  body { margin: 0; background: var(--cream); color: var(--ink); font-family: var(--sans); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
-  p { margin: 0; }
-  a { color: inherit; }
-  img, svg { max-width: 100%; display: block; }
-  :focus-visible { outline: 2px solid var(--lime); outline-offset: 3px; }
-  .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-  .skip { position: absolute; left: 12px; top: -60px; z-index: 60; background: var(--lime); color: var(--char); font: 500 14px var(--mono); padding: 10px 14px; text-decoration: none; }
-  .skip:focus { top: 12px; }
+  *{box-sizing:border-box}
+  [hidden]{display:none!important}
+  html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:72px}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
+  body{margin:0;font:16px/26px var(--font-sans);color:var(--ink-2);background:var(--paper);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+  a{color:inherit}
+  p,h1,h2,h3,ul,ol,dl,dd{margin:0;padding:0}
+  ul,ol{list-style:none}
+  :focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+  .mono{font-family:var(--font-mono);font-size:13px;line-height:20px}
+  code{font-family:var(--font-mono);font-size:.875em;color:var(--ink)}
+  .skip{position:absolute;left:12px;top:-60px;z-index:60;background:var(--ink);color:#fff;font-size:13px;padding:8px 12px;border-radius:var(--r-sm);text-decoration:none}
+  .skip:focus{top:12px}
+  svg.i{width:16px;height:16px;flex:none;stroke:currentColor;fill:none;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
 
-  /* nền tối: vết loang + hạt, vẽ một lần bằng canvas rồi dùng làm ảnh nền (JS gán --stain) */
-  .dark { background-color: var(--char); background-image: var(--stain, none); background-size: 1400px 900px; color: var(--white); }
-  .grid-paper { background-image: linear-gradient(rgba(35,35,35,.075) 1px, transparent 1px), linear-gradient(90deg, rgba(35,35,35,.075) 1px, transparent 1px); background-size: 26px 26px; }
-  .grid-dark  { background-image: linear-gradient(rgba(255,255,255,.05) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.05) 1px, transparent 1px); background-size: 22px 22px; }
+  /* khung trang: hai nét dọc chạy suốt, mỗi khối là một hàng */
+  .wrap{max-width:var(--w);margin:0 auto;padding:0 var(--pad)}
+  main{position:relative;overflow-x:clip}
+  @media (max-width:1263px){main::before{display:none}}
+  main::before{content:"";position:absolute;top:0;bottom:0;left:50%;width:min(var(--w),100%);transform:translateX(-50%);border-left:1px solid var(--line);border-right:1px solid var(--line);pointer-events:none}
+  section{position:relative;border-top:1px solid var(--line)}
+  .pad{padding:112px 0}
 
-  .h-display { font-family: var(--pixel); font-variation-settings: var(--px); font-weight: 430; text-transform: uppercase; font-size: clamp(49px, 4.8vw, 80px); line-height: 1.0; letter-spacing: 0.012em; margin: 0; text-wrap: balance; }
-  .body-copy { font-family: var(--sans); font-size: 20px; line-height: 1.8; max-width: 470px; }
-  .bracket { font-family: var(--mono); font-size: 20px; font-weight: 500; letter-spacing: .02em; text-decoration: none; background: none; border: 0; color: inherit; cursor: pointer; padding: 0; }
-  .bracket:hover { text-decoration: underline; text-underline-offset: 5px; }
-  .mono { font-family: var(--mono); }
+  .btn{height:36px;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:0 14px;border:1px solid var(--line);border-radius:var(--r-sm);background:#fff;font:500 13px/20px var(--font-sans);cursor:pointer;white-space:nowrap;text-decoration:none;color:var(--ink);transition:background .15s,border-color .15s}
+  .btn:hover{background:var(--hover)}
+  .btn.pri{background:var(--ink);border-color:var(--ink);color:#fff}
+  .btn.pri:hover{background:#262626}
+  .btn.ghost{border-color:transparent;background:none}
+  .btn.ghost:hover{background:var(--hover)}
+  .btn.xl{height:48px;padding:0 22px;font-size:15px;border-radius:999px}
+  .btn.inv{background:#fff;border-color:#fff;color:var(--ink)}
+  .btn.inv:hover{background:#e5e5e5}
+  .btn.line{background:none;border-color:#3a3a3a;color:#fff}
+  .btn.line:hover{background:#1c1c1c}
+  .btn:disabled{opacity:.45;cursor:default}
+  .badge{height:22px;display:inline-flex;align-items:center;padding:0 8px;border:1px solid var(--line);border-radius:999px;font-size:12px;line-height:16px;font-weight:500;white-space:nowrap;color:var(--ink-2);background:#fff}
+  .badge.ok{color:var(--ok-ink);background:var(--ok-soft);border-color:var(--ok-line)}
+  .badge.warn{color:var(--warn-ink);background:var(--warn-soft);border-color:var(--warn-line)}
+  .lnk{font-size:15px;line-height:24px;font-weight:500;color:var(--ink);text-decoration:underline;text-decoration-color:var(--line-strong);text-underline-offset:4px;transition:text-decoration-color .15s}
+  .lnk:hover{text-decoration-color:var(--ink)}
 
-  /* vòng oval vẽ tay (hai nét lệch nhau như bút chì) */
-  .oval { position: relative; display: inline-block; white-space: nowrap; }
-  .oval > svg { position: absolute; left: -8%; top: -22%; width: 116%; height: 144%; pointer-events: none; overflow: visible; }
-  /* vệt bút highlight mép răng cưa */
-  .mark { position: relative; z-index: 0; white-space: nowrap; }
-  .mark { color: var(--lime); padding-inline: .08em; }
-  .mark::before { content: ""; position: absolute; z-index: -1; inset: 0; background: var(--char); }
+  .top{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.88);backdrop-filter:saturate(180%) blur(10px);border-bottom:1px solid var(--line)}
+  .top .wrap{position:relative;height:56px;display:flex;align-items:center;gap:24px}
+  .brand{display:flex;align-items:center;gap:8px;font-size:17px;line-height:20px;font-weight:700;letter-spacing:-.02em;text-decoration:none;color:var(--ink)}
+  .logo{width:26px;height:26px;border-radius:6px;background:var(--ink);color:#fff;display:grid;place-items:center}
+  .logo svg{width:13px;height:14px;display:block}
+  .top .wrap>nav{display:flex;gap:4px;margin-right:auto}
+  .top .wrap>nav a{height:32px;display:inline-flex;align-items:center;padding:0 10px;border-radius:var(--r-sm);font-size:13px;line-height:20px;color:var(--ink-2);text-decoration:none;transition:background .15s,color .15s}
+  .top .wrap>nav a:hover{background:var(--hover);color:var(--ink)}
+  .top .acts{display:flex;gap:8px}
+  .mn{display:none;position:static}
+  .mn summary{list-style:none;width:36px;height:36px;display:grid;place-items:center;border:1px solid var(--line);border-radius:6px;cursor:pointer;color:var(--ink)}
+  .mn summary::-webkit-details-marker{display:none}
+  .mn summary svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.75;stroke-linecap:round}
+  .mn nav{position:absolute;left:0;right:0;top:56px;display:grid;padding:8px 16px 12px;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 12px 24px -12px #0000001f}
+  .mn nav a{height:44px;display:flex;align-items:center;padding:0 8px;border-radius:6px;font-size:15px;line-height:20px;color:var(--ink);text-decoration:none}
+  .mn nav a:hover{background:var(--hover)}
 
-  /* ---------- header ---------- */
-  .site-header { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 40; height: 103px; }
-  .site-header .in { height: 100%; display: flex; align-items: center; justify-content: space-between; padding-inline: clamp(16px, 6.6vw, 114px); }
-  .logo { position: relative; width: 53px; height: 53px; flex: none; display: block; }
-  .logo::before, .logo::after { content: ""; position: absolute; background: rgba(250,250,250,.45); }
-  .logo::before { left: 50%; top: 0; bottom: 0; width: 1px; }
-  .logo::after { top: 50%; left: 0; right: 0; height: 1px; }
-  .logo b { position: absolute; inset: 0; display: grid; place-items: center; z-index: 1; font-family: var(--gothic); font-weight: 400; font-size: 34px; line-height: 1; color: var(--white); padding-top: 3px; text-shadow: 0 0 0 var(--char), 2px 0 var(--char), -2px 0 var(--char); }
-  .foot .logo b { font-size: 40px; }
-  .nav { display: flex; align-items: center; gap: clamp(28px, 4.6vw, 80px); }
-  .nav a { font-family: var(--mono); font-size: 15px; text-decoration: none; color: var(--white); }
-  .nav a:hover, .nav a.on { color: var(--lime); }
-  .join-btn { display: flex; align-items: stretch; height: 34px; border: 1px solid var(--white); text-decoration: none; margin-left: clamp(0px, 3vw, 50px); }
-  .join-btn .star { width: 32px; background: var(--white); display: grid; place-items: center; color: var(--char); }
-  .join-btn .star svg { width: 18px; height: 18px; }
-  .join-btn span:last-child { font-family: var(--mono); font-size: 12.5px; color: var(--lime); display: grid; place-items: center; padding-inline: 34px; white-space: nowrap; }
+  /* chữ: một họ, đậm vừa (500), siết chặt ở cỡ lớn */
+  h1{font-size:clamp(38px,6.6vw,88px);line-height:1.04;font-weight:500;letter-spacing:-.05em;color:var(--ink)}
+  .say{font-size:clamp(26px,3.5vw,44px);line-height:1.16;font-weight:500;letter-spacing:-.035em;color:var(--ink);max-width:20em}
+  .say span{color:#8f8f8f}
+  h3{font-size:16px;line-height:24px;font-weight:600;letter-spacing:-.01em;color:var(--ink)}
+  .sub{margin-top:20px;max-width:34em;font-size:17px;line-height:28px}
+  .say+.lnk,.sub+.lnk{display:inline-block;margin-top:24px}
 
-  /* ---------- hero ---------- */
-  .hero { position: relative; min-height: 944px; overflow: hidden; display: grid; place-items: center; }
-  .hero .blueprint { position: absolute; inset: 0; width: 100%; height: 100%; color: rgba(250,250,250,.06); pointer-events: none; }
-  .hero .bottom-grid { position: absolute; left: 0; right: 0; bottom: 0; height: 300px; }
-  .hero-center { position: relative; text-align: center; display: grid; justify-items: center; gap: 16px; padding: 60px 16px 220px; }
-  .caps { font-family: var(--sans); font-size: clamp(14px, 1.05vw, 17px); letter-spacing: .1em; text-transform: uppercase; line-height: 1.5; }
-  .wordmark { display: flex; align-items: flex-end; line-height: .82; font-family: var(--pixel); font-variation-settings: "ELSH" 2, "ELGR" 1, "wght" 560; font-size: clamp(88px, 11vw, 188px); letter-spacing: .02em; }
-  .wordmark .cap { font-family: var(--gothic); font-size: 1.08em; color: var(--red); line-height: .8; margin-right: .03em; font-variation-settings: normal; }
-  .rule { display: flex; align-items: center; gap: 18px; font-family: var(--sans); font-size: clamp(14px, 1.2vw, 19px); letter-spacing: .16em; text-transform: uppercase; }
-  .rule::before, .rule::after { content: ""; width: 38px; height: 1px; background: currentColor; }
-  .hero-h { font-family: var(--sans); font-weight: 400; font-size: clamp(19px, 1.5vw, 23px); line-height: 1.5; margin: 22px 0 0; max-width: 640px; }
-  .tagbox { display: inline-block; background: var(--white); color: var(--char); font-family: var(--mono); font-style: italic; font-size: 15px; padding: 3px 12px; margin-top: 4px; }
-  .nw { white-space: nowrap; }
-  .hero-cta { display: flex; flex-wrap: wrap; gap: 14px 28px; align-items: baseline; justify-content: center; margin-top: 14px; }
-  .hero-cta .bracket { color: var(--lime); font-size: 19px; }
-  .join .join-go { font-size: 17px; }
-  .join-contact { font-family: var(--mono); font-size: 15px; line-height: 1.8; }
-  .join-contact a { margin-inline: 2px; }
-  .price-strip b { font-weight: 600; }
-  .wl-hero { display: flex; flex-wrap: wrap; gap: 18px; align-items: end; justify-content: center; width: min(560px, 100%); margin-top: 14px; }
-  .wl-hero input { flex: 1 1 240px; min-width: 0; font: 400 17px var(--mono); color: var(--white); background: transparent; border: 0; border-bottom: 1px solid rgba(250,250,250,.7); padding: 8px 2px; }
-  .wl-hero input::placeholder { color: rgba(250,250,250,.4); }
-  .wl-hero input:focus { outline: none; border-bottom-color: var(--lime); }
-  .wl-hero .bracket { color: var(--lime); font-size: 17px; }
-  .hero .err { font-family: var(--mono); font-size: 13px; color: var(--sig-fail); }
-  .codes { position: absolute; left: -26px; bottom: 112px; font-family: var(--mono); font-size: 13px; line-height: 1.5; color: rgba(250,250,250,.3); display: grid; grid-template-columns: repeat(4, auto); gap: 0 58px; letter-spacing: .06em; white-space: nowrap; }
-  .measure { position: absolute; right: clamp(16px, 5vw, 110px); bottom: 118px; width: 400px; color: rgba(250,250,250,.32); }
-  .scroll-cue { position: absolute; left: 12px; bottom: 40px; font-family: var(--sans); font-size: 15px; letter-spacing: .02em; color: rgba(250,250,250,.85); text-decoration: none; text-transform: uppercase; }
-  .scroll-cue span { color: var(--white); }
+  /* hero */
+  .hero{border-top:0;padding:104px 0 0}
+  .hero .row{margin-top:32px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:48px;align-items:end}
+  .hero .acts{margin-top:32px;display:flex;gap:10px;flex-wrap:wrap}
+  .hero .facts{display:grid;gap:10px;padding-bottom:6px;font-size:15px;line-height:22px;color:var(--ink)}
+  .hero .facts li{white-space:nowrap}
+  .hero .sub{margin-top:0;font-size:19px;line-height:30px;max-width:30em;text-wrap:balance}
+  h1,.say{text-wrap:balance}
 
-  /* ---------- intro (cream) ---------- */
-  .about { position: relative; padding-block: 150px 70px; }
-  .row { max-width: 1160px; margin: 0 auto; padding-inline: 24px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 96px); align-items: start; }
-  .row + .row { margin-top: 170px; }
-  .col-text { display: grid; gap: 40px; align-content: start; min-width: 0; }
-  .col-text .bracket { justify-self: start; margin-left: 14px; margin-top: 30px; }
-  .photo { width: 100%; max-width: 424px; aspect-ratio: 424 / 560; object-fit: cover; }
-  .photo.map { aspect-ratio: 424 / 450; }
-  .row.flip figure { justify-self: start; }
-  .row:not(.flip) figure { justify-self: end; }
-  .side-icons { position: absolute; right: clamp(16px, 9vw, 160px); display: grid; gap: 14px; justify-items: center; color: var(--ink); }
-  .side-icons svg { width: 26px; height: auto; }
-  .deco-row { max-width: 1160px; margin: 64px auto 0; padding-inline: 24px; display: flex; justify-content: space-between; align-items: center; color: var(--ink); }
-  .sql { margin: 0; white-space: pre; overflow-x: auto; font-family: var(--mono); font-size: 14px; line-height: 1.8; border: 1px solid var(--ink); padding: 14px 16px; max-width: 520px; background: rgba(255,255,255,.35); }
-  .sql .c { color: var(--faint); } .sql .rm { background: rgba(245,139,120,.4); }
-  .verdict { list-style: none; margin: 0; padding: 0; display: grid; max-width: 520px; }
-  .verdict li { display: grid; grid-template-columns: 124px minmax(0, 1fr); gap: 14px; font-size: 16px; line-height: 1.55; padding-block: 12px; border-top: 1px solid rgba(35,35,35,.25); }
-  .verdict li:last-child { border-bottom: 1px solid rgba(35,35,35,.25); }
-  .verdict .v { font-family: var(--mono); font-size: 12.5px; letter-spacing: .04em; padding-top: 3px; }
-  .v.ok { color: #3C6E2A; } .v.hold { color: #9A3F16; } .v.dim { color: var(--grey); }
-  .fine { font-family: var(--mono); font-size: 13px; line-height: 1.6; color: var(--grey); max-width: 520px; }
-  .credit { font-family: var(--mono); font-size: 11px; color: var(--faint); margin-top: 8px; }
+  /* cửa sổ: agent tạo plan, người duyệt. Chỗ duy nhất tự chuyển động. */
+  .stage{margin-top:80px;display:grid;grid-template-columns:4fr 8fr;text-align:left;border-radius:14px 14px 0 0;background:#fff;overflow:hidden;box-shadow:0 0 0 1px #0a0a0a1a,0 -2px 6px #0000000a,0 -24px 80px -24px #0000002e}
+  .stage .dim{color:var(--ink-3)}
+  .stage .grow{flex:1}
+  .stage .sh{height:56px;display:flex;align-items:center;gap:10px;padding:0 24px;border-bottom:1px solid var(--line);font-size:14px;line-height:20px;color:var(--ink);min-width:0}
+  .stage .sh .mono{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+  .stage .sh .badge{flex:none}
+  .ag{background:#0a0a0a;color:#ededed;min-width:0}
+  .ag .sh{justify-content:space-between;border-bottom-color:#1f1f1f;color:#ededed}
+  .ag .dim{color:#8b8b8b}
+  .ab{padding:24px;display:grid;gap:14px;align-content:start;min-height:300px}
+  .ab .mono{color:#ededed;overflow-wrap:anywhere}
+  .ab .mono.dim{color:#8b8b8b}
+  .ab .warnt{color:#fbbf24}
+  .ab .tell{font-size:14px;line-height:22px;color:#d4d4d4;padding-left:12px;border-left:2px solid #333}
+  .cs{min-width:0;display:flex;flex-direction:column}
+  .cs li{min-height:60px;display:grid;grid-template-columns:26px minmax(0,1fr) auto;align-items:center;gap:14px;padding:0 24px;border-bottom:1px solid var(--line)}
+  .cs li .badge{width:26px;justify-content:center;padding:0}
+  .cs li .mono{color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .cs li .why{font-size:13px;line-height:20px;color:var(--ink-3);white-space:nowrap}
+  .cs .sf{margin-top:auto;min-height:76px;display:flex;align-items:center;gap:8px;padding:16px 24px;background:var(--sunk)}
+  .cs .sf .note{margin-right:auto;font-size:13px;line-height:20px;color:var(--ink-3)}
+  .cs .sf .btn{height:40px;padding:0 18px;font-size:14px}
+  .stage[data-s="wait"] #st-approve{animation:ask 1.8s ease-out infinite}
+  @keyframes ask{from{box-shadow:0 0 0 0 #0a0a0a40}to{box-shadow:0 0 0 10px #0a0a0a00}}
+  .caret{display:none;width:7px;height:15px;margin-left:2px;vertical-align:-2px;background:#ededed}
+  .stage.typing .caret{display:inline-block;animation:blink 1s steps(1) infinite}
+  @keyframes blink{50%{opacity:0}}
+  html:not(.js) .stage [data-at="done"],html:not(.js) #st-approve{display:none}
+  .js .stage .st{opacity:0;transform:translateY(4px);transition:opacity .35s ease,transform .35s ease}
+  .js .stage .st.on{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){.stage[data-s="wait"] #st-approve,.stage.typing .caret{animation:none}}
 
-  /* ---------- partners (dark): quyền của agent ---------- */
-  .partners { padding-block: 128px 0; overflow: hidden; }
-  .partners > .in { max-width: 1560px; margin: 0 auto; padding-inline: clamp(16px, 6.6vw, 119px); }
-  .partners h2 { font-family: var(--mono); font-weight: 400; font-size: clamp(18px, 1.5vw, 25px); letter-spacing: .02em; margin: 0 0 34px; text-transform: uppercase; }
-  .tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px 52px; }
-  .tile { border: 1px solid rgba(250,250,250,.5); padding: 26px 26px 30px; display: grid; gap: 16px; align-content: start; min-width: 0; }
-  .tile .lab { font-family: var(--mono); font-size: 15px; }
-  .tile .lab::after { content: "|"; margin-left: 30px; }
-  .tile h3 { font-family: var(--pixel); font-variation-settings: var(--px); font-weight: 430; font-size: 38px; line-height: 1; text-transform: uppercase; margin: 0; }
-  .tile ul { list-style: none; margin: 0; padding: 0; display: grid; }
-  .tile li { font-family: var(--mono); font-size: 15px; padding-block: 11px; border-top: 1px solid rgba(250,250,250,.16); }
-  .tile.none li { text-decoration: line-through; text-decoration-color: rgba(250,250,250,.55); color: rgba(250,250,250,.65); }
-  .tile .ic { color: var(--lime); width: 64px; height: 50px; justify-self: end; margin-top: -54px; }
+  /* nét dựng vẽ tay: kẻ lố qua góc, đi lại hai ba lần. Chỉ ở khung demo và thang điểm. */
+  .sk{position:absolute;pointer-events:none;z-index:0;overflow:visible}
+  .sk path{fill:none;stroke:var(--ink);stroke-linecap:round}
+  main>section>.wrap,main>section>.inwrap{position:relative;z-index:1}
+  .clients .inwrap,.nums .inwrap{background:var(--paper)}
+  .hero .facts{background:var(--paper)}
+  @media (min-width:961px){.hero .facts{padding-left:12px}}
+  .hero .sub{background:var(--paper);width:fit-content}
+  @media print{.sk{display:none}}
 
-  /* cửa sổ sản phẩm kiểu TheHub: viền mảnh, chữ mono, không bo góc */
-  .showcase { margin-top: 96px; }
-  .showcase h2 { margin-bottom: 20px; }
-  .window { border: 1px solid rgba(250,250,250,.45); background: rgba(0,0,0,.28); }
-  .win-bar { display: flex; align-items: center; gap: 14px; height: 40px; padding: 0 14px; border-bottom: 1px solid rgba(250,250,250,.2); font-family: var(--mono); font-size: 12.5px; color: rgba(250,250,250,.55); }
-  .win-bar b { color: var(--white); font-weight: 400; }
-  .win-bar .sp { flex: 1; }
-  .win-body { display: grid; grid-template-columns: 200px minmax(0, 1fr) 360px; min-height: 430px; }
-  .side { border-right: 1px solid rgba(250,250,250,.16); padding: 16px 14px; font-family: var(--mono); font-size: 13px; display: grid; gap: 16px; align-content: start; }
-  .side .ttl { font-size: 11px; letter-spacing: .08em; color: rgba(250,250,250,.4); margin-bottom: 4px; }
-  .side div > span { display: block; padding: 5px 0; color: rgba(250,250,250,.65); }
-  .side .on { color: var(--lime); }
-  .main { padding: 20px 24px; display: grid; gap: 14px; align-content: start; min-width: 0; }
-  .rel-head { display: flex; justify-content: space-between; gap: 16px; align-items: start; flex-wrap: wrap; }
-  .rel-head h3 { margin: 0; font: 400 17px/1.4 var(--sans); }
-  .rel-head .sub { font-family: var(--mono); font-size: 12px; color: rgba(250,250,250,.45); margin-top: 3px; }
-  .status { font-family: var(--mono); font-size: 12px; padding: 3px 9px; border: 1px solid currentColor; white-space: nowrap; }
-  .status[data-s="run"] { color: var(--white); } .status[data-s="wait"] { color: var(--sig-wait); } .status[data-s="live"] { color: var(--lime); }
-  .steps { list-style: none; margin: 0; padding: 0; display: grid; font-family: var(--mono); font-size: 13.5px; }
-  .steps li { display: grid; grid-template-columns: 30px minmax(0, 1fr) auto; gap: 10px; padding: 10px 0; border-top: 1px dashed rgba(250,250,250,.16); align-items: baseline; }
-  .steps li:first-child { border-top: 0; }
-  .steps .ic::before { content: "[ ]"; color: rgba(250,250,250,.35); }
-  .steps li[data-s="run"] .ic::before { content: "[·]"; color: var(--white); animation: blink .8s steps(2) infinite; }
-  .steps li[data-s="ok"] .ic::before { content: "[✓]"; color: var(--lime); }
-  .steps li[data-s="wait"] .ic::before { content: "[‖]"; color: var(--sig-wait); }
-  .steps li[data-s="pending"] { color: rgba(250,250,250,.45); }
-  .steps small { display: block; font-size: 12px; color: rgba(250,250,250,.4); }
-  .steps .r { color: rgba(250,250,250,.5); font-variant-numeric: tabular-nums; }
-  @keyframes blink { 50% { opacity: .25; } }
-  .panel-r { border-left: 1px solid rgba(250,250,250,.16); padding: 20px 18px; display: grid; gap: 12px; align-content: start; min-width: 0; }
-  .panel-r .lbl { font-family: var(--mono); font-size: 11px; letter-spacing: .08em; color: rgba(250,250,250,.4); }
-  .diff { font-family: var(--mono); font-size: 12.5px; line-height: 1.7; border: 1px solid rgba(250,250,250,.2); }
-  .diff div { padding: 5px 10px; white-space: pre-wrap; word-break: break-word; }
-  .diff .h { color: rgba(250,250,250,.45); border-bottom: 1px solid rgba(250,250,250,.14); }
-  .diff .a { background: rgba(211,242,140,.08); } .diff .d { background: rgba(245,139,120,.12); }
-  .diff .d.flag { box-shadow: inset 3px 0 0 var(--hl-red); }
-  .check { font-family: var(--mono); font-size: 12.5px; line-height: 1.55; display: grid; gap: 6px; color: rgba(250,250,250,.75); }
-  .acts { display: flex; gap: 8px; flex-wrap: wrap; font-family: var(--mono); font-size: 12.5px; }
-  .acts span { border: 1px solid rgba(250,250,250,.4); padding: 5px 10px; }
-  .acts span.go { background: var(--lime); color: var(--char); border-color: var(--lime); }
-  .acts span.go.press, .toast .go.press { outline: 3px solid rgba(211,242,140,.45); }
-  .ln { transition: opacity .3s; }
-  .anim .ln.off { opacity: 0; }
-  .anim .acts.off { opacity: .3; }
-  .stage { position: relative; }
-  .toast { position: absolute; left: 50%; bottom: -20px; width: 300px; transform: translate(-50%, 10px); opacity: 0; transition: opacity .3s, transform .3s; background: var(--cream); color: var(--char); border: 1px solid var(--char); box-shadow: 6px 6px 0 rgba(0,0,0,.45); padding: 12px 14px; display: grid; gap: 6px; font-size: 13px; pointer-events: none; z-index: 2; }
-  .toast.show { opacity: 1; transform: translate(-50%, 0); }
-  .toast .app { font-family: var(--mono); font-size: 11px; color: var(--grey); display: flex; align-items: center; gap: 8px; }
-  .toast .app i { font-style: normal; font-family: var(--gothic); font-size: 16px; color: var(--red); }
-  .toast b { font-weight: 500; font-size: 14px; }
-  .toast .btns { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; font-family: var(--mono); font-size: 12px; margin-top: 2px; }
-  .toast .btns span { border: 1px solid var(--char); text-align: center; padding: 5px; }
-  .toast .btns .go { background: var(--char); color: var(--lime); }
-  .caption { font-family: var(--mono); font-size: 12px; color: rgba(250,250,250,.4); margin-top: 34px; }
-  .ticker { margin-top: 88px; overflow: hidden; white-space: nowrap; font-family: var(--mono); font-size: 11px; line-height: 1.45; color: rgba(250,250,250,.26); padding-block: 22px 26px; letter-spacing: .06em; }
-  .ticker .track { display: inline-flex; gap: 48px; }
-  .ticker .blk { display: inline-grid; grid-template-columns: repeat(3, auto); gap: 0 26px; }
-  @media (prefers-reduced-motion: no-preference) { .ticker .track { animation: tick 70s linear infinite; } }
-  @keyframes tick { to { transform: translateX(-50%); } }
+  /* Embra's own pixel agent: runs along the demo's top edge, waits at "Chờ duyệt", moves on after approval. */
+  .bot{position:absolute;left:0;top:0;width:44px;height:64px;z-index:3;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;will-change:transform}
+  .bot .bf{display:block;width:100%;height:100%}
+  .bot svg{display:block;width:100%;height:100%;shape-rendering:crispEdges;fill:var(--ink)}
+  .bot svg{overflow:visible}
+  .bot .l2,.bot .f,.bot .m,.bot .fire{visibility:hidden}
+  .bot.fire .fr1{visibility:visible;animation:bot-a .14s steps(1) infinite}
+  .bot.fire .fr2{animation:bot-b .14s steps(1) infinite}
+  .bot.jump svg{animation:bot-jump .55s cubic-bezier(.2,.7,.3,1)!important}
+  @keyframes bot-jump{0%,100%{transform:none}42%{transform:translateY(-36px)}}
+  .bot[data-face="n"] .f-n,.bot[data-face="w"] .f-w,.bot[data-face="h"] .f-h,.bot[data-face="c"] .f-c,
+  .bot[data-emo="bang"] .m-bang,.bot[data-emo="dots"] .m-dots,.bot[data-emo="z"] .m-z,.bot[data-emo="ok"] .m-ok{visibility:visible}
+  .bot[data-emo="dots"] .m-dots{animation:bot-pulse 1.2s steps(2) infinite}
+  .bot[data-emo="z"] .m-z{animation:bot-z 2s ease-in-out infinite}
+  .bot[data-emo="bang"] .m-bang,.bot[data-emo="ok"] .m-ok{animation:bot-pop .25s ease-out}
+  .bot.wait.fast svg{animation-duration:.5s}
+  @keyframes bot-pulse{0%,49%{opacity:1}50%,100%{opacity:.3}}
+  @keyframes bot-z{0%{opacity:0;transform:translate(-1px,1px)}35%{opacity:1}100%{opacity:0;transform:translate(1px,-1px)}}
+  @keyframes bot-pop{0%{transform:translateY(2px)}100%{transform:none}}
+  .bot.go svg{animation:bot-bob .26s steps(1) infinite}
+  .bot.go .l1{animation:bot-a .26s steps(1) infinite}
+  .bot.go .l2{animation:bot-b .26s steps(1) infinite}
+  .bot.wait svg{animation:bot-hop 1.8s ease-out infinite}
+  .bot.yay svg{animation:bot-hop .55s ease-out 3}
+  @keyframes bot-a{0%,49%{visibility:visible}50%,100%{visibility:hidden}}
+  @keyframes bot-b{0%,49%{visibility:hidden}50%,100%{visibility:visible}}
+  @keyframes bot-bob{0%,49%{transform:none}50%,100%{transform:translateY(-1.5px)}}
+  @keyframes bot-hop{0%,62%,100%{transform:none}76%{transform:translateY(-10px)}88%{transform:none}94%{transform:translateY(-3px)}}
+  @media (prefers-reduced-motion:reduce){.bot svg,.bot g{animation:none!important}}
+  @media print{.bot{display:none}}
 
-  /* ---------- dest: thẻ thông số ---------- */
-  .dest { padding-block: 0 60px; position: relative; }
-  .dest-head { padding-block: 70px 64px; }
-  .dest-head .h-display { max-width: 1160px; margin: 0 auto; padding-inline: 24px; }
-  .cards { display: flex; gap: 25px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 0 0 10px; scrollbar-width: none; }
-  .cards::-webkit-scrollbar { display: none; }
-  .card { position: relative; flex: 0 0 min(389px, 84vw); height: 519px; scroll-snap-align: start; padding: 34px 26px 44px; display: grid; grid-template-rows: auto 1fr auto; overflow: hidden; }
-  .card .bp { position: absolute; inset: 0; width: 100%; height: 100%; color: rgba(250,250,250,.14); }
-  .card .top { position: relative; display: flex; justify-content: space-between; align-items: flex-start; }
-  .card .num { font-family: var(--mono); font-size: 14px; margin-top: 12px; }
-  .card .num::after { content: "|"; margin-left: 30px; }
-  .card .ico { width: 108px; height: 80px; color: var(--lime); }
-  .card h3 { position: relative; align-self: center; margin: 0; font-family: var(--pixel); font-variation-settings: var(--px); font-weight: 430; font-size: 40px; line-height: 1.02; text-transform: uppercase; }
-  .card h3 small { display: block; font-family: var(--mono); font-size: 13px; letter-spacing: .08em; color: rgba(250,250,250,.5); margin-bottom: 10px; }
-  .card p { position: relative; font-family: var(--mono); font-size: 15px; line-height: 1.5; }
-  .card .st { display: inline-block; margin-top: 12px; font-family: var(--mono); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; padding: 2px 7px; border: 1px solid currentColor; }
-  .st.real { color: var(--lime); } .st.plan { color: var(--hl-yel); } .st.mock { color: rgba(250,250,250,.55); }
+  /* ô kẻ chung viền */
+  .cells{display:grid;border-top:1px solid var(--line)}
+  .cells>*{padding:28px var(--pad);border-right:1px solid var(--line);min-width:0}
+  .cells>*:last-child{border-right:0}
+  .c3{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .c4{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .c6{grid-template-columns:repeat(6,minmax(0,1fr))}
+  .cells p{margin-top:6px;font-size:14px;line-height:22px;color:var(--ink-3)}
+  .inwrap{max-width:var(--w);margin:0 auto}
 
+  /* agent */
+  .who{display:grid;grid-template-columns:auto repeat(6,minmax(0,1fr));border-bottom:1px solid var(--line)}
+  .who li{display:flex;align-items:center;gap:10px;min-height:72px;padding:0 var(--pad);border-right:1px solid var(--line);font-size:15px;line-height:20px;font-weight:500;color:var(--ink);min-width:0;white-space:nowrap}
+  .who li:last-child{border-right:0}
+  .who .lbl{font-weight:400;color:var(--ink-3)}
+  .clients .cmd{display:flex;align-items:center;gap:10px;min-height:60px;padding:0 var(--pad)}
+  .bm{width:18px;height:18px;flex:none;color:var(--ink)}
+  .cmd{width:100%;border:0;background:none;cursor:pointer;justify-content:space-between;font:inherit;text-align:left;transition:background .15s}
+  .cmd:hover{background:var(--sunk)}
+  .cmd .mono{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;font-weight:400;color:var(--ink)}
+  .cmd svg.i{color:var(--ink-3)}
+  .cmd.done{background:var(--ok-soft)}
 
-  /* ---------- hỏi đáp ---------- */
-  .faq { padding-block: 40px 120px; }
-  .faq > .in { max-width: 1000px; margin: 0 auto; padding-inline: 24px; }
-  .faq .h-display { margin-bottom: 44px; }
-  .faq details { border-top: 1px solid rgba(35,35,35,.3); }
-  .faq details:last-of-type { border-bottom: 1px solid rgba(35,35,35,.3); }
-  .faq summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: 62px minmax(0, 1fr) 24px; gap: 14px; align-items: baseline; padding: 20px 0; font-family: var(--sans); font-size: 20px; line-height: 1.35; }
-  .faq summary::-webkit-details-marker { display: none; }
-  .faq summary .n { font-family: var(--mono); font-size: 13px; color: var(--grey); }
-  .faq summary::after { content: "+"; font-family: var(--mono); font-size: 20px; text-align: right; }
-  .faq details[open] summary::after { content: "–"; }
-  .faq details p { margin: 0 0 22px 76px; font-size: 17px; line-height: 1.75; max-width: 720px; color: #3a3a36; }
+  /* thang điểm: chỗ nổi duy nhất */
+  .grades .head{padding-bottom:72px}
+  .scale>li{padding:28px var(--pad) 32px}
+  .scale b{display:block;font-size:clamp(72px,10.5vw,148px);line-height:.9;font-weight:500;letter-spacing:-.06em}
+  .scale h3{margin-top:28px}
+  .scale .g-a b{color:var(--ok)}
+  .scale .g-w b{color:var(--warn)}
+  .scale .g-x b{color:var(--bad)}
+  .scale .g-x{background:repeating-linear-gradient(-45deg,transparent 0 7px,#dc26260d 7px 8px)}
+  .scale code{display:inline-block;margin-top:10px;padding:3px 7px;border:1px solid var(--line);border-radius:6px;background:#fff;font-family:var(--font-mono);font-size:11.5px;line-height:16px;color:var(--ink-2)}
+  .scale .no{display:block}
+  .scale .no{display:inline-block;margin-top:10px;font-size:12px;line-height:16px;font-weight:500;color:var(--bad-ink)}
 
-  /* ---------- vision (dark): founder ---------- */
-  .vision { position: relative; padding-block: 110px 140px; overflow: hidden; }
-  .vision .floor { position: absolute; inset: 0; width: 100%; height: 100%; color: rgba(250,250,250,.1); pointer-events: none; }
-  .vision .row { position: relative; align-items: start; }
-  .vision .photo { max-width: 490px; aspect-ratio: 490 / 538; }
-  .vision figure { justify-self: start !important; }
-  .vision .col-text { gap: 28px; padding-top: 6px; }
-  .vision .h-display { color: var(--white); }
-  .vision .fine { color: #C4C4B8; }
-  .vision .icon { width: 122px; color: var(--lime); margin-top: 110px; }
-  .vision .body-copy { font-size: 18px; line-height: 1.8; color: var(--cream); max-width: 440px; }
-  .side-line { position: absolute; right: clamp(16px, 8vw, 110px); top: 50%; width: 14px; color: rgba(250,250,250,.5); }
+  .nums dt{font-size:clamp(36px,4.6vw,60px);line-height:1;font-weight:500;letter-spacing:-.05em;color:var(--ink);font-variant-numeric:tabular-nums}
+  .nums dd{margin-top:14px;max-width:22em;font-size:14px;line-height:22px;color:var(--ink-3)}
+  .nums .cells>*{padding-top:40px;padding-bottom:40px}
 
-  /* ---------- how to join ---------- */
-  .join { position: relative; padding-block: 100px 130px; overflow: hidden; }
-  .join .paper { position: absolute; left: 0; bottom: 0; width: 60%; height: 400px; }
-  .join .row { position: relative; align-items: start; }
-  .join-codes { font-family: var(--mono); font-size: 16px; line-height: 1.35; color: var(--faint); display: grid; grid-template-columns: repeat(4, auto); gap: 0 34px; justify-content: start; letter-spacing: .08em; margin-bottom: 110px; white-space: nowrap; }
-  .join .col-text { gap: 34px; }
-  .join .body-copy { font-size: 20px; line-height: 1.8; }
-  .wl { display: grid; gap: 16px; max-width: 480px; }
-  .wl input[type="email"] { width: 100%; font: 400 18px var(--mono); color: var(--ink); background: transparent; border: 0; border-bottom: 1px solid var(--ink); padding: 8px 2px; }
-  .wl input::placeholder { color: var(--faint); }
-  .wl input:focus { outline: none; border-bottom-width: 2px; }
-  .wl fieldset { border: 0; margin: 4px 0 0; padding: 0; min-width: 0; }
-  .wl legend { font-family: var(--sans); font-size: 16px; padding: 0; margin-bottom: 10px; }
-  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
-  .chip { position: relative; }
-  .chip input { position: absolute; opacity: 0; pointer-events: none; }
-  .chip span { display: inline-block; font-family: var(--mono); font-size: 14px; padding: 6px 12px; border: 1px solid var(--ink); cursor: pointer; }
-  .chip input:checked + span { background: var(--char); color: var(--lime); }
-  .chip input:focus-visible + span { outline: 2px solid var(--char); outline-offset: 2px; }
-  .more { border-top: 1px solid rgba(35,35,35,.25); padding-top: 14px; }
-  .more summary { cursor: pointer; font-family: var(--mono); font-size: 14px; list-style: none; }
-  .more summary::-webkit-details-marker { display: none; }
-  .more summary::before { content: "[+] "; } .more[open] summary::before { content: "[–] "; }
-  .more > div { display: grid; gap: 18px; margin-top: 18px; }
-  .more textarea { width: 100%; min-height: 84px; font: 400 15px/1.5 var(--sans); color: var(--ink); background: transparent; border: 1px solid var(--ink); padding: 10px 12px; resize: vertical; }
-  .opt-label { font-family: var(--sans); font-size: 16px; display: block; margin-bottom: 8px; }
-  .talk { display: grid; grid-template-columns: 18px minmax(0, 1fr); gap: 10px; font-size: 15px; line-height: 1.5; cursor: pointer; }
-  .talk input { width: 16px; height: 16px; margin-top: 3px; accent-color: var(--char); }
-  .notice { font-size: 13px; line-height: 1.65; color: var(--grey); }
-  .notice a { color: var(--ink); }
-  .hp { position: absolute !important; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
-  .wl .err { font-family: var(--mono); font-size: 13px; color: var(--red); }
-  .held { font-family: var(--mono); font-size: 14px; }
-  .done { display: grid; gap: 12px; padding: 22px; border: 1px solid var(--ink); background: rgba(255,255,255,.35); }
-  .done h3 { font-family: var(--pixel); font-variation-settings: var(--px); font-weight: 430; font-size: 34px; text-transform: uppercase; margin: 0; }
-  .done p { font-size: 16px; line-height: 1.65; }
-  .measure-light { position: absolute; left: 10px; bottom: 90px; width: 540px; color: rgba(35,35,35,.4); }
+  .head{padding-top:112px;padding-bottom:64px}
+  .tile{width:36px;height:36px;display:grid;place-items:center;border:1px solid var(--line);border-radius:var(--r-md);background:var(--sunk);color:var(--ink);margin-bottom:20px}
+  .tile svg{width:18px;height:18px}
+  .project .cells>*{padding-top:32px;padding-bottom:36px}
 
-  /* ---------- footer ---------- */
-  .foot { min-height: 142px; }
-  .foot .in { min-height: 142px; padding: 32px clamp(16px, 2vw, 33px); display: grid; grid-template-columns: minmax(240px, 1fr) minmax(0, 2fr); align-items: start; gap: 28px 40px; }
-  .foot .brand { display: flex; flex-wrap: wrap; align-items: center; gap: 18px; min-width: 0; }
-  .foot .logo { width: 60px; height: 60px; flex-shrink: 0; }
-  .foot .legal { font-family: var(--mono); font-size: 10.5px; letter-spacing: .08em; color: rgba(250,250,250,.55); }
-  .foot .legal a { color: rgba(250,250,250,.8); }
-  .foot .unikorn { display: block; width: 256px; max-width: 100%; margin-top: 18px; }
-  .foot .unikorn img { display: block; width: 100%; height: auto; }
-  .foot nav { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px 24px; min-width: 0; width: 100%; }
-  .foot nav a { font-family: var(--mono); font-size: 14px; line-height: 1.6; letter-spacing: .04em; text-transform: uppercase; text-decoration: none; white-space: normal; overflow-wrap: anywhere; }
-  .foot nav a:hover { color: var(--lime); }
+  .stack .inwrap{display:grid;grid-template-columns:5fr 7fr}
+  .stack .txt{padding:112px var(--pad)}
+  .stack .say{font-size:clamp(24px,2.8vw,36px)}
+  .logos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-left:1px solid var(--line)}
+  .logos li{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;min-height:124px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);font-size:14px;line-height:20px;font-weight:500;color:var(--ink)}
+  .logos li:nth-child(4n){border-right:0}
+  .logos li:nth-last-child(-n+4){border-bottom:0}
+  .logos .bm{width:28px;height:28px}
 
-  /* ---------- chuyển động: hiện dần kiểu Wix (fadeIn) ---------- */
-  .js .rv { opacity: 0; transform: translateY(22px); transition: opacity .9s ease, transform 1s ease; transition-delay: var(--d, 0s); }
-  .js .rv.in { opacity: 1; transform: none; }
-  .js .oval > svg path { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1.3s ease .3s; }
-  .js .oval.in > svg path { stroke-dashoffset: 0; }
+  /* đường đi của một database: đúng là một chuỗi, nên có nét nối */
+  .life{counter-reset:s}
+  .life>li{position:relative;padding-top:40px}
+  .life>li::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:var(--ink)}
+  .life>li::after{content:"";position:absolute;left:var(--pad);top:-4px;width:9px;height:9px;border-radius:50%;background:#fff;border:1.5px solid var(--ink)}
+  .life.cells{border-top:0}
 
+  .price dt{font-size:13px;line-height:20px;color:var(--ink-3)}
+  .price dd{margin-top:8px;font-size:clamp(24px,2.6vw,32px);line-height:1.1;font-weight:500;letter-spacing:-.035em;color:var(--ink);font-variant-numeric:tabular-nums}
+  .price dd span{display:block;margin-top:6px;font-size:13px;line-height:20px;font-weight:400;letter-spacing:0;color:var(--ink-3)}
+  .price .eg{padding:20px var(--pad);border-top:1px solid var(--line);font-size:14px;line-height:22px;color:var(--ink-3)}
+  .price .eg b{color:var(--ink);font-weight:600}
+  .price .eg .lnk{margin-left:12px;font-size:14px}
 
-  /* ---------- responsive ---------- */
-  .nav a { white-space: nowrap; }
-  @media (max-width: 1600px) { .nav { gap: clamp(20px, 2.6vw, 56px); } }
-  @media (max-width: 1180px) { .nav a:not(.join-btn) { display: none; } }
-  @media (max-width: 1100px) {
-    .nav a:not(.join-btn) { display: none; }
-    .tiles { grid-template-columns: minmax(0, 1fr); gap: 20px; }
-    .tile .ic { margin-top: -50px; }
-    .side-icons, .side-line { display: none; }
-    .measure { display: none; }
-    .win-body { grid-template-columns: minmax(0, 1fr); }
-    .side { display: none; }
-    .panel-r { border-left: 0; border-top: 1px solid rgba(250,250,250,.16); }
+  .rules svg.i{width:18px;height:18px;color:var(--ink);margin-bottom:18px}
+
+  .cta{background:var(--ink);border-top:0;padding:128px 0}
+  .cta .say{color:#fff;font-size:clamp(32px,5vw,64px);letter-spacing:-.045em}
+  .cta .say span{color:#7a7a7a}
+  .cta .acts{margin-top:40px;display:flex;gap:10px;flex-wrap:wrap}
+  .cta .meta{margin-top:28px;font-size:13px;line-height:20px;color:#8b8b8b}
+  .cta .meta a{color:#d4d4d4}
+  .cta :focus-visible{outline-color:#fff}
+
+  footer{background:var(--sunk);padding:56px 0;font-size:13px;line-height:20px;color:var(--ink-3)}
+  footer .wrap{display:grid;grid-template-columns:5fr 7fr;gap:48px}
+  footer .legal{margin-top:16px;max-width:360px}
+  footer .legal a{color:var(--ink-2)}
+  footer .unikorn{display:block;width:192px;margin-top:20px}
+  footer .unikorn img{display:block;width:100%;height:auto}
+  footer nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 24px;align-content:start}
+  footer nav a{color:var(--ink-2);text-decoration:none}
+  footer nav a:hover{color:var(--ink);text-decoration:underline}
+
+  @media (max-width:960px){
+    :root{--pad:24px}
+    .pad,.stack .txt{padding-top:80px;padding-bottom:80px}
+    .head{padding-top:80px;padding-bottom:48px}
+    .hero{padding-top:64px}
+    .hero .row{grid-template-columns:minmax(0,1fr);gap:28px}
+    .hero .facts{grid-auto-flow:column;justify-content:start;gap:20px;font-size:13px;color:var(--ink-3)}
+    .stage{grid-template-columns:minmax(0,1fr);margin-top:56px}
+    .ab{min-height:0}
+    .cs li{grid-template-columns:26px minmax(0,1fr);padding-top:12px;padding-bottom:12px;row-gap:2px}
+    .cs li .mono{white-space:normal;overflow-wrap:anywhere}
+    .cs li .why{grid-column:2;white-space:normal}
+    .c6{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .c6>*:nth-child(3n){border-right:0}
+    .c6>*:nth-child(n+4){border-top:1px solid var(--line)}
+    .c4{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .c4>*:nth-child(2n){border-right:0}
+    .c4>*:nth-child(n+3){border-top:1px solid var(--line)}
+    .life>li:nth-child(n+4)::before{display:none}
+    .who{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .who .lbl{display:none}
+    .who li{min-height:56px;justify-content:center;padding:0 12px}
+    .who li:nth-child(4){border-right:0}
+    .who li:nth-child(-n+4){border-bottom:1px solid var(--line)}
+    .stack .inwrap,footer .wrap{grid-template-columns:minmax(0,1fr)}
+    .logos{border-left:0;border-top:1px solid var(--line)}
+    .logos li{min-height:112px}
+    .cta{padding:88px 0}
+    .top .wrap>nav{display:none}
+    .top .acts{margin-left:auto}
+    .top .wrap{gap:8px}
+    .mn{display:block}
   }
-  @media (max-width: 860px) {
-    .row { grid-template-columns: minmax(0, 1fr); }
-    .row.flip figure { order: 2; }
-    .row:not(.flip) figure { justify-self: start; }
-    .row + .row { margin-top: 100px; }
-    .about { padding-block: 90px 60px; }
-    .hero { min-height: 760px; }
-    .hero-center { padding-bottom: 200px; }
-    .codes { grid-template-columns: repeat(2, auto); left: -14px; bottom: 96px; font-size: 11px; gap: 0 26px; }
-    .codes span:nth-child(4n+3), .codes span:nth-child(4n+4) { display: none; }
-    .join .paper { width: 100%; }
-    .join-codes { grid-template-columns: repeat(2, auto); margin-bottom: 40px; font-size: 13px; }
-    .join-codes span:nth-child(4n+3), .join-codes span:nth-child(4n+4) { display: none; }
-    .vision .icon { margin-top: 20px; }
-    .foot .in { grid-template-columns: minmax(0, 1fr); }
-    .foot nav { gap: 12px 28px; }
+  @media (max-width:600px){
+    :root{--pad:16px}
+    h1 br{display:none}
+    .hero .facts{grid-auto-flow:row;gap:4px}
+    .c3,.c4{grid-template-columns:minmax(0,1fr)}
+    .c3>*,.c4>*{border-right:0}
+    .c3>*+*,.c4>*+*{border-top:1px solid var(--line)}
+    .c6{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .c6>*:nth-child(3n){border-right:1px solid var(--line)}
+    .c6>*:nth-child(2n){border-right:0}
+    .c6>*:nth-child(n+3){border-top:1px solid var(--line)}
+    .life>li::before{display:none}
+    .life>li{padding-top:28px}
+    .life>li::after{display:none}
+    .who li{font-size:13px;gap:8px}
+    .logos{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .logos li:nth-child(4n){border-right:1px solid var(--line)}
+    .logos li:nth-child(3n){border-right:0}
+    .logos li:nth-last-child(-n+4){border-bottom:1px solid var(--line)}
+    .logos li:nth-last-child(-n+3){border-bottom:0}
+    .stage .sh,.cs li,.cs .sf{padding-left:16px;padding-right:16px}
+    .ab{padding:16px}
+    .top .acts .ghost{display:none}
+    .price .eg .lnk{display:block;margin:8px 0 0}
+    footer nav{grid-template-columns:repeat(2,minmax(0,1fr))}
   }
-  @media (max-width: 520px) {
-    .site-header { height: 72px; }
-    .logo { width: 44px; height: 44px; }
-    .join-btn span:last-child { padding-inline: 14px; }
-    .body-copy { font-size: 17px; }
-    .bracket { font-size: 17px; }
-    .h-display { font-size: 47px; }
-    .card h3 { font-size: 34px; }
-    .faq summary { grid-template-columns: 40px minmax(0, 1fr) 20px; font-size: 17px; }
-    .faq details p { margin-left: 54px; font-size: 15.5px; }
-    .verdict li { grid-template-columns: 100px minmax(0, 1fr); font-size: 15px; }
-    .toast { width: calc(100% - 20px); }
-  }
-
-  /* Embra v4 — project-first beta invitation, Codex 27.09.2026 */
-  section, main { scroll-margin-top: 120px; }
-  :focus-visible { outline-color: #58772C; }
-  .dark :focus-visible { outline-color: var(--lime); }
-  .hero { min-height: 770px; }
-  .hero-center { padding: 38px 24px 100px; gap: 18px; width: 100%; }
-  .hero .wordmark { font-size: 64px; }
-  .hero-h { font-family: var(--pixel); font-variation-settings: var(--px); font-size: clamp(58px, 6.8vw, 100px); text-transform: uppercase; line-height: .98; max-width: 950px; margin: 8px 0; }
-  .hero-h > span { color: var(--lime); }
-  .hero-h br.m { display: none; }
-  @media (max-width: 640px) { .hero-h br.m { display: inline; } }
-  .hero-copy { font-size: 19px; line-height: 1.7; max-width: 650px; color: var(--cream); text-wrap: pretty; }
-  .hero-scope { font: 12px/1.6 var(--mono); color: #C4C4B8; }
-  .hero-more { font: 13px/1.5 var(--mono); color: var(--cream); text-underline-offset: 5px; }
-  .hero-more span { margin-left: 10px; }
-  .wl-hero { width: min(620px, 100%); gap: 14px; margin-top: 4px; align-items: center; }
-  .wl-hero .bracket { background: var(--lime); color: var(--char); padding: 15px 18px; font-size: 14px; }
-  .hero-cta .bracket { background: var(--lime); color: var(--char); padding: 15px 18px; font-size: 14px; }
-  .hero-cta .bracket:hover { text-decoration: none; filter: brightness(1.08); }
-  .wl-hero input::placeholder { color: #B3B3AA; }
-  .hero .codes { bottom: 28px; font-size: 10px; }
-  .hero .measure { bottom: 30px; width: 290px; }
-  .scroll-cue { display: none; }
-  .about { padding-block: 90px; }
-  .mobile-only { display: none; }
-  .col-text { gap: 24px; }
-  .col-text .bracket { margin: 8px 0 0; }
-  .body-copy { font-size: 18px; line-height: 1.75; }
-  .eyebrow { font: 14px/1.6 var(--mono); letter-spacing: .06em; text-transform: uppercase; }
-  .project-map { width: 100%; margin: 0; border: 1px solid var(--ink); box-shadow: 6px 6px 0 var(--ink); padding: 24px; background: var(--cream); }
-  .project-map figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; font: 11px/1.5 var(--mono); margin-bottom: 22px; }
-  .map-badge { border: 1px solid var(--grey); padding: 3px 6px; }
-  .project-node { display: flex; gap: 15px; align-items: center; padding: 20px 0; border-top: 1px solid #BCBCAD; }
-  .node-icon { display: grid; place-items: center; flex: 0 0 36px; height: 36px; border: 1px solid var(--ink); font: 16px var(--mono); background: var(--cream); }
-  .project-node h3 { font-size: 23px; font-weight: 500; margin: 0 0 3px; }
-  .project-node p { font-size: 13px; color: var(--grey); }
-  .node-type { margin-left: auto; font: 10px var(--mono); color: var(--grey); }
-  .map-next { border-top: 1px dashed #929285; padding-top: 18px; }
-  .map-next > span { font: 10px var(--mono); }
-  .map-next p { font: 14px/1.9 var(--mono); margin-top: 10px; }
-  .map-foot { font: 11px/1.7 var(--mono); color: var(--grey); margin-top: 20px; }
-  .partners { padding-top: 75px; }
-  .partners h2.h-display { font-family: var(--pixel); font-variation-settings: var(--px); font-size: clamp(47px, 4.8vw, 75px); line-height: 1.05; margin: 20px 0; }
-  .h-display, .partners h2.h-display, .tile h3, .card h3 { font-variation-settings: "ELSH" 2, "ELGR" 1, "wght" 480; }
-  .section-note { max-width: 780px; font-size: 16px; line-height: 1.7; color: #C4C4B8; margin: 0 0 32px; }
-  .tiles { gap: 22px; }
-  .tile h3 { font-size: 39px; line-height: 1.1; }
-  .tile p { font-size: 16px; line-height: 1.75; color: #D2D2C9; }
-  .showcase { margin-top: 65px; }
-  .caption { color: #B3B3AA; }
-  .scope-intro { max-width: 1160px; margin: 24px auto 0; padding-inline: 24px; font-size: 17px; line-height: 1.7; }
-  .cards { width: 100%; padding-inline: 0; scroll-padding-inline: 0; }
-  .cards::-webkit-scrollbar { display: none; }
-  .card { height: 420px; }
-  .card h3 { font-size: 43px; }
-  .card .st { font-size: 12px; }
-  .vision { padding-block: 75px; }
-  .founder-letter { max-width: 808px; margin-inline: auto; padding-inline: 24px; }
-  .founder-letter > .eyebrow { color: var(--lime); margin-bottom: 22px; }
-  .founder-letter .h-display { font-size: clamp(40px, 4vw, 58px); line-height: 1.12; text-wrap: pretty; margin-bottom: 32px; }
-  .founder-story { display: grid; gap: 20px; }
-  .founder-story .body-copy { max-width: none; }
-  .founder-signature { border-top: 1px solid rgba(250,250,250,.25); margin-top: 32px; padding-top: 24px; }
-  .founder-name { font-size: 18px; margin-bottom: 12px; }
-  .founder-name span { color: #C4C4B8; }
-  .founder-signature .fine { max-width: none; }
-  .founder-links { display: flex; flex-wrap: wrap; gap: 12px 24px; margin-top: 20px; font: 14px/1.6 var(--mono); color: var(--lime); }
-  .founder-links a { text-underline-offset: 4px; }
-  .join-codes { margin-bottom: 25px; }
-  .join { padding-block: 75px; }
-  .join-inner { max-width: 688px; margin-inline: auto; padding-inline: 24px; }
-  .join-inner .col-text { gap: 24px; }
-  .join-inner .h-display { font-size: clamp(40px, 4vw, 58px); line-height: 1.12; }
-  .join .body-copy { font-size: 18px; max-width: none; }
-  .join .wl { width: 100%; max-width: none; gap: 24px; margin-top: 8px; }
-  .join .wl > .talk { border-top: 1px solid rgba(35,35,35,.25); padding-top: 22px; }
-  .join .notice { line-height: 1.75; }
-  .join .wl .bracket { width: 100%; }
-  .join .bracket { background: var(--char); color: var(--lime); padding: 14px 18px; font-size: 15px; }
-  .join .bracket:disabled { opacity: .65; cursor: wait; }
-  @media (max-width: 860px) {
-    .hero { min-height: 720px; }
-    .hero-center { padding-bottom: 105px; }
-    .hero-copy { font-size: 17px; }
-    .hero .wordmark { font-size: 55px; }
-    .row { gap: 40px; }
-    .tiles { grid-template-columns: 1fr; }
-    .hero .codes { display: none; }
-    .project-map { justify-self: stretch !important; }
-    .vision figure { display: none; }
-  }
-  @media (max-width: 520px) {
-    section, main { scroll-margin-top: 88px; }
-    .hero { min-height: 690px; }
-    .hero-center { padding: 28px 20px 48px; gap: 18px; }
-    .hero-h { font-size: clamp(46px, 12vw, 62px); }
-    .mobile-only { display: initial; }
-    .about #h-project { font-size: 38px; line-height: 1.22; overflow-wrap: anywhere; }
-    .hero .caps { font-size: 11px; }
-    .wl-hero { flex-direction: column; align-items: stretch; gap: 18px; }
-    .wl-hero input { flex: auto; width: 100%; }
-    .wl-hero .bracket { padding-block: 17px; }
-    .project-map { padding: 18px; }
-    .node-type { display: none; }
-    .about { padding-block: 60px; }
-    .partners > .in { padding-inline: 24px; }
-    .main { padding: 18px 14px; }
-    .showcase h2 { line-height: 1.5; }
-    .foot nav { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 16px; }
-    .foot nav a { font-size: 12px; }
-  }
-
-  /* ---------- tín hiệu: mỗi màu một nghĩa · chờ người = amber, chi phí = cam, lỗi = đỏ neon ---------- */
-  :root { --sig-wait: #FFB000; --sig-cost: #FF7A1A; --sig-fail: #FF2D3F; --amber: var(--sig-wait); --neon-orange: var(--sig-cost); --neon-red: var(--sig-fail); }
-
-  /* ---------- hero: luồng log nền (Task 1) ---------- */
-  .log-stream { position: absolute; inset: 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; padding-inline: clamp(16px, 4vw, 64px); overflow: hidden; pointer-events: none; user-select: none;
-    font: 400 12px/20px var(--mono); letter-spacing: .03em; white-space: pre; color: rgba(250,250,250,.075);
-    -webkit-mask-image: linear-gradient(transparent, #000 24%, #000 70%, transparent), radial-gradient(ellipse 40% 34% at 50% 46%, rgba(0,0,0,.3), #000);
-    -webkit-mask-composite: source-in;
-    mask-image: linear-gradient(transparent, #000 24%, #000 70%, transparent), radial-gradient(ellipse 40% 34% at 50% 46%, rgba(0,0,0,.3), #000);
-    mask-composite: intersect; }
-  .log-col { overflow: hidden; }
-  .log-col.raw { text-align: right; }
-  .log-stream .ok   { color: rgba(211,242,140,.2); }
-  .log-stream .warn { color: rgba(243,231,122,.15); }
-  .log-stream .bad  { color: rgba(245,139,120,.17); }
-  @media (prefers-reduced-motion: no-preference) {
-    .log-stream .track { animation: log-up var(--dur, 50s) linear infinite; will-change: transform; }
-    .log-stream.paused .track { animation-play-state: paused; }
-  }
-  @keyframes log-up { to { transform: translateY(-50%); } }
-  @media (max-width: 860px) {
-    .log-stream { grid-template-columns: minmax(0, 1fr); font-size: 10.5px; line-height: 18px; }
-    .log-col.raw { display: none; }
-  }
-  /* ---------- window: sự cố dữ liệu → khôi phục ra database mới, owner duyệt rồi mới chuyển ---------- */
-  .em-tag { display: none; font-size: 11px; letter-spacing: .12em; white-space: nowrap; color: var(--char); background: var(--neon-red); padding: 1px 7px; }
-  .window.is-emergency { border-color: var(--neon-red); box-shadow: 0 0 0 3px var(--char), 0 0 0 4px var(--neon-red); }
-  .window.is-emergency .win-bar { color: rgba(255,45,63,.85); border-bottom-color: rgba(255,45,63,.5); }
-  .window.is-emergency .em-tag { display: inline-block; }
-  .window.is-emergency .side { opacity: .25; filter: grayscale(1); transition: opacity .3s, filter .3s; }
-  .window.is-emergency .panel-r { background: repeating-linear-gradient(0deg, rgba(255,45,63,.06) 0 2px, transparent 2px 4px), rgba(24,10,10,.7); }
-  .window.is-emergency .panel-r > :not(.em-panel) { display: none; }
-  .em-panel { display: grid; align-content: start; gap: 10px; font-family: var(--mono); }
-  .em-panel[hidden] { display: none; }
-  .em-t { margin: 0; font-size: 12px; letter-spacing: .1em; color: var(--neon-red); }
-  .em-panel[data-s="wait"] .em-t { color: var(--sig-wait); }
-  .em-d { margin: 0; font-size: 12px; line-height: 1.6; color: rgba(250,250,250,.78); }
-  .em-d .lost { display: block; margin-top: 8px; padding: 6px 8px; color: var(--neon-red); border-left: 3px solid var(--neon-red); background: rgba(255,45,63,.08); }
-  .em-n { margin: 0; font-size: 11px; line-height: 1.5; color: rgba(250,250,250,.45); }
-  .em-btn { display: grid; gap: 8px; width: 100%; margin-top: 4px; padding: 16px 14px 12px; border: 2px solid var(--neon-red); background: var(--neon-red); color: var(--char); cursor: pointer; text-align: left; box-shadow: 6px 6px 0 var(--char), 6px 6px 0 1px var(--neon-red);
-    font-family: var(--pixel); font-variation-settings: var(--px); font-size: 32px; line-height: .92; letter-spacing: .02em; text-transform: uppercase; }
-  .em-panel[data-s="wait"] .em-btn { border-color: var(--sig-wait); background: var(--sig-wait); box-shadow: 6px 6px 0 var(--char), 6px 6px 0 1px var(--sig-wait); }
-  .em-btn small { font-family: var(--mono); font-size: 11px; letter-spacing: .04em; line-height: 1.35; text-transform: none; }
-  .em-btn:disabled { cursor: default; }
-  .em-btn.press { background: transparent; color: var(--neon-red); outline: 3px solid rgba(255,45,63,.45); box-shadow: none; }
-  .em-panel[data-s="wait"] .em-btn.press { color: var(--sig-wait); outline-color: rgba(255,176,0,.45); }
-  .steps li[data-s="fail"], .steps li[data-s="fail"] .r { color: var(--neon-red); }
-  .steps li[data-s="fail"] .ic::before { content: "[✕]"; color: var(--neon-red); }
-  .status[data-s="fail"] { color: var(--neon-red); }
-  .acts .open { font: inherit; padding: 5px 12px; background: transparent; color: var(--neon-red); border: 1px solid var(--neon-red); cursor: pointer; }
-  .acts .open.press { outline: 3px solid rgba(255,45,63,.45); }
-  .check .bad { color: var(--neon-red); }
-  .check .back { color: var(--lime); }
-  @media (prefers-reduced-motion: no-preference) {
-    .window.is-emergency { animation: em-border 1s steps(1) infinite; }
-    .window.is-emergency .em-tag { animation: blink .8s steps(2) infinite; }
-    .em-panel:not([hidden]) { animation: em-in .25s ease-out; }
-    .em-btn:not(:disabled):not(.press) { animation: em-pulse 1.1s ease-in-out infinite; }
-  }
-  @keyframes em-border { 50% { border-color: var(--char); box-shadow: 0 0 0 3px var(--char), 0 0 0 4px rgba(255,45,63,.3); } }
-  @keyframes em-in { from { opacity: 0; transform: scale(1.03); } }
-  @keyframes em-pulse { 50% { background: var(--char); color: var(--neon-red); } }
-  @media (max-width: 520px) { .window.is-emergency .em-tag { display: none; } }
-
-  /* ---------- trạng thái: có gì, chưa có gì (audit #10) ---------- */
-  .status-board { padding-block: 60px 75px; }
-  .sb-in { max-width: 1160px; margin: 0 auto; padding-inline: 24px; }
-  .status-board table { width: 100%; border-collapse: collapse; margin-top: 34px; font-family: var(--mono); border-top: 1px solid var(--ink); }
-  .status-board th, .status-board td { text-align: left; vertical-align: top; padding: 16px 0; border-bottom: 1px solid var(--ink); }
-  .status-board th { width: 280px; padding-right: 24px; font-weight: 500; font-size: 13px; letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; }
-  .status-board th::before { display: inline-block; width: 4.4ch; }
-  .status-board tr:nth-child(1) th::before { content: "[✓]"; } .status-board tr:nth-child(2) th::before { content: "[·]"; }
-  .status-board tr:nth-child(3) th::before { content: "[·]"; } .status-board tr:nth-child(4) th::before { content: "[→]"; } .status-board tr:nth-child(5) th::before { content: "[ ]"; }
-  .status-board td { font-size: 16px; line-height: 1.6; }
-  .sb-note { font: 13px/1.7 var(--mono); color: var(--grey); margin: 18px 0 0; }
-  @media (max-width: 860px) {
-    .status-board th, .status-board td { display: block; width: auto; }
-    .status-board th { padding: 16px 0 4px; border-bottom: 0; }
-    .status-board td { padding: 0 0 16px 4.4ch; font-size: 15px; }
-  }
-
-  /* ---------- join: khối trạng thái thay con dấu EST. (audit #17) ---------- */
-  .seal-status { justify-self: center; align-self: start; margin: 30px 0 0; padding: 22px 26px; font: 500 15px/2 var(--mono); color: var(--lime); background: var(--char); border: 1px solid var(--ink); white-space: pre; }
-  .seal-status .cur { display: inline-block; width: .6em; background: var(--lime); color: var(--char); }
-  @media (prefers-reduced-motion: no-preference) { .seal-status .cur { animation: blink 1s steps(2) infinite; } }
-  @media (max-width: 860px) { .seal-status { justify-self: stretch; margin: 0; padding: 16px; font-size: 12.5px; } }
-
-  /* ---------- logo E1: chữ E nghiêng, chân như ký hiệu tiền tệ (30.09.2026) ---------- */
-  .logo { border: 1px solid rgba(250,250,250,.45); background: var(--char); }
-  .logo::before, .logo::after { display: none; }
-  .logo b { padding: 0; text-shadow: none; }
-  .logo b svg { width: 50%; height: auto; fill: var(--white); }
-  .wordmark .cap { display: block; font-size: 1em; line-height: 1; margin-right: .12em; }
-  .wordmark .cap svg { display: block; height: .72em; width: auto; fill: var(--white); margin-bottom: .04em; }
-  .toast .app i { display: grid; place-items: center; width: 18px; height: 18px; background: var(--char); }
-  .toast .app i svg { width: 10px; height: auto; fill: var(--white); }
-  .hero-links, .surface-links { display: flex; flex-wrap: wrap; gap: 12px 24px; font: 13px/1.7 var(--mono); }
-  .hero-links { justify-content: center; }
-  .hero-links a, .surface-links a, .status-board td a { text-underline-offset: 4px; }
-  .surface-links { margin-top: 24px; }
-  a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
-
-  /* ---------- polish 26/10: tiêu đề section giữ pixel nhưng nhỏ lại, để hero là chỗ to nhất ---------- */
-  .h-display, .partners h2.h-display { font-size: clamp(36px, 3.3vw, 54px); line-height: 1.06; }
-  @media (max-width: 760px) { .h-display, .partners h2.h-display { font-size: 34px; } .about #h-project { font-size: 31px; } }
-
-  /* hero: tàn than tụ lại thành chữ, một lần khi tải trang */
-  .hero-h.ember { color: var(--sig-cost); filter: url(#ember); text-shadow: 0 0 18px rgba(255,122,26,.55); }
-  .hero-h.ember > span { color: var(--sig-cost); }
-  .hero-h.cooled { transition: color 1.1s ease, text-shadow 1.4s ease; }
-  .hero-h.cooled > span { transition: color 1.1s ease .15s; }
-
-  /* log nền: một dòng gate lớp B thật sự đọc được */
-  .log-stream .gate-b { color: rgba(255,92,104,.95); background: linear-gradient(90deg, rgba(255,45,63,.10), rgba(255,45,63,0) 80%); box-shadow: inset 2px 0 0 rgba(255,45,63,.7); }
-  .log-stream .gate-b b { font-weight: 500; color: #FFB000; }
-  /* Desktop: log stays bright at the edges, fades behind the centre column so it never fights the copy or the form. */
-  @media (min-width: 861px) {
-    .log-stream { -webkit-mask-image: linear-gradient(90deg, #000 0 24%, rgba(0,0,0,.22) 33% 67%, #000 76%); mask-image: linear-gradient(90deg, #000 0 24%, rgba(0,0,0,.22) 33% 67%, #000 76%); }
-  }
-  @media (max-width: 860px) {
-    .log-stream .gate-b { color: rgba(245,139,120,.17); background: none; box-shadow: none; }
-    .log-stream .gate-b b { color: inherit; font-weight: inherit; }
-  }
-
-  /* ---------- 02: ba chốt chặn ---------- */
-  .weapon { display: grid; grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr); gap: clamp(28px, 5vw, 80px); align-items: center; margin-top: 88px; }
-  .weapon.flip { grid-template-columns: minmax(0, 1.18fr) minmax(0, .82fr); }
-  .weapon.flip .w-copy { order: 2; }
-  .w-num { display: block; font: 14px/1.6 var(--mono); letter-spacing: .06em; color: var(--lime); }
-  .showcase > .w-num { margin-bottom: 14px; }
-  .weapon h3 { font-family: var(--pixel); font-variation-settings: var(--px); font-weight: 480; text-transform: uppercase; font-size: clamp(30px, 2.8vw, 44px); line-height: 1.08; letter-spacing: .01em; color: var(--white); margin: 14px 0 20px; padding-top: .12em; }
-  .weapon .w-copy p { color: #C4C4B8; font-size: 17px; line-height: 1.7; max-width: 34em; margin: 0 0 12px; }
-  .w-ui { font-family: var(--mono); font-size: 13px; }
-  .w-tag { padding: 3px 8px; border: 1px solid currentColor; font-size: 11.5px; letter-spacing: .06em; }
-  .w-tag.f { color: var(--neon-red); } .w-tag.w { color: var(--amber); }
-  .gate { list-style: none; margin: 0; padding: 6px 18px; }
-  .gate li { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 14px; padding: 12px 0; border-top: 1px solid rgba(250,250,250,.12); align-items: start; }
-  .gate li:first-child { border-top: 0; }
-  .gate code { display: block; color: var(--white); line-height: 1.5; overflow-wrap: anywhere; }
-  .gate small { display: block; color: rgba(250,250,250,.5); font-size: 12px; margin-top: 2px; }
-  .g { display: inline-grid; place-items: center; width: 26px; height: 26px; border: 1px solid rgba(250,250,250,.45); color: var(--white); font: 500 14px var(--mono); }
-  .g.a { color: var(--lime); border-color: var(--lime); }
-  .g.w { color: var(--amber); border-color: var(--amber); background: rgba(255,176,0,.08); }
-  .g.f { color: var(--neon-red); border-color: var(--neon-red); background: rgba(255,45,63,.08); }
-  .verdict { margin: 0 18px 10px; padding: 10px 14px; line-height: 1.55; border-left: 2px solid; }
-  .verdict.f { border-color: var(--neon-red); color: #FFB3BA; background: rgba(255,45,63,.07); }
-  .verdict.w { border-color: var(--amber); color: #FFE3A3; background: rgba(255,176,0,.06); }
-  .ladder { display: flex; flex-wrap: wrap; gap: 8px 18px; padding: 12px 18px 16px; border-top: 1px solid rgba(250,250,250,.12); margin-top: 6px; color: rgba(250,250,250,.6); font-size: 12px; }
-  .ladder span { display: inline-flex; align-items: center; gap: 8px; }
-  .ladder .g { width: 20px; height: 20px; font-size: 11.5px; }
-  .term { padding: 16px 18px 18px; line-height: 1.65; color: #C4C4B8; }
-  .term p { margin: 0; }
-  .term .u { color: var(--white); } .term .u::before { content: "> "; color: var(--lime); }
-  .term .c { color: var(--lime); margin-top: 12px; } .term .c::before { content: "⏺ "; }
-  .term .r { padding-left: 14px; margin: 4px 0 0 5px; border-left: 1px solid rgba(250,250,250,.2); color: rgba(250,250,250,.55); }
-  .term .r b { color: var(--amber); font-weight: 400; }
-  .term .s { color: var(--white); margin-top: 12px; } .term .s::before { content: "⏺ "; }
-  .term .no { margin-top: 14px; padding-top: 10px; border-top: 1px dashed rgba(250,250,250,.2); color: rgba(250,250,250,.45); font-size: 12px; }
-  .verdict { max-width: none; }
-  .partners .showcase > h2 { font-family: var(--pixel); font-variation-settings: var(--px); font-weight: 480; text-transform: uppercase; font-size: clamp(30px, 2.8vw, 44px); line-height: 1.08; letter-spacing: .01em; margin: 14px 0 20px; padding-top: .12em; }
-  @media (max-width: 960px) {
-    .weapon, .weapon.flip { grid-template-columns: minmax(0, 1fr); margin-top: 64px; }
-    .weapon.flip .w-copy { order: 0; }
-  }
-
-  /* ---------- 03: PostgreSQL ---------- */
-  .db-sheet { padding-block: 75px 60px; border-bottom: 1px solid var(--ink); }
-  .db-sheet table { width: 100%; border-collapse: collapse; margin-top: 34px; border-top: 1px solid var(--ink); }
-  .db-sheet th, .db-sheet td { text-align: left; vertical-align: baseline; padding: 15px 0; border-bottom: 1px solid var(--ink); }
-  .db-sheet th { width: 200px; padding-right: 28px; }
-  .db-sheet th span { font: 500 13px/1.6 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--grey); }
-  .db-sheet td p { margin: 0; font-size: 17px; line-height: 1.55; }
-  .db-sheet code { font: 14px var(--mono); }
-  .db-sheet tr.not th span { color: var(--red); }
-  @media (max-width: 760px) {
-    .db-sheet th, .db-sheet td { display: block; width: auto; }
-    .db-sheet th { padding: 14px 0 2px; border-bottom: 0; }
-    .db-sheet td { padding: 0 0 14px; }
-    .db-sheet td p { font-size: 15px; }
-  }
-  /* ---------- 01: ba chốt trong một khung có tab (bật bằng JS; không JS thì hiện cả ba) ---------- */
-  .g-tabs { display: flex; gap: 0; margin-top: 44px; border-bottom: 1px solid rgba(250,250,250,.16); overflow-x: auto; scrollbar-width: none; }
-  .g-tabs[hidden] { display: none; }
-  .g-tabs button { flex: 0 0 auto; font: 500 14px/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: rgba(250,250,250,.55); background: none; border: 0; border-bottom: 2px solid transparent; margin-bottom: -1px; padding: 16px 22px 14px; cursor: pointer; white-space: nowrap; }
-  .g-tabs button span { color: rgba(250,250,250,.35); margin-right: 10px; }
-  .g-tabs button:hover { color: var(--white); }
-  .g-tabs button[aria-selected="true"] { color: var(--lime); border-bottom-color: var(--lime); }
-  .g-tabs button[aria-selected="true"] span { color: var(--lime); }
-  .g-tabs button:focus-visible { outline: 1px solid var(--lime); outline-offset: -4px; }
-  #quyen.tabbed .weapon, #quyen.tabbed .showcase { margin-top: 48px; }
-  #quyen.tabbed [role="tabpanel"][hidden] { display: none !important; }
-  @media (max-width: 520px) { .g-tabs { margin-top: 28px; } .g-tabs button { padding: 14px 14px 12px; font-size: 12.5px; } #quyen.tabbed .weapon, #quyen.tabbed .showcase { margin-top: 32px; } }
-  /* mobile: diff + dòng sự cố lên trước danh sách bước, để thấy nguyên nhân và hậu quả trong cùng một màn */
-  @media (max-width: 1100px) { .win-body .panel-r { order: -1; border-top: 0; border-bottom: 1px solid rgba(250,250,250,.16); } }
-  /* hero: log nền lùi hẳn sau cột chữ ở giữa */
-  @media (min-width: 861px) {
-    .log-stream { -webkit-mask-image: linear-gradient(90deg, #000 0 16%, rgba(0,0,0,.05) 30% 70%, #000 84%); mask-image: linear-gradient(90deg, #000 0 16%, rgba(0,0,0,.05) 30% 70%, #000 84%); }
-  }
-  @media (max-width: 860px) { .log-stream { color: rgba(250,250,250,.045); } }
 </style>
-<!-- Privacy-friendly analytics by Plausible -->
 <script async src="https://stats.embra.cloud/js/pa-_rN0UsGAqkclZrCFucVX9.js"></script>
 <script>
   window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
@@ -705,605 +354,386 @@
 </script>
 </head>
 <body>
+<script>document.documentElement.classList.add("js")</script>
 <a class="skip" href="#main">Bỏ qua, tới nội dung</a>
 
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <defs>
-    <symbol id="star" viewBox="0 0 20 20"><g stroke="currentColor" stroke-width="1.2" fill="none"><path d="M10 1 V19 M1 10 H19 M3.6 3.6 L16.4 16.4 M16.4 3.6 L3.6 16.4" /></g></symbol>
-  </defs>
-</svg>
-
-<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
-  <filter id="ember" x="-10%" y="-30%" width="120%" height="160%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="1" seed="4" result="n"/><feDisplacementMap id="ember-d" in="SourceGraphic" in2="n" scale="60" xChannelSelector="R" yChannelSelector="G"/></filter>
-</svg>
-<!-- ============ HEADER ============ -->
-<header class="site-header dark">
-  <div class="in">
-    <a class="logo" href="#main" aria-label="Embra, về đầu trang"><b aria-hidden="true"><svg viewBox="13.5 8 37 40" aria-hidden="true"><path d="M25.5 8L30.5 8L29.5 12L50.5 12L48.5 20L30.5 20L29.5 24L42.5 24L40.5 32L27.5 32L26.5 36L44.5 36L43.5 40L38.5 44L21.5 44L20.5 48L15.5 48L16.5 44L13.5 44L20.5 16L21.5 12L24.5 12Z"/></svg></b></a>
-    <nav class="nav" aria-label="Chính">
-      <a href="#quyen" class="on">Cách hoạt động</a>
-      <a href="#gia">Bảng giá</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="Embra"><span class="logo" aria-hidden="true"><svg viewBox="13.5 8 37 40" aria-hidden="true" focusable="false"><path fill="currentColor" d="M25.5 8L30.5 8L29.5 12L50.5 12L48.5 20L30.5 20L29.5 24L42.5 24L40.5 32L27.5 32L26.5 36L44.5 36L43.5 40L38.5 44L21.5 44L20.5 48L15.5 48L16.5 44L13.5 44L20.5 16L21.5 12L24.5 12Z"/></svg></span>Embra</a>
+    <nav aria-label="Chính">
+      <a href="/bang-gia/">Bảng giá</a>
       <a href="/so-sanh/">So sánh</a>
       <a href="/engineering/">Engineering</a>
       <a href="https://docs.embra.cloud/">Tài liệu</a>
-      <a href="https://console.embra.cloud/">Đăng nhập</a>
-      <a class="join-btn" href="https://console.embra.cloud/"><span class="star"><svg aria-hidden="true"><use href="#star" /></svg></span><span>Dùng thử miễn phí</span></a>
     </nav>
+    <div class="acts">
+      <a class="btn ghost" href="https://console.embra.cloud/">Đăng nhập</a>
+      <a class="btn pri" href="https://console.embra.cloud/">Dùng thử</a>
+    </div>
+    <details class="mn"><summary aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary><nav aria-label="Menu"><a href="/bang-gia/">Bảng giá</a><a href="/so-sanh/">So sánh</a><a href="/engineering/">Engineering</a><a href="https://docs.embra.cloud/">Tài liệu</a><a href="/hoi-dap/">Hỏi đáp</a><a href="https://console.embra.cloud/">Đăng nhập</a></nav></details>
   </div>
 </header>
 
 <main id="main">
-
-  <!-- ============ HERO ============ -->
-  <section class="hero dark" aria-label="Embra">
-    <svg class="blueprint" viewBox="0 0 1600 944" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-      <g fill="none" stroke="currentColor" stroke-width="1">
-        <rect x="120" y="120" width="420" height="260"/><rect x="150" y="150" width="160" height="200"/><rect x="340" y="150" width="170" height="200"/>
-        <path d="M540 250 H880 V600 M880 420 H1480 M700 120 V600 M1060 180 H1460 V380 H1060 Z M1100 220 H1420 M1100 260 H1420 M1100 300 H1420 M1100 340 H1420"/>
-        <circle cx="1200" cy="640" r="120"/><circle cx="1200" cy="640" r="70"/><path d="M1080 640 H1320 M1200 520 V760"/>
-      </g>
-      <g fill="currentColor" font-family="IBM Plex Mono, monospace" font-size="15"><text x="160" y="140">R01</text><text x="350" y="140">R02</text><text x="1070" y="170">COLD AISLE</text><text x="720" y="140">0302</text><text x="890" y="410">0402</text></g>
-    </svg>
-    <div class="bottom-grid grid-dark" aria-hidden="true"></div>
-    <div class="log-stream" aria-hidden="true">
-      <div class="log-col"><div class="track"><div></div><div></div></div></div>
-      <div class="log-col raw"><div class="track"><div></div><div></div></div></div>
-    </div>
-    <div class="hero-center">
-      <p class="caps rv">HOSTING APP · SERVER TẠI TP.HCM · NODE.JS&nbsp;/&nbsp;NEXT.JS&nbsp;+&nbsp;POSTGRESQL</p>
-      <div class="wordmark rv" role="img" aria-label="Embra"><span class="cap"><svg viewBox="13.5 8 37 40" aria-hidden="true"><path d="M25.5 8L30.5 8L29.5 12L50.5 12L48.5 20L30.5 20L29.5 24L42.5 24L40.5 32L27.5 32L26.5 36L44.5 36L43.5 40L38.5 44L21.5 44L20.5 48L15.5 48L16.5 44L13.5 44L20.5 16L21.5 12L24.5 12Z"/></svg></span><span>MBRA</span></div>
-      <h1 class="hero-h rv">Production <br class="m">không phải <br><span>chỗ để chạy thử.</span></h1>
-      <p class="hero-copy rv">Agent qua MCP deploy được, chỉ bạn duyệt production. Migration diễn tập và chấm <span class="nw">A–F</span> trước; cần lùi thì restore, bản cũ giữ 72&nbsp;giờ.</p>
-      <p class="hero-scope rv">BETA TRẢ PHÍ · TÍNH&nbsp;THEO&nbsp;USAGE&nbsp;TỪ&nbsp;88.000Đ&nbsp;/&nbsp;THÁNG · TRẢ&nbsp;VIETQR · <a href="#gia">XEM&nbsp;BẢNG&nbsp;GIÁ</a></p>
-      <div class="hero-cta rv">
-        <a class="bracket" href="https://console.embra.cloud/">[Dùng thử miễn phí bằng GitHub]</a>
-        <a class="hero-more" href="#stage">Xem flow sản phẩm <span aria-hidden="true">↓</span></a>
-      </div>
-    </div>
-
-    <div class="codes" aria-hidden="true">
-      <span>EMBRA</span><span>RELEASE PLAN</span><span>0201</span><span>0203</span>
-      <span data-clock>HCM 21:16:04</span><span>RESTORE POINT</span><span>0202</span><span>0204</span>
-      <span>R0142</span><span>0103 / 0012</span><span></span><span></span>
-    </div>
-    <svg class="measure" viewBox="0 0 400 44" aria-hidden="true">
-      <g fill="none" stroke="currentColor" stroke-width="1">
-        <path d="M6 22 H122 M6 12 V32 M122 12 V32 M130 22 H272 M130 12 V32 M272 12 V32 M280 22 H394 M394 8 V36 M399 8 V36" />
-        <path d="M12 22 l7 -3.5 v7 z M116 22 l-7 -3.5 v7 z M136 22 l7 -3.5 v7 z M266 22 l-7 -3.5 v7 z M286 22 l7 -3.5 v7 z M388 22 l-7 -3.5 v7 z" fill="currentColor" />
-      </g>
-      <g font-family="IBM Plex Mono, monospace" font-size="9" fill="currentColor"><text x="48" y="15">staging</text><text x="180" y="15">approve</text><text x="318" y="15">prod</text></g>
-      <g fill="none" stroke="#D3F28C" stroke-width="1.1"><path d="M2 24 C-2 10 40 4 70 5 C104 6 130 14 127 26 C124 38 86 42 58 41 C26 40 4 34 8 20" /></g>
-    </svg>
-    <a class="scroll-cue" href="#nguoi-lam">[ &nbsp;<span>CUỘN ĐỂ XEM</span>&nbsp; ]</a>
-  </section>
-
-  <!-- ============ VISION (dark): founder ============ -->
-  <section class="vision dark" id="nguoi-lam" aria-labelledby="h-founder">
-    <div class="founder-letter">
-      <p class="eyebrow rv">From the founder</p>
-      <h2 class="h-display rv" id="h-founder">Mình từng phá hỏng database của công ty.</h2>
-      <div class="founder-story">
-        <p class="body-copy rv">Lúc đó app lỗi, mọi người ngồi chờ, còn mình phải tự dò: dữ liệu nào đã mất, backup có dùng được không, restore bao lâu thì xong.</p>
-        <p class="body-copy rv">Ở team nhỏ, người viết code cũng là người deploy và xử lý sự cố. Embra đặt ba chốt chặn cho người đó.</p>
-      </div>
-      <div class="founder-signature rv">
-        <p class="founder-name">Hoàng Xuân <span>· Founder, Embra</span></p>
-        <p class="fine">Mình trực tiếp xây dựng và support. Embra hiện là dự án cá nhân, chưa có pháp nhân.</p>
-        <p class="founder-links"><a href="https://github.com/hxuan190">GitHub ↗</a><a href="https://www.linkedin.com/in/hxuan190">LinkedIn ↗</a><a href="mailto:hello@embra.cloud">hello@embra.cloud ↗</a></p>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ PARTNERS (dark): quyền + cửa sổ sản phẩm ============ -->
-  <section class="partners dark" id="quyen">
-    <div class="in">
-      <p class="eyebrow rv">01 / Cách Embra giữ dữ liệu của bạn</p>
-      <h2 class="h-display rv">Ba chốt chặn<br>trước khi dữ liệu&nbsp;mất.</h2>
-      <div class="g-tabs" role="tablist" aria-label="Ba chốt chặn" hidden>
-        <button type="button" role="tab" id="tab-gate" aria-controls="gate" aria-selected="true"><span>001</span>Migration</button>
-        <button type="button" role="tab" id="tab-agent" aria-controls="agent" aria-selected="false" tabindex="-1"><span>002</span>AI agent</button>
-        <button type="button" role="tab" id="tab-stage" aria-controls="stage" aria-selected="false" tabindex="-1"><span>003</span>Restore</button>
-      </div>
-
-      <div class="weapon" id="gate">
-        <div class="w-copy">
-          <span class="w-num rv">001 / MIGRATION</span>
-          <h3 class="rv">Mỗi câu migration đều bị chấm điểm.</h3>
-          <p class="rv"><b>Không chứng minh được an toàn thì không chạy.</b> Câu xoá dữ liệu ghi rõ xoá bao nhiêu, ở bảng nào.</p>
+  <section class="hero" aria-label="Embra">
+    <div class="wrap">
+      <h1>Hosting app và PostgreSQL <br>cho code do AI agent viết</h1>
+      <div class="row">
+        <div>
+          <p class="sub">AI agent tự build và deploy. Mặc định, production chỉ đổi khi bạn bấm duyệt.</p>
+          <div class="acts">
+            <a class="btn pri xl" href="https://console.embra.cloud/">Dùng thử 14 ngày</a>
+            <a class="btn xl" href="https://docs.embra.cloud/">Đọc tài liệu</a>
+          </div>
         </div>
-        <div class="window w-ui rv" role="group" aria-label="Minh hoạ: plan migration 0013_orders.sql, bốn câu lệnh lớp A, C, B và E; câu lớp E làm cả file bị từ chối">
-          <div class="win-bar"><span>shop-vn / plan / <b>0013_orders.sql</b></span><span class="sp"></span><span class="w-tag f">BỊ TỪ CHỐI</span></div>
-          <ol class="gate">
-            <li><b class="g a">A</b><span><code>ALTER TABLE orders ADD COLUMN note text;</code><small>add column</small></span></li>
-            <li><b class="g">C</b><span><code>ALTER TABLE orders ALTER COLUMN status SET NOT NULL;</code><small>set not null (quét cả bảng dưới AccessExclusive)</small></span></li>
-            <li><b class="g w">B</b><span><code>ALTER TABLE orders DROP COLUMN legacy_ref;</code><small>drop column · có nguy cơ mất dữ liệu</small></span></li>
-            <li><b class="g f">E</b><span><code>DO $$ BEGIN … END $$;</code><small>DO block</small></span></li>
-          </ol>
-          <p class="verdict f">[✕] File 0013_orders.sql, câu lệnh #4 lớp E: DO block. Embra không chạy lớp E và F.</p>
-          <p class="verdict w">[‖] Bỏ câu #4, plan lại: lớp nặng nhất B, ghi rõ số giá trị sẽ xoá ở orders.legacy_ref. Plan production cần chủ workspace duyệt.</p>
-          <div class="ladder" aria-label="Sáu lớp rủi ro, từ nặng tới nhẹ"><span><b class="g f">F</b>bị cấm</span><span><b class="g f">E</b>không kiểm được</span><span><b class="g w">B</b>mất dữ liệu</span><span><b class="g">D</b>ngoài transaction</span><span><b class="g">C</b>khoá bảng lâu</span><span><b class="g a">A</b>rủi ro thấp</span></div>
-        </div>
+        <ul class="facts">
+          <li>Server tại TP.HCM</li>
+          <li>Từ 88.000đ mỗi tháng</li>
+          <li>Nạp bằng VietQR</li>
+        </ul>
       </div>
 
-      <div class="weapon flip" id="agent">
-        <div class="w-copy">
-          <span class="w-num rv">002 / AI AGENT</span>
-          <h3 class="rv">Agent qua MCP deploy được, không duyệt được.</h3>
-          <p class="rv"><b>Claude Code, Cursor, Codex gọi Embra qua MCP.</b> Plan production dừng chờ duyệt; agent chỉ nhận link để đưa cho bạn. Agent chạy trong terminal đã <code>embra login</code> thì dùng quyền của bạn, duyệt được trong 12 giờ; cho agent dùng MCP hoặc <a href="https://docs.embra.cloud/huong-dan/ai-agent/#agent-chạy-cli-trong-terminal-của-bạn">token agent riêng</a>.</p>
+      <div class="stage" id="stage" data-sk data-s="idle" role="group" aria-label="Minh hoạ: agent tạo plan production, người duyệt">
+        <div class="ag">
+          <div class="sh"><span class="mono">claude code</span><span class="mono dim">shop-vn</span></div>
+          <div class="ab">
+            <p class="mono st" data-at="0"><span class="dim">&gt;</span> <span id="st-typed">deploy nhánh feat/orders-note lên production</span><span class="caret" aria-hidden="true"></span></p>
+            <p class="mono dim st" data-at="900">embra_plan(environment: "shop-vn/production")</p>
+            <p class="mono warnt st" data-at="3300">state: awaiting_approval</p>
+            <p class="tell st" data-at="3900">Đã chạy thử trên bản sao database. Có một câu xoá cột. Cần Owner hoặc Admin duyệt trên console.</p>
+            <p class="tell st" data-at="done">Production đang chạy bản mới.</p>
+          </div>
         </div>
-        <div class="window w-ui rv" role="group" aria-label="Minh hoạ: agent gọi embra_plan, plan dừng ở awaiting_approval, agent báo người dùng cần duyệt">
-          <div class="win-bar"><span>claude code / <b>shop-vn</b></span><span class="sp"></span><span class="w-tag w">CHỜ DUYỆT</span></div>
-          <div class="term">
-            <p class="u">deploy nhánh feat/orders-note lên production</p>
-            <p class="c">embra_plan(environment: "shop-vn/production")</p>
-            <p class="r">state: <b>awaiting_approval</b><br>Production plans stop at awaiting_approval.</p>
-            <p class="c">embra_wait(operation: "op_7f3a…")</p>
-            <p class="r">A workspace owner must approve; agents cannot.<br>Share approval_url with the user.</p>
-            <p class="s">Plan đã diễn tập xong, lớp nặng nhất B. Chủ workspace cần duyệt trên web hoặc bằng CLI; agent không có quyền duyệt.</p>
-            <p class="no">Không có tool: approveOperation · cancelOperation · delete* · restore · đổi quyền</p>
+        <div class="cs">
+          <div class="sh"><b>Plan</b><span class="mono dim">production / 0013_orders.sql</span><span class="grow"></span>
+            <span class="badge st" data-at="900" id="st-badge" aria-live="polite">Đang diễn tập</span></div>
+          <ul>
+            <li class="st" data-at="1500"><span class="badge ok">A</span><span class="mono">ALTER TABLE orders ADD COLUMN note text;</span><span class="why">add column</span></li>
+            <li class="st" data-at="2100"><span class="badge warn">C</span><span class="mono">ALTER TABLE orders ALTER COLUMN status SET NOT NULL;</span><span class="why">quét cả bảng, khoá lâu</span></li>
+            <li class="st" data-at="2700"><span class="badge warn">B</span><span class="mono">ALTER TABLE orders DROP COLUMN legacy_ref;</span><span class="why">có nguy cơ mất dữ liệu</span></li>
+          </ul>
+          <div class="sf">
+            <span class="note st" data-at="3300">Minh hoạ. Embra chụp snapshot trước khi chạy.</span>
+            <button class="btn ghost" type="button" id="st-again" hidden>Xem lại</button>
+            <button class="btn pri" type="button" id="st-approve" disabled>Duyệt</button>
           </div>
         </div>
       </div>
+    </div>
+  </section>
 
-      <div class="showcase" id="stage">
-        <span class="w-num rv">003 / RESTORE</span>
-        <h2 class="rv">Khi dữ liệu sai: khôi phục có ghi rõ phần mất</h2>
-        <p class="section-note rv">Một job chạy <code>UPDATE orders</code> thiếu <code>WHERE</code>. App vẫn xanh, chỉ dữ liệu sai.</p>
-        <div class="stage rv">
-          <div class="window" id="window" role="group" aria-label="Minh hoạ giao diện Embra: job của release r_0142 đổi mọi đơn hàng thành cancelled; owner khôi phục database về mốc trước release vào một database mới rồi duyệt chuyển">
-            <div class="win-bar"><span>shop-vn / releases / <b>r_0142</b></span><span class="sp"></span><span class="em-tag">KHÔI PHỤC DATABASE</span><span>vn-hcm</span></div>
-            <div class="win-body">
-              <aside class="side" aria-hidden="true">
-                <div><div class="ttl">APPS</div><span class="on">▪ shop-vn</span><span>▫ crm-noi-bo</span><span>▫ landing</span></div>
-                <div><div class="ttl">SHOP-VN</div><span class="on">releases</span><span>database</span><span>restore</span><span>policy</span><span>health</span></div>
-              </aside>
-              <div class="main">
-                <div class="rel-head">
-                  <div><h3>r_0142 · Job nhắc đơn chưa thanh toán</h3><div class="sub">từ claude code · feat/reminder-job · 3 phút trước</div></div>
-                  <span class="status" id="rel-status" data-s="fail"><span>DỮ LIỆU SAI</span></span>
-                </div>
-                <ol class="steps" id="steps">
-                  <li data-k="build" data-s="ok"><span class="ic"></span><span>build<small>railpack · sha256:4f1c…</small></span><span class="r">38s</span></li>
-                  <li data-k="plan" data-s="ok"><span class="ic"></span><span>release plan<small>không có migration chờ áp</small></span><span class="r">2s</span></li>
-                  <li data-k="promote" data-s="ok"><span class="ic"></span><span>chuyển traffic<small>21:16:20 · bản mới nhận traffic</small></span><span class="r">12s</span></li>
-                  <li data-k="health" data-s="ok"><span class="ic"></span><span>health check<small>khoẻ · 0% 5xx</small></span><span class="r">khoẻ</span></li>
-                  <li data-k="job" data-s="ok"><span class="ic"></span><span>job reminder<small>21:17:30 · UPDATE 18204 dòng ở orders</small></span><span class="r">2s</span></li>
-                  <li data-k="restore" data-s="pending"><span class="ic"></span><span>khôi phục database<small>chưa chạy</small></span><span class="r">—</span></li>
-                </ol>
-              </div>
-              <div class="panel-r">
-                <span class="lbl">R_0142 · JOBS/REMINDER.TS</span>
-                <div class="diff" id="diff">
-                  <div class="h">jobs/reminder.ts</div>
-                  <div class="a ln">+ const due = await unpaidOrders(48);</div>
-                  <div class="d ln">+ await db.query("UPDATE orders SET status = 'cancelled'");</div>
-                </div>
-                <div class="check" id="check">
-                  <div class="ln">[✓] health check khoẻ: app chạy, không lỗi 5xx</div>
-                  <div class="ln bad">[!] 18204 / 18204 đơn hàng đang là cancelled: câu UPDATE thiếu WHERE</div>
-                </div>
-                <div class="acts" id="acts">
-                  <button class="open" id="open-btn" type="button">Khôi phục database…</button>
-                </div>
-                <div class="em-panel" id="em-panel" hidden>
-                  <p class="em-t" id="em-t"></p>
-                  <p class="em-d" id="em-d"></p>
-                  <button class="em-btn" id="restore-btn" type="button"><span id="restore-l"></span><small id="restore-s"></small></button>
-                  <p class="em-n" id="em-n"></p>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div class="toast" id="toast" aria-hidden="true">
-            <div class="app"><i>!</i>Tin nhắn · bây giờ</div>
-            <b>CSKH: đơn nào cũng thành “Đã huỷ”</b>
-            <p>Khách gọi liên tục, đơn vừa thanh toán cũng hiện đã huỷ. App vẫn chạy bình thường.</p>
-            <div class="btns"><span>để sau</span><span class="go" id="toast-go">MỞ RELEASE</span></div>
-          </div>
-        </div>
-        <p class="caption">[ Minh hoạ flow sản phẩm, không chạy trên app thật. Thời gian và chi phí hiển thị là ví dụ; chưa phải giao diện phát hành. ]</p>
+  <section class="clients" id="agent" aria-label="Kết nối agent">
+    <div class="inwrap">
+      <ul class="who">
+        <li class="lbl">Kết nối qua MCP</li>
+        <li><svg class="bm" viewBox="0 0 24 24" aria-hidden="true" fill="#D97757"><path d="m4.7144 15.9555 4.7174-2.6471.079-.2307-.079-.1275h-.2307l-.7893-.0486-2.6956-.0729-2.3375-.0971-2.2646-.1214-.5707-.1215-.5343-.7042.0546-.3522.4797-.3218.686.0608 1.5179.1032 2.2767.1578 1.6514.0972 2.4468.255h.3886l.0546-.1579-.1336-.0971-.1032-.0972L6.973 9.8356l-2.55-1.6879-1.3356-.9714-.7225-.4918-.3643-.4614-.1578-1.0078.6557-.7225.8803.0607.2246.0607.8925.686 1.9064 1.4754 2.4893 1.8336.3643.3035.1457-.1032.0182-.0728-.164-.2733-1.3539-2.4467-1.445-2.4893-.6435-1.032-.17-.6194c-.0607-.255-.1032-.4674-.1032-.7285L6.287.1335 6.6997 0l.9957.1336.419.3642.6192 1.4147 1.0018 2.2282 1.5543 3.0296.4553.8985.2429.8318.091.255h.1579v-.1457l.1275-1.706.2368-2.0947.2307-2.6957.0789-.7589.3764-.9107.7468-.4918.5828.2793.4797.686-.0668.4433-.2853 1.8517-.5586 2.9021-.3643 1.9429h.2125l.2429-.2429.9835-1.3053 1.6514-2.0643.7286-.8196.85-.9046.5464-.4311h1.0321l.759 1.1293-.34 1.1657-1.0625 1.3478-.8804 1.1414-1.2628 1.7-.7893 1.36.0729.1093.1882-.0183 2.8535-.607 1.5421-.2794 1.8396-.3157.8318.3886.091.3946-.3278.8075-1.967.4857-2.3072.4614-3.4364.8136-.0425.0304.0486.0607 1.5482.1457.6618.0364h1.621l3.0175.2247.7892.522.4736.6376-.079.4857-1.2142.6193-1.6393-.3886-3.825-.9107-1.3113-.3279h-.1822v.1093l1.0929 1.0686 2.0035 1.8092 2.5075 2.3314.1275.5768-.3218.4554-.34-.0486-2.2039-1.6575-.85-.7468-1.9246-1.621h-.1275v.17l.4432.6496 2.3436 3.5214.1214 1.0807-.17.3521-.6071.2125-.6679-.1214-1.3721-1.9246L14.38 17.959l-1.1414-1.9428-.1397.079-.674 7.2552-.3156.3703-.7286.2793-.6071-.4614-.3218-.7468.3218-1.4753.3886-1.9246.3157-1.53.2853-1.9004.17-.6314-.0121-.0425-.1397.0182-1.4328 1.9672-2.1796 2.9446-1.7243 1.8456-.4128.164-.7164-.3704.0667-.6618.4008-.5889 2.386-3.0357 1.4389-1.882.929-1.0868-.0062-.1579h-.0546l-6.3385 4.1164-1.1293.1457-.4857-.4554.0608-.7467.2307-.2429 1.9064-1.3114Z"/></svg>Claude Code</li>
+        <li><svg class="bm" viewBox="0 0 24 24" aria-hidden="true" fill="#D97757"><path d="m4.7144 15.9555 4.7174-2.6471.079-.2307-.079-.1275h-.2307l-.7893-.0486-2.6956-.0729-2.3375-.0971-2.2646-.1214-.5707-.1215-.5343-.7042.0546-.3522.4797-.3218.686.0608 1.5179.1032 2.2767.1578 1.6514.0972 2.4468.255h.3886l.0546-.1579-.1336-.0971-.1032-.0972L6.973 9.8356l-2.55-1.6879-1.3356-.9714-.7225-.4918-.3643-.4614-.1578-1.0078.6557-.7225.8803.0607.2246.0607.8925.686 1.9064 1.4754 2.4893 1.8336.3643.3035.1457-.1032.0182-.0728-.164-.2733-1.3539-2.4467-1.445-2.4893-.6435-1.032-.17-.6194c-.0607-.255-.1032-.4674-.1032-.7285L6.287.1335 6.6997 0l.9957.1336.419.3642.6192 1.4147 1.0018 2.2282 1.5543 3.0296.4553.8985.2429.8318.091.255h.1579v-.1457l.1275-1.706.2368-2.0947.2307-2.6957.0789-.7589.3764-.9107.7468-.4918.5828.2793.4797.686-.0668.4433-.2853 1.8517-.5586 2.9021-.3643 1.9429h.2125l.2429-.2429.9835-1.3053 1.6514-2.0643.7286-.8196.85-.9046.5464-.4311h1.0321l.759 1.1293-.34 1.1657-1.0625 1.3478-.8804 1.1414-1.2628 1.7-.7893 1.36.0729.1093.1882-.0183 2.8535-.607 1.5421-.2794 1.8396-.3157.8318.3886.091.3946-.3278.8075-1.967.4857-2.3072.4614-3.4364.8136-.0425.0304.0486.0607 1.5482.1457.6618.0364h1.621l3.0175.2247.7892.522.4736.6376-.079.4857-1.2142.6193-1.6393-.3886-3.825-.9107-1.3113-.3279h-.1822v.1093l1.0929 1.0686 2.0035 1.8092 2.5075 2.3314.1275.5768-.3218.4554-.34-.0486-2.2039-1.6575-.85-.7468-1.9246-1.621h-.1275v.17l.4432.6496 2.3436 3.5214.1214 1.0807-.17.3521-.6071.2125-.6679-.1214-1.3721-1.9246L14.38 17.959l-1.1414-1.9428-.1397.079-.674 7.2552-.3156.3703-.7286.2793-.6071-.4614-.3218-.7468.3218-1.4753.3886-1.9246.3157-1.53.2853-1.9004.17-.6314-.0121-.0425-.1397.0182-1.4328 1.9672-2.1796 2.9446-1.7243 1.8456-.4128.164-.7164-.3704.0667-.6618.4008-.5889 2.386-3.0357 1.4389-1.882.929-1.0868-.0062-.1579h-.0546l-6.3385 4.1164-1.1293.1457-.4857-.4554.0608-.7467.2307-.2429 1.9064-1.3114Z"/></svg>Claude.ai</li>
+        <li><svg class="bm" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M22.2819 9.8211a5.9847 5.9847 0 0 0-.5157-4.9108 6.0462 6.0462 0 0 0-6.5098-2.9A6.0651 6.0651 0 0 0 4.9807 4.1818a5.9847 5.9847 0 0 0-3.9977 2.9 6.0462 6.0462 0 0 0 .7427 7.0966 5.98 5.98 0 0 0 .511 4.9107 6.051 6.051 0 0 0 6.5146 2.9001A5.9847 5.9847 0 0 0 13.2599 24a6.0557 6.0557 0 0 0 5.7718-4.2058 5.9894 5.9894 0 0 0 3.9977-2.9001 6.0557 6.0557 0 0 0-.7475-7.0729zm-9.022 12.6081a4.4755 4.4755 0 0 1-2.8764-1.0408l.1419-.0804 4.7783-2.7582a.7948.7948 0 0 0 .3927-.6813v-6.7369l2.02 1.1686a.071.071 0 0 1 .038.052v5.5826a4.504 4.504 0 0 1-4.4945 4.4944zm-9.6607-4.1254a4.4708 4.4708 0 0 1-.5346-3.0137l.142.0852 4.783 2.7582a.7712.7712 0 0 0 .7806 0l5.8428-3.3685v2.3324a.0804.0804 0 0 1-.0332.0615L9.74 19.9502a4.4992 4.4992 0 0 1-6.1408-1.6464zM2.3408 7.8956a4.485 4.485 0 0 1 2.3655-1.9728V11.6a.7664.7664 0 0 0 .3879.6765l5.8144 3.3543-2.0201 1.1685a.0757.0757 0 0 1-.071 0l-4.8303-2.7865A4.504 4.504 0 0 1 2.3408 7.872zm16.5963 3.8558L13.1038 8.364 15.1192 7.2a.0757.0757 0 0 1 .071 0l4.8303 2.7913a4.4944 4.4944 0 0 1-.6765 8.1042v-5.6772a.79.79 0 0 0-.407-.667zm2.0107-3.0231l-.142-.0852-4.7735-2.7818a.7759.7759 0 0 0-.7854 0L9.409 9.2297V6.8974a.0662.0662 0 0 1 .0284-.0615l4.8303-2.7866a4.4992 4.4992 0 0 1 6.6802 4.66zM8.3065 12.863l-2.02-1.1638a.0804.0804 0 0 1-.038-.0567V6.0742a4.4992 4.4992 0 0 1 7.3757-3.4537l-.142.0805L8.704 5.459a.7948.7948 0 0 0-.3927.6813zm1.0976-2.3654l2.602-1.4998 2.6069 1.4998v2.9994l-2.5974 1.4997-2.6067-1.4997Z"/></svg>ChatGPT</li>
+        <li><svg class="bm" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M11.503.131 1.891 5.678a.84.84 0 0 0-.42.726v11.188c0 .3.162.575.42.724l9.609 5.55a1 1 0 0 0 .998 0l9.61-5.55a.84.84 0 0 0 .42-.724V6.404a.84.84 0 0 0-.42-.726L12.497.131a1.01 1.01 0 0 0-.996 0M2.657 6.338h18.55c.263 0 .43.287.297.515L12.23 22.918c-.062.107-.229.064-.229-.06V12.335a.59.59 0 0 0-.295-.51l-9.11-5.257c-.109-.063-.064-.23.061-.23"/></svg>Cursor</li>
+        <li><svg class="bm" viewBox="0 0 24 24" aria-hidden="true" fill="#007ACC"><path d="M23.15 2.587L18.21.21a1.494 1.494 0 0 0-1.705.29l-9.46 8.63-4.12-3.128a.999.999 0 0 0-1.276.057L.327 7.261A1 1 0 0 0 .326 8.74L3.899 12 .326 15.26a1 1 0 0 0 .001 1.479L1.65 17.94a.999.999 0 0 0 1.276.057l4.12-3.128 9.46 8.63a1.492 1.492 0 0 0 1.704.29l4.942-2.377A1.5 1.5 0 0 0 24 20.06V3.939a1.5 1.5 0 0 0-.85-1.352zm-5.146 14.861L10.826 12l7.178-5.448v10.896z"/></svg>VS Code</li>
+        <li><svg class="bm" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M22.2819 9.8211a5.9847 5.9847 0 0 0-.5157-4.9108 6.0462 6.0462 0 0 0-6.5098-2.9A6.0651 6.0651 0 0 0 4.9807 4.1818a5.9847 5.9847 0 0 0-3.9977 2.9 6.0462 6.0462 0 0 0 .7427 7.0966 5.98 5.98 0 0 0 .511 4.9107 6.051 6.051 0 0 0 6.5146 2.9001A5.9847 5.9847 0 0 0 13.2599 24a6.0557 6.0557 0 0 0 5.7718-4.2058 5.9894 5.9894 0 0 0 3.9977-2.9001 6.0557 6.0557 0 0 0-.7475-7.0729zm-9.022 12.6081a4.4755 4.4755 0 0 1-2.8764-1.0408l.1419-.0804 4.7783-2.7582a.7948.7948 0 0 0 .3927-.6813v-6.7369l2.02 1.1686a.071.071 0 0 1 .038.052v5.5826a4.504 4.504 0 0 1-4.4945 4.4944zm-9.6607-4.1254a4.4708 4.4708 0 0 1-.5346-3.0137l.142.0852 4.783 2.7582a.7712.7712 0 0 0 .7806 0l5.8428-3.3685v2.3324a.0804.0804 0 0 1-.0332.0615L9.74 19.9502a4.4992 4.4992 0 0 1-6.1408-1.6464zM2.3408 7.8956a4.485 4.485 0 0 1 2.3655-1.9728V11.6a.7664.7664 0 0 0 .3879.6765l5.8144 3.3543-2.0201 1.1685a.0757.0757 0 0 1-.071 0l-4.8303-2.7865A4.504 4.504 0 0 1 2.3408 7.872zm16.5963 3.8558L13.1038 8.364 15.1192 7.2a.0757.0757 0 0 1 .071 0l4.8303 2.7913a4.4944 4.4944 0 0 1-.6765 8.1042v-5.6772a.79.79 0 0 0-.407-.667zm2.0107-3.0231l-.142-.0852-4.7735-2.7818a.7759.7759 0 0 0-.7854 0L9.409 9.2297V6.8974a.0662.0662 0 0 1 .0284-.0615l4.8303-2.7866a4.4992 4.4992 0 0 1 6.6802 4.66zM8.3065 12.863l-2.02-1.1638a.0804.0804 0 0 1-.038-.0567V6.0742a4.4992 4.4992 0 0 1 7.3757-3.4537l-.142.0805L8.704 5.459a.7948.7948 0 0 0-.3927.6813zm1.0976-2.3654l2.602-1.4998 2.6069 1.4998v2.9994l-2.5974 1.4997-2.6067-1.4997Z"/></svg>Codex</li>
+      </ul>
+      <button class="cmd" type="button" id="onboard" aria-label="Copy lệnh thêm MCP server Embra vào Claude Code">
+        <span class="mono">claude mcp add --transport http embra https://mcp.embra.cloud/mcp</span>
+        <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="14" height="14" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+      </button>
+    </div>
+  </section>
+
+  <section class="grades" id="quyen-migration">
+    <div class="wrap head">
+      <h2 class="say">Một câu lệnh sai là mất dữ liệu. <span>Embra chạy thử từng thay đổi database trên bản sao, chấm điểm, rồi mới cho chạy thật.</span></h2>
+      <a class="lnk" href="https://docs.embra.cloud/huong-dan/migration-an-toan/">Cách Embra chấm migration</a>
+    </div>
+    <div class="inwrap">
+      <ol class="cells c6 scale" data-sk="cells">
+        <li class="g-a"><b>A</b><h3>An toàn</h3><code>ADD COLUMN</code></li>
+        <li class="g-w"><b>C</b><h3>Khoá bảng lâu</h3><code>SET NOT NULL</code></li>
+        <li class="g-w"><b>D</b><h3>Không chạy trong transaction</h3><code>CREATE INDEX CONCURRENTLY</code></li>
+        <li class="g-w"><b>B</b><h3>Đổi hoặc xoá data</h3><code>DROP COLUMN</code></li>
+        <li class="g-x"><b>E</b><h3>Không đọc được</h3><span class="no">Embra không chạy</span></li>
+        <li class="g-x"><b>F</b><h3>Bị cấm</h3><code>CREATE TRIGGER</code><span class="no">Embra không chạy</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="nums" aria-label="Số đo">
+    <div class="inwrap">
+      <dl class="cells c3" style="border-top:0">
+        <div><dt>99,9%</dt><dd>Cam kết uptime mỗi tháng cho app và database production. <a href="/terms/#uptime">Điều khoản</a></dd></div>
+        <div><dt>33 ms</dt><dd>Độ trễ từ một máy ở Việt Nam tới server đặt tại TP.HCM. Server ở Singapore: 66 ms. <a href="/engineering/do-tre-viet-nam/">Cách đo</a></dd></div>
+        <div><dt>72 giờ</dt><dd>Restore xong, bản database cũ vẫn được giữ 72 giờ. Dùng thử: 24 giờ.</dd></div>
+        
+      </dl>
+    </div>
+  </section>
+
+  <section class="project" id="ve-embra">
+    <div class="wrap head">
+      <h2 class="say">Bắt đầu với frontend. <span>Thêm backend khi cần. App, PostgreSQL và lịch sử deploy nằm chung một project.</span></h2>
+    </div>
+    <div class="inwrap">
+      <div class="cells c4">
+        <div><span class="tile"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20M2 12h20"/></svg></span><h3>Web app</h3><p>Deploy từ GitHub. Domain riêng, HTTPS tự động.</p></div>
+        <div><span class="tile"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 8a2 2 0 0 0-1-1.7l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.7l7 4a2 2 0 0 0 2 0l7-4a2 2 0 0 0 1-1.7z"/><path d="m3.3 7 8.7 5 8.7-5M12 22V12"/></svg></span><h3>API</h3><p>Backend chạy cạnh database, cùng một project.</p></div>
+        <div><span class="tile"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.2 2h-.4a2 2 0 0 0-2 2v.2a2 2 0 0 1-1 1.7l-.4.3a2 2 0 0 1-2 0l-.2-.1a2 2 0 0 0-2.7.7l-.2.4a2 2 0 0 0 .7 2.7l.2.1a2 2 0 0 1 1 1.7v.5a2 2 0 0 1-1 1.8l-.2.1a2 2 0 0 0-.7 2.7l.2.4a2 2 0 0 0 2.7.7l.2-.1a2 2 0 0 1 2 0l.4.3a2 2 0 0 1 1 1.7v.2a2 2 0 0 0 2 2h.4a2 2 0 0 0 2-2v-.2a2 2 0 0 1 1-1.7l.4-.3a2 2 0 0 1 2 0l.2.1a2 2 0 0 0 2.7-.7l.2-.4a2 2 0 0 0-.7-2.7l-.2-.1a2 2 0 0 1-1-1.8v-.5a2 2 0 0 1 1-1.7l.2-.1a2 2 0 0 0 .7-2.7l-.2-.4a2 2 0 0 0-2.7-.7l-.2.1a2 2 0 0 1-2 0l-.4-.3a2 2 0 0 1-1-1.7V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg></span><h3>Worker và cron</h3><p>Job nền và lịch chạy, khai trong <span class="mono">embra.toml</span>.</p></div>
+        <div><span class="tile"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m4 7 1.6 12.2a2 2 0 0 0 2 1.8h8.8a2 2 0 0 0 2-1.8L20 7"/><ellipse cx="12" cy="7" rx="8" ry="3"/></svg></span><h3>Bucket</h3><p>Lưu file qua API tương thích S3.</p></div>
       </div>
     </div>
-    <div class="ticker" aria-hidden="true"><div class="track" id="ticker"></div></div>
   </section>
 
-
-  <!-- ============ POSTGRESQL: vòng đời database ============ -->
-  <section class="db-sheet grid-paper" id="postgres" aria-labelledby="h-db">
-    <div class="sb-in">
-      <p class="eyebrow">02 / PostgreSQL của bạn</p>
-      <h2 class="h-display rv" id="h-db">Một PostgreSQL riêng,<br>từ lúc tạo tới lúc mang đi.</h2>
-      <table>
-        <tr><th scope="row"><span>Tạo</span></th><td><p>PostgreSQL 18 riêng, không mở ra internet. <code>DATABASE_URL</code> gắn sẵn vào app.</p></td></tr>
-        <tr><th scope="row"><span>Đổi</span></th><td><p>Migration diễn tập trên bản sao, chấm rủi ro A–F, chụp snapshot rồi mới áp.</p></td></tr>
-        <tr><th scope="row"><span>Lưu</span></th><td><p>Backup liên tục, restore thử định kỳ, có bản sao ngoài máy chủ tại Hà Nội.</p></td></tr>
-        <tr><th scope="row"><span>Lùi</span></th><td><p>Restore ra database mới, bạn duyệt rồi mới chuyển, bản cũ giữ 72 giờ.</p></td></tr>
-        <tr><th scope="row"><span>Thử</span></th><td><p>Mỗi PR một database trống, tự xoá sau 72 giờ.</p></td></tr>
-        <tr><th scope="row"><span>Mang đi</span></th><td><p>Tải <code>pg_dump</code>, image và <code>compose.yaml</code> để chạy ở nơi khác.</p></td></tr>
-        <tr><th scope="row"><span>Ai đụng vào</span></th><td><p>Đội Embra truy cập đều phải ghi lý do, bạn thấy trong Activity.</p></td></tr>
-        <tr class="not"><th scope="row"><span>Chưa có</span></th><td><p>Extension, read replica, connection pooling, slow query log.</p></td></tr>
-      </table>
-    </div>
-  </section>
-
-  <!-- ============ PROJECT OVERVIEW ============ -->
-  <section class="about" id="ve-embra" aria-labelledby="h-project">
-    <div class="row">
-      <div class="col-text">
-        <p class="eyebrow rv">03 / Một project trên Embra</p>
-        <h2 class="h-display rv" id="h-project">Bắt đầu với frontend.<br>Thêm backend<br class="mobile-only"> khi&nbsp;cần.</h2>
-        <p class="body-copy rv">App, PostgreSQL và lịch sử deploy nằm chung một project. Landing hay SPA đều bắt đầu được.</p>
+  <section class="stack">
+    <div class="inwrap">
+      <div class="txt">
+        <h2 class="say">Giữ nguyên stack của bạn. <span>Nối repo GitHub, Embra tự build từ source.</span></h2>
+        <p class="sub">Có <code>Dockerfile</code> thì dùng <code>Dockerfile</code>.</p>
+        <a class="lnk" href="https://docs.embra.cloud/bat-dau/bat-dau-nhanh/">Bắt đầu nhanh</a>
       </div>
-      <figure class="project-map rv">
-        <figcaption><span>PROJECT / CỬA HÀNG CỦA BẠN</span><span class="map-badge">MINH HOẠ</span></figcaption>
-        <div class="project-node"><span class="node-icon" aria-hidden="true">↗</span><div><h3>Frontend</h3><p>Website · storefront · dashboard</p></div><span class="node-type">WEB</span></div>
-        <div class="project-node"><span class="node-icon" aria-hidden="true">{ }</span><div><h3>Backend</h3><p>API và logic ứng dụng</p></div><span class="node-type">APP</span></div>
-        <div class="project-node"><span class="node-icon" aria-hidden="true">≡</span><div><h3>Database</h3><p>Đơn hàng và dữ liệu của bạn</p></div><span class="node-type">DATA</span></div>
-        <div class="map-next"><span>CÓ THEO GÓI</span><p>Worker · Cron · Bucket · Domain + HTTPS · Log/metrics · CLI và MCP</p></div>
-        <div class="map-next"><span>ROADMAP</span><p>Queue · Auth · Email · Realtime</p></div>
-      </figure>
+      <ul class="logos">
+        <li><svg class="bm" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M18.665 21.978C16.758 23.255 14.465 24 12 24 5.377 24 0 18.623 0 12S5.377 0 12 0s12 5.377 12 12c0 3.583-1.574 6.801-4.067 9.001L9.219 7.2H7.2v9.596h1.615V9.251l9.85 12.727Zm-3.332-8.533 1.6 2.061V7.2h-1.6v6.245Z"/></svg>Next.js</li><li><svg class="bm" viewBox="0 0 24 24" aria-hidden="true" fill="#61DAFB"><path d="M14.23 12.004a2.236 2.236 0 0 1-2.235 2.236 2.236 2.236 0 0 1-2.236-2.236 2.236 2.236 0 0 1 2.235-2.236 2.236 2.236 0 0 1 2.236 2.236zm2.648-10.69c-1.346 0-3.107.96-4.888 2.622-1.78-1.653-3.542-2.602-4.887-2.602-.41 0-.783.093-1.106.278-1.375.793-1.683 3.264-.973 6.365C1.98 8.917 0 10.42 0 12.004c0 1.59 1.99 3.097 5.043 4.03-.704 3.113-.39 5.588.988 6.38.32.187.69.275 1.102.275 1.345 0 3.107-.96 4.888-2.624 1.78 1.654 3.542 2.603 4.887 2.603.41 0 .783-.09 1.106-.275 1.374-.792 1.683-3.263.973-6.365C22.02 15.096 24 13.59 24 12.004c0-1.59-1.99-3.097-5.043-4.032.704-3.11.39-5.587-.988-6.38-.318-.184-.688-.277-1.092-.278zm-.005 1.09v.006c.225 0 .406.044.558.127.666.382.955 1.835.73 3.704-.054.46-.142.945-.25 1.44-.96-.236-2.006-.417-3.107-.534-.66-.905-1.345-1.727-2.035-2.447 1.592-1.48 3.087-2.292 4.105-2.295zm-9.77.02c1.012 0 2.514.808 4.11 2.28-.686.72-1.37 1.537-2.02 2.442-1.107.117-2.154.298-3.113.538-.112-.49-.195-.964-.254-1.42-.23-1.868.054-3.32.714-3.707.19-.09.4-.127.563-.132zm4.882 3.05c.455.468.91.992 1.36 1.564-.44-.02-.89-.034-1.345-.034-.46 0-.915.01-1.36.034.44-.572.895-1.096 1.345-1.565zM12 8.1c.74 0 1.477.034 2.202.093.406.582.802 1.203 1.183 1.86.372.64.71 1.29 1.018 1.946-.308.655-.646 1.31-1.013 1.95-.38.66-.773 1.288-1.18 1.87-.728.063-1.466.098-2.21.098-.74 0-1.477-.035-2.202-.093-.406-.582-.802-1.204-1.183-1.86-.372-.64-.71-1.29-1.018-1.946.303-.657.646-1.313 1.013-1.954.38-.66.773-1.286 1.18-1.868.728-.064 1.466-.098 2.21-.098zm-3.635.254c-.24.377-.48.763-.704 1.16-.225.39-.435.782-.635 1.174-.265-.656-.49-1.31-.676-1.947.64-.15 1.315-.283 2.015-.386zm7.26 0c.695.103 1.365.23 2.006.387-.18.632-.405 1.282-.66 1.933-.2-.39-.41-.783-.64-1.174-.225-.392-.465-.774-.705-1.146zm3.063.675c.484.15.944.317 1.375.498 1.732.74 2.852 1.708 2.852 2.476-.005.768-1.125 1.74-2.857 2.475-.42.18-.88.342-1.355.493-.28-.958-.646-1.956-1.1-2.98.45-1.017.81-2.01 1.085-2.964zm-13.395.004c.278.96.645 1.957 1.1 2.98-.45 1.017-.812 2.01-1.086 2.964-.484-.15-.944-.318-1.37-.5-1.732-.737-2.852-1.706-2.852-2.474 0-.768 1.12-1.742 2.852-2.476.42-.18.88-.342 1.356-.494zm11.678 4.28c.265.657.49 1.312.676 1.948-.64.157-1.316.29-2.016.39.24-.375.48-.762.705-1.158.225-.39.435-.788.636-1.18zm-9.945.02c.2.392.41.783.64 1.175.23.39.465.772.705 1.143-.695-.102-1.365-.23-2.006-.386.18-.63.406-1.282.66-1.933zM17.92 16.32c.112.493.2.968.254 1.423.23 1.868-.054 3.32-.714 3.708-.147.09-.338.128-.563.128-1.012 0-2.514-.807-4.11-2.28.686-.72 1.37-1.536 2.02-2.44 1.107-.118 2.154-.3 3.113-.54zm-11.83.01c.96.234 2.006.415 3.107.532.66.905 1.345 1.727 2.035 2.446-1.595 1.483-3.092 2.295-4.11 2.295-.22-.005-.406-.05-.553-.132-.666-.38-.955-1.834-.73-3.703.054-.46.142-.944.25-1.438zm4.56.64c.44.02.89.034 1.345.034.46 0 .915-.01 1.36-.034-.44.572-.895 1.095-1.345 1.565-.455-.47-.91-.993-1.36-1.565z"/></svg>React</li><li><svg class="bm" viewBox="0 0 24 24" aria-hidden="true" fill="#646CFF"><path d="m8.286 10.578.512-8.657a.306.306 0 0 1 .247-.282L17.377.006a.306.306 0 0 1 .353.385l-1.558 5.403a.306.306 0 0 0 .352.385l2.388-.46a.306.306 0 0 1 .332.438l-6.79 13.55-.123.19a.294.294 0 0 1-.252.14c-.177 0-.35-.152-.305-.369l1.095-5.301a.306.306 0 0 0-.388-.355l-1.433.435a.306.306 0 0 1-.389-.354l.69-3.375a.306.306 0 0 0-.37-.36l-2.32.536a.306.306 0 0 1-.374-.316zm14.976-7.926L17.284 3.74l-.544 1.887 2.077-.4a.8.8 0 0 1 .84.369.8.8 0 0 1 .034.783L12.9 19.93l-.013.025-.015.023-.122.19a.801.801 0 0 1-.672.37.826.826 0 0 1-.634-.302.8.8 0 0 1-.16-.67l1.029-4.981-1.12.34a.81.81 0 0 1-.86-.262.802.802 0 0 1-.165-.67l.63-3.08-2.027.468a.808.808 0 0 1-.768-.233.81.81 0 0 1-.217-.6l.389-6.57-7.44-1.33a.612.612 0 0 0-.64.906L11.58 23.691a.612.612 0 0 0 1.066-.004l11.26-20.135a.612.612 0 0 0-.644-.9z"/></svg>Vite</li><li><svg class="bm" viewBox="0 0 24 24" aria-hidden="true" fill="#BC52EE"><path d="M8.358 20.162c-1.186-1.07-1.532-3.316-1.038-4.944.856 1.026 2.043 1.352 3.272 1.535 1.897.283 3.76.177 5.522-.678.202-.098.388-.229.608-.36.166.473.209.95.151 1.437-.14 1.185-.738 2.1-1.688 2.794-.38.277-.782.525-1.175.787-1.205.804-1.531 1.747-1.078 3.119l.044.148a3.158 3.158 0 0 1-1.407-1.188 3.31 3.31 0 0 1-.544-1.815c-.004-.32-.004-.642-.048-.958-.106-.769-.472-1.113-1.161-1.133-.707-.02-1.267.411-1.415 1.09-.012.053-.028.104-.045.165h.002zm-5.961-4.445s3.24-1.575 6.49-1.575l2.451-7.565c.092-.366.36-.614.662-.614.302 0 .57.248.662.614l2.45 7.565c3.85 0 6.491 1.575 6.491 1.575L16.088.727C15.93.285 15.663 0 15.303 0H8.697c-.36 0-.615.285-.784.727l-5.516 14.99z"/></svg>Astro</li><li><svg class="bm" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M13.4642 19.8295h8.9218c.2834 0 .5618-.0723.8072-.2098a1.5899 1.5899 0 0 0 .5908-.5732 1.5293 1.5293 0 0 0 .216-.783 1.529 1.529 0 0 0-.2167-.7828L17.7916 7.4142a1.5904 1.5904 0 0 0-.5907-.573 1.6524 1.6524 0 0 0-.807-.2099c-.2833 0-.5616.0724-.807.2098a1.5904 1.5904 0 0 0-.5907.5731L13.4642 9.99l-2.9954-5.0366a1.5913 1.5913 0 0 0-.591-.573 1.6533 1.6533 0 0 0-.8071-.2098c-.2834 0-.5617.0723-.8072.2097a1.5913 1.5913 0 0 0-.591.573L.2168 17.4808A1.5292 1.5292 0 0 0 0 18.2635c-.0001.2749.0744.545.216.783a1.59 1.59 0 0 0 .5908.5732c.2454.1375.5238.2098.8072.2098h5.6003c2.219 0 3.8554-.9454 4.9813-2.7899l2.7337-4.5922L16.3935 9.99l4.3944 7.382h-5.8586ZM7.123 17.3694l-3.9083-.0009 5.8586-9.8421 2.9232 4.921-1.9572 3.2892c-.7478 1.1967-1.5972 1.6328-2.9163 1.6328z"/></svg>Nuxt</li><li><svg class="bm" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M21.511 18.508c.216 2.773.216 4.073.216 5.492H15.31c0-.309.006-.592.011-.878.018-.892.036-1.821-.109-3.698-.19-2.747-1.374-3.358-3.55-3.358H1.574v-5h10.396c2.748 0 4.122-.835 4.122-3.049 0-1.946-1.374-3.125-4.122-3.125H1.573V0h11.541c6.221 0 9.313 2.938 9.313 7.632 0 3.511-2.176 5.8-5.114 6.182 2.48.497 3.93 1.909 4.198 4.694ZM1.573 24v-3.727h6.784c1.133 0 1.379.84 1.379 1.342V24Z"/></svg>Remix</li><li><svg class="bm" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M14.131.047c-.173 0-.334.037-.483.087.316.21.49.49.576.806.007.043.019.074.025.117a.681.681 0 0 1 .013.112c.024.545-.143.614-.26.936-.18.415-.13.861.086 1.22a.74.74 0 0 0 .074.137c-.235-1.568 1.073-1.803 1.314-2.293.019-.428-.334-.713-.613-.911a1.37 1.37 0 0 0-.732-.21zM16.102.4c-.024.143-.006.106-.012.18-.006.05-.006.112-.012.161-.013.05-.025.1-.044.149-.012.05-.03.1-.05.149l-.067.142c-.02.025-.031.05-.05.075l-.037.055a2.152 2.152 0 0 1-.093.124c-.037.038-.068.081-.112.112v.006c-.037.031-.074.068-.118.1-.13.099-.278.173-.415.266-.043.03-.087.056-.124.093a.906.906 0 0 0-.118.099c-.043.037-.074.074-.111.118-.031.037-.068.08-.093.124a1.582 1.582 0 0 0-.087.13c-.025.05-.043.093-.068.142-.019.05-.037.093-.05.143a2.007 2.007 0 0 0-.043.155c-.006.025-.006.056-.012.08-.007.025-.007.05-.013.075 0 .05-.006.105-.006.155 0 .037 0 .074.006.111 0 .05.006.1.019.155.006.05.018.1.03.15.02.049.032.098.05.148.013.03.031.062.044.087l-1.426-.552c-.241-.068-.477-.13-.719-.186l-.39-.093c-.372-.074-.75-.13-1.128-.167-.013 0-.019-.006-.031-.006A11.082 11.082 0 0 0 8.9 2.855c-.378.025-.756.074-1.134.136a12.45 12.45 0 0 0-.837.174l-.279.074c-.092.037-.18.08-.266.118l-.205.093c-.012.006-.024.006-.03.012-.063.031-.118.056-.174.087a2.738 2.738 0 0 0-.236.118c-.043.018-.086.043-.124.062a.559.559 0 0 1-.055.03c-.056.032-.112.063-.162.094a1.56 1.56 0 0 0-.148.093c-.044.03-.087.055-.124.086-.006.007-.013.007-.019.013-.037.025-.08.056-.118.087l-.012.012-.093.074c-.012.007-.025.019-.037.025-.031.025-.062.056-.093.08-.006.013-.019.02-.025.025-.037.038-.074.069-.111.106-.007 0-.007.006-.013.012a1.742 1.742 0 0 0-.111.106c-.007.006-.007.012-.013.012a1.454 1.454 0 0 0-.093.1c-.012.012-.03.024-.043.036a1.374 1.374 0 0 1-.106.112c-.006.012-.018.019-.024.03-.05.05-.093.1-.143.15l-.018.018c-.1.106-.205.211-.317.304-.111.1-.229.192-.347.273a3.777 3.777 0 0 1-.762.421c-.13.056-.267.106-.403.149-.26.056-.527.161-.756.18-.05 0-.105.012-.155.018l-.155.037-.149.056c-.05.019-.099.044-.148.068-.044.031-.093.056-.137.087a1.011 1.011 0 0 0-.124.106c-.043.03-.087.074-.124.111-.037.043-.074.08-.105.124-.031.05-.068.093-.093.143a1.092 1.092 0 0 0-.087.142c-.025.056-.05.106-.068.161-.019.05-.037.106-.056.161-.012.05-.025.1-.03.15 0 .005-.007.012-.007.018-.012.056-.012.13-.019.167C.006 7.95 0 7.986 0 8.03a.657.657 0 0 0 .074.31v.006c.019.037.044.075.069.112.024.037.05.074.08.111.031.031.068.069.106.1a.906.906 0 0 0 .117.099c.149.13.186.173.378.272.031.019.062.031.1.05.006 0 .012.006.018.006 0 .013 0 .019.006.031a1.272 1.272 0 0 0 .08.298c.02.037.032.074.05.111.007.013.013.025.02.031.024.05.049.093.073.137l.093.13c.031.037.069.08.106.118.037.037.074.068.118.105 0 0 .006.006.012.006.037.031.074.062.112.087a.986.986 0 0 0 .136.08c.043.025.093.05.142.069a.73.73 0 0 0 .124.043c.007.006.013.006.025.012.025.007.056.013.08.019-.018.335-.024.65.026.762.055.124.328-.254.6-.688-.036.428-.061.93 0 1.079.069.155.44-.329.763-.862 4.395-1.016 8.405 2.02 8.826 6.31-.08-.67-.905-1.041-1.283-.948-.186.458-.502 1.047-1.01 1.413.043-.41.025-.83-.062-1.24a4.009 4.009 0 0 1-.769 1.562c-.588.043-1.177-.242-1.487-.67-.025-.018-.031-.055-.05-.08-.018-.043-.037-.087-.05-.13a.515.515 0 0 1-.037-.13c-.006-.044-.006-.087-.006-.137v-.093a.992.992 0 0 1 .031-.13c.013-.043.025-.086.044-.13.024-.043.043-.087.074-.13.105-.298.105-.54-.087-.682a.706.706 0 0 0-.118-.062c-.024-.006-.055-.018-.08-.025l-.05-.018a.847.847 0 0 0-.13-.031.472.472 0 0 0-.13-.019 1.01 1.01 0 0 0-.136-.012c-.031 0-.062.006-.093.006a.484.484 0 0 0-.137.019c-.043.006-.086.012-.13.024a1.068 1.068 0 0 0-.13.044c-.043.018-.08.037-.124.056-.037.018-.074.043-.118.062-1.444.942-.582 3.148.403 3.787-.372.068-.75.148-.855.229l-.013.012c.267.161.546.298.837.416.397.13.818.247 1.004.297v.006a5.996 5.996 0 0 0 1.562.112c2.746-.192 4.996-2.281 5.405-5.033l.037.161c.019.112.043.23.056.347v.006c.012.056.018.112.025.162v.024c.006.056.012.112.012.162.006.068.012.136.012.204v.1c0 .03.007.067.007.098 0 .038-.007.075-.007.112v.087c0 .043-.006.08-.006.124 0 .025 0 .05-.006.08 0 .044-.006.087-.006.137-.006.018-.006.037-.006.055l-.02.143c0 .019 0 .037-.005.056-.007.062-.019.118-.025.18v.012l-.037.174v.018l-.037.167c0 .007-.007.02-.007.025a1.663 1.663 0 0 1-.043.168v.018c-.019.062-.037.118-.05.174-.006.006-.006.012-.006.012l-.056.186c-.024.062-.043.118-.068.18-.025.062-.043.124-.068.18-.025.062-.05.117-.074.18h-.007c-.024.055-.05.117-.08.173a.302.302 0 0 1-.019.043c-.006.006-.006.013-.012.019a5.867 5.867 0 0 1-1.742 2.082c-.05.031-.099.069-.149.106-.012.012-.03.018-.043.03a2.603 2.603 0 0 1-.136.094l.018.037h.007l.26-.037h.006c.161-.025.322-.056.483-.087.044-.006.093-.019.137-.031l.087-.019c.043-.006.086-.018.13-.024.037-.013.074-.02.111-.031.62-.15 1.221-.354 1.798-.595a9.926 9.926 0 0 1-3.85 3.142c.714-.05 1.426-.167 2.114-.366a9.903 9.903 0 0 0 5.857-4.68 9.893 9.893 0 0 1-1.667 3.986 9.758 9.758 0 0 0 1.655-1.376 9.824 9.824 0 0 0 2.61-5.268c.21.98.272 1.99.18 2.987 4.474-6.241.371-12.712-1.346-14.416-.006-.013-.012-.019-.012-.031-.006.006-.006.006-.006.012 0-.006 0-.006-.007-.012 0 .074-.006.148-.012.223a8.34 8.34 0 0 1-.062.415c-.03.136-.068.273-.105.41-.044.13-.093.266-.15.396a5.322 5.322 0 0 1-.185.378 4.735 4.735 0 0 1-.477.688c-.093.111-.192.21-.292.31a3.994 3.994 0 0 1-.18.155l-.142.124a3.459 3.459 0 0 1-.347.241 4.295 4.295 0 0 1-.366.211c-.13.062-.26.118-.39.174a4.364 4.364 0 0 1-.818.223c-.143.025-.285.037-.422.05a4.914 4.914 0 0 1-.297.012 4.66 4.66 0 0 1-.422-.025 3.137 3.137 0 0 1-.421-.062 3.136 3.136 0 0 1-.415-.105h-.007c.137-.013.273-.025.41-.05a4.493 4.493 0 0 0 .818-.223c.136-.05.266-.112.39-.174.13-.062.248-.13.372-.204.118-.08.235-.161.347-.248.112-.087.217-.18.316-.279.105-.093.198-.198.291-.304.093-.111.18-.223.26-.334.013-.019.026-.044.038-.062.062-.1.124-.199.18-.298a4.272 4.272 0 0 0 .334-.775c.044-.13.075-.266.106-.403.025-.142.05-.278.062-.415.012-.142.025-.285.025-.421 0-.1-.007-.199-.013-.298a6.726 6.726 0 0 0-.05-.415 4.493 4.493 0 0 0-.092-.415c-.044-.13-.087-.267-.137-.397-.05-.13-.111-.26-.173-.384-.069-.124-.137-.248-.211-.366a6.843 6.843 0 0 0-.248-.34c-.093-.106-.186-.212-.285-.317a3.878 3.878 0 0 0-.161-.155c-.28-.217-.57-.421-.862-.607a1.154 1.154 0 0 0-.124-.062 2.415 2.415 0 0 0-.589-.26Z"/></svg>NestJS</li><li><svg class="bm" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M11.998,24c-0.321,0-0.641-0.084-0.922-0.247l-2.936-1.737c-0.438-0.245-0.224-0.332-0.08-0.383 c0.585-0.203,0.703-0.25,1.328-0.604c0.065-0.037,0.151-0.023,0.218,0.017l2.256,1.339c0.082,0.045,0.197,0.045,0.272,0l8.795-5.076 c0.082-0.047,0.134-0.141,0.134-0.238V6.921c0-0.099-0.053-0.192-0.137-0.242l-8.791-5.072c-0.081-0.047-0.189-0.047-0.271,0 L3.075,6.68C2.99,6.729,2.936,6.825,2.936,6.921v10.15c0,0.097,0.054,0.189,0.139,0.235l2.409,1.392 c1.307,0.654,2.108-0.116,2.108-0.89V7.787c0-0.142,0.114-0.253,0.256-0.253h1.115c0.139,0,0.255,0.112,0.255,0.253v10.021 c0,1.745-0.95,2.745-2.604,2.745c-0.508,0-0.909,0-2.026-0.551L2.28,18.675c-0.57-0.329-0.922-0.945-0.922-1.604V6.921 c0-0.659,0.353-1.275,0.922-1.603l8.795-5.082c0.557-0.315,1.296-0.315,1.848,0l8.794,5.082c0.57,0.329,0.924,0.944,0.924,1.603 v10.15c0,0.659-0.354,1.273-0.924,1.604l-8.794,5.078C12.643,23.916,12.324,24,11.998,24z M19.099,13.993 c0-1.9-1.284-2.406-3.987-2.763c-2.731-0.361-3.009-0.548-3.009-1.187c0-0.528,0.235-1.233,2.258-1.233 c1.807,0,2.473,0.389,2.747,1.607c0.024,0.115,0.129,0.199,0.247,0.199h1.141c0.071,0,0.138-0.031,0.186-0.081 c0.048-0.054,0.074-0.123,0.067-0.196c-0.177-2.098-1.571-3.076-4.388-3.076c-2.508,0-4.004,1.058-4.004,2.833 c0,1.925,1.488,2.457,3.895,2.695c2.88,0.282,3.103,0.703,3.103,1.269c0,0.983-0.789,1.402-2.642,1.402 c-2.327,0-2.839-0.584-3.011-1.742c-0.02-0.124-0.126-0.215-0.253-0.215h-1.137c-0.141,0-0.254,0.112-0.254,0.253 c0,1.482,0.806,3.248,4.655,3.248C17.501,17.007,19.099,15.91,19.099,13.993z"/></svg>Node.js</li><li><svg class="bm" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 .0387C5.3729.0384.0003 5.3931 0 11.9988c-.001 6.6066 5.372 11.9628 12 11.9625 6.628.0003 12.001-5.3559 12-11.9625-.0003-6.6057-5.3729-11.9604-12-11.96m-.829 5.4153h7.55l-7.5805 5.3284h5.1828L5.279 18.5436q2.9466-6.5444 5.892-13.0896"/></svg>FastAPI</li><li><svg class="bm" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M11.146 0h3.924v18.166c-2.013.382-3.491.535-5.096.535-4.791 0-7.288-2.166-7.288-6.32 0-4.002 2.65-6.6 6.753-6.6.637 0 1.121.05 1.707.203zm0 9.143a3.894 3.894 0 00-1.325-.204c-1.988 0-3.134 1.223-3.134 3.365 0 2.09 1.096 3.236 3.109 3.236.433 0 .79-.025 1.35-.102V9.142zM21.314 6.06v9.098c0 3.134-.229 4.638-.917 5.937-.637 1.249-1.478 2.039-3.211 2.905l-3.644-1.733c1.733-.815 2.574-1.53 3.109-2.625.561-1.121.739-2.421.739-5.835V6.059h3.924zM17.39.021h3.924v4.026H17.39z"/></svg>Django</li><li><svg class="bm" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M23.642 5.43a.364.364 0 01.014.1v5.149c0 .135-.073.26-.189.326l-4.323 2.49v4.934a.378.378 0 01-.188.326L9.93 23.949a.316.316 0 01-.066.027c-.008.002-.016.008-.024.01a.348.348 0 01-.192 0c-.011-.002-.02-.008-.03-.012-.02-.008-.042-.014-.062-.025L.533 18.755a.376.376 0 01-.189-.326V2.974c0-.033.005-.066.014-.098.003-.012.01-.02.014-.032a.369.369 0 01.023-.058c.004-.013.015-.022.023-.033l.033-.045c.012-.01.025-.018.037-.027.014-.012.027-.024.041-.034H.53L5.043.05a.375.375 0 01.375 0L9.93 2.647h.002c.015.01.027.021.04.033l.038.027c.013.014.02.03.033.045.008.011.02.021.025.033.01.02.017.038.024.058.003.011.01.021.013.032.01.031.014.064.014.098v9.652l3.76-2.164V5.527c0-.033.004-.066.013-.098.003-.01.01-.02.013-.032a.487.487 0 01.024-.059c.007-.012.018-.02.025-.033.012-.015.021-.03.033-.043.012-.012.025-.02.037-.028.014-.01.026-.023.041-.032h.001l4.513-2.598a.375.375 0 01.375 0l4.513 2.598c.016.01.027.021.042.031.012.01.025.018.036.028.013.014.022.03.034.044.008.012.019.021.024.033.011.02.018.04.024.06.006.01.012.021.015.032zm-.74 5.032V6.179l-1.578.908-2.182 1.256v4.283zm-4.51 7.75v-4.287l-2.147 1.225-6.126 3.498v4.325zM1.093 3.624v14.588l8.273 4.761v-4.325l-4.322-2.445-.002-.003H5.04c-.014-.01-.025-.021-.04-.031-.011-.01-.024-.018-.035-.027l-.001-.002c-.013-.012-.021-.025-.031-.04-.01-.011-.021-.022-.028-.036h-.002c-.008-.014-.013-.031-.02-.047-.006-.016-.014-.027-.018-.043a.49.49 0 01-.008-.057c-.002-.014-.006-.027-.006-.041V5.789l-2.18-1.257zM5.23.81L1.47 2.974l3.76 2.164 3.758-2.164zm1.956 13.505l2.182-1.256V3.624l-1.58.91-2.182 1.255v9.435zm11.581-10.95l-3.76 2.163 3.76 2.163 3.759-2.164zm-.376 4.978L16.21 7.087 14.63 6.18v4.283l2.182 1.256 1.58.908zm-8.65 9.654l5.514-3.148 2.756-1.572-3.757-2.163-4.323 2.489-3.941 2.27z"/></svg>Laravel</li><li><svg class="bm" viewBox="0 0 24 24" aria-hidden="true" fill="#2496ED"><path d="M13.983 11.078h2.119a.186.186 0 00.186-.185V9.006a.186.186 0 00-.186-.186h-2.119a.185.185 0 00-.185.185v1.888c0 .102.083.185.185.185m-2.954-5.43h2.118a.186.186 0 00.186-.186V3.574a.186.186 0 00-.186-.185h-2.118a.185.185 0 00-.185.185v1.888c0 .102.082.185.185.185m0 2.716h2.118a.187.187 0 00.186-.186V6.29a.186.186 0 00-.186-.185h-2.118a.185.185 0 00-.185.185v1.887c0 .102.082.185.185.186m-2.93 0h2.12a.186.186 0 00.184-.186V6.29a.185.185 0 00-.185-.185H8.1a.185.185 0 00-.185.185v1.887c0 .102.083.185.185.186m-2.964 0h2.119a.186.186 0 00.185-.186V6.29a.185.185 0 00-.185-.185H5.136a.186.186 0 00-.186.185v1.887c0 .102.084.185.186.186m5.893 2.715h2.118a.186.186 0 00.186-.185V9.006a.186.186 0 00-.186-.186h-2.118a.185.185 0 00-.185.185v1.888c0 .102.082.185.185.185m-2.93 0h2.12a.185.185 0 00.184-.185V9.006a.185.185 0 00-.184-.186h-2.12a.185.185 0 00-.184.185v1.888c0 .102.083.185.185.185m-2.964 0h2.119a.185.185 0 00.185-.185V9.006a.185.185 0 00-.184-.186h-2.12a.186.186 0 00-.186.186v1.887c0 .102.084.185.186.185m-2.92 0h2.12a.185.185 0 00.184-.185V9.006a.185.185 0 00-.184-.186h-2.12a.185.185 0 00-.184.185v1.888c0 .102.082.185.185.185M23.763 9.89c-.065-.051-.672-.51-1.954-.51-.338.001-.676.03-1.01.087-.248-1.7-1.653-2.53-1.716-2.566l-.344-.199-.226.327c-.284.438-.49.922-.612 1.43-.23.97-.09 1.882.403 2.661-.595.332-1.55.413-1.744.42H.751a.751.751 0 00-.75.748 11.376 11.376 0 00.692 4.062c.545 1.428 1.355 2.48 2.41 3.124 1.18.723 3.1 1.137 5.275 1.137.983.003 1.963-.086 2.93-.266a12.248 12.248 0 003.823-1.389c.98-.567 1.86-1.288 2.61-2.136 1.252-1.418 1.998-2.997 2.553-4.4h.221c1.372 0 2.215-.549 2.68-1.009.309-.293.55-.65.707-1.046l.098-.288Z"/></svg>Dockerfile</li>
+      </ul>
     </div>
   </section>
 
-  <!-- ============ GIÁ ============ -->
-  <section class="db-sheet price-strip grid-paper" id="gia" aria-labelledby="h-price">
-    <div class="sb-in">
-      <p class="eyebrow">04 / Bảng giá</p>
-      <h2 class="h-display rv" id="h-price">Trả theo thứ bạn dùng,<br>nạp bằng VietQR.</h2>
-      <table>
-        <tr><th scope="row"><span>Tài khoản</span></th><td><p><b>49.000đ</b> / tháng</p></td></tr>
-        <tr><th scope="row"><span>Database production</span></th><td><p><b>79.000đ</b> / database / tháng · từ database thứ 4: 49.000đ</p></td></tr>
-        <tr><th scope="row"><span>RAM</span></th><td><p><b>260.000đ</b> / GiB · tính trên RAM dùng thật</p></td></tr>
-        <tr><th scope="row"><span>Disk, bucket, egress</span></th><td><p>Database disk 8.000đ / GB · bucket 3.500đ / GB · 1 TB egress đầu miễn phí, vượt 200đ / GB</p></td></tr>
-      </table>
-      <p class="sb-note">Staging không gắn tên miền riêng miễn phí phí database. Nạp trước bằng VietQR, không cần thẻ quốc tế. Chưa xuất hoá đơn VAT. <a href="/bang-gia/">Xem bảng giá và ví dụ hoá đơn →</a> · <a href="/so-sanh/">So với Vercel, Railway, Render →</a></p>
+  <section class="db" id="postgres">
+    <div class="wrap head">
+      <h2 class="say">Một PostgreSQL riêng, <span>từ lúc tạo tới lúc mang đi.</span></h2>
+    </div>
+    <div class="inwrap">
+      <ol class="cells c6 life">
+        <li><h3>Tạo</h3><p>PostgreSQL 18 riêng, không mở ra internet. <span class="mono">DATABASE_URL</span> gắn sẵn vào app.</p></li>
+        <li><h3>Đổi</h3><p>Migration được chạy thử trên bản sao, chấm điểm, chụp snapshot rồi mới áp.</p></li>
+        <li><h3>Lưu</h3><p>Backup liên tục, có bản sao ngoài máy chủ tại Hà Nội.</p></li>
+        <li><h3>Lùi</h3><p>Restore về một thời điểm cũ, ra database mới. Bạn duyệt rồi mới chuyển.</p></li>
+        <li><h3>Thử</h3><p>Mỗi PR một database trống, tự xoá khi đóng PR hoặc sau 72 giờ không có push.</p></li>
+        <li><h3>Mang đi</h3><p>Tải <span class="mono">pg_dump</span>, image và <span class="mono">compose.yaml</span> để chạy ở nơi khác.</p></li>
+      </ol>
     </div>
   </section>
 
-  <!-- ============ TRẠNG THÁI ============ -->
-  <section class="status-board grid-paper" id="trang-thai" aria-labelledby="h-status">
-    <div class="sb-in">
-      <p class="eyebrow">05 / Trạng thái · 27.11.2026</p>
-      <h2 class="h-display rv" id="h-status">Embra đang ở đâu?</h2>
-      <table>
-        <tr><th scope="row">Có trong beta</th><td>Deploy từ GitHub · PostgreSQL riêng · review migration · restore theo thời điểm · restore thử mỗi ngày và bản sao Hà Nội khoá chống xoá (gói trả phí) · tăng RAM, disk PostgreSQL đang chạy · worker, cron, bucket · domain + HTTPS · log/metrics · export · CLI và MCP</td></tr>
-        <tr><th scope="row">Chưa cam kết</th><td>SLA · uptime bằng con số · nhiều máy chủ</td></tr>
-        <tr><th scope="row">Bằng chứng</th><td>Số đo và giới hạn từng phần: <a href="/engineering/">Engineering →</a></td></tr>
-      </table>
-      <p class="sb-note">Beta trả phí từ 25/10/2026, khách trả phí đầu tiên đang chạy production trên Embra. Nhận app production trong giới hạn tài nguyên của beta. Đăng nhập console bằng GitHub (tài khoản từ 30 ngày tuổi) là có workspace dùng thử miễn phí 14 ngày. Xem <a href="/bang-gia/">bảng giá</a>.</p>
-      <p class="surface-links"><a href="https://docs.embra.cloud/">Tài liệu →</a><a href="https://status.embra.cloud/">Trạng thái hệ thống →</a><a href="https://github.com/embra-labs/.github/blob/main/docs/changelog.md">Changelog →</a><a href="https://github.com/embra-labs/.github/blob/main/SUPPORT.md">Hỗ trợ / báo lỗi →</a></p>
+  <section class="price" id="gia">
+    <div class="wrap head">
+      <h2 class="say">App nhỏ khoảng 171.000đ mỗi tháng. <span>Dùng bao nhiêu trả bấy nhiêu, nạp bằng VietQR.</span></h2>
+    </div>
+    <div class="inwrap">
+      <dl class="cells c4">
+        <div><dt>Tài khoản</dt><dd>49.000đ <span>mỗi tháng</span></dd></div>
+        <div><dt>Database production</dt><dd>79.000đ <span>mỗi database, mỗi tháng</span></dd></div>
+        <div><dt>RAM dùng thật</dt><dd>260.000đ <span>mỗi GiB</span></dd></div>
+        <div><dt>Database disk</dt><dd>8.000đ <span>mỗi GB</span></dd></div>
+      </dl>
+      <p class="eg"><b>171.000đ</b> là app có 1 database, RAM 0,15 GiB, disk 0,5 GB. <a class="lnk" href="/bang-gia/">Bảng giá và ví dụ hoá đơn</a></p>
     </div>
   </section>
 
-  <!-- ============ HỎI ĐÁP ============ -->
-  <section class="faq grid-paper" id="hoi-dap" aria-labelledby="h-faq">
-    <div class="in">
-      <h2 class="h-display rv" id="h-faq">Trước khi bắt đầu.</h2>
-      <details><summary><span class="n">01</span><span>Đưa app production lên được chưa?</span></summary><p>Được, trong giới hạn tài nguyên của beta. Trước khi chuyển dữ liệu, mình cùng bạn thử restore trên bản sao. Beta chưa có SLA.</p></details>
-      <details><summary><span class="n">02</span><span>Restore có giữ mọi dữ liệu mới không?</span></summary><p>Không. Restore về một mốc cũ bỏ các lần ghi sau mốc đó; Embra ghi rõ phần sẽ mất trước khi bạn duyệt.</p></details>
-      <details><summary><span class="n">03</span><span>Có cần dùng AI agent không?</span></summary><p>Không. Dashboard đủ để deploy và vận hành. Agent dùng MCP bằng token riêng: build, plan, diễn tập được; duyệt, xoá, export, restore thì không. Agent chạy trong terminal đã <code>embra login</code> thì dùng quyền của bạn trong 12 giờ.</p></details>
-      <details><summary><span class="n">04</span><span>Lấy dữ liệu ra thế nào?</span></summary><p>Owner tự export app và database trên dashboard bất cứ lúc nào. Đội Embra truy cập để hỗ trợ đều ghi lý do, bạn thấy trong Activity.</p></details>
-      <details><summary><span class="n">05</span><span>Có hoá đơn VAT không?</span></summary><p>Chưa. Embra là dự án cá nhân, chưa có pháp nhân. Trả bằng chuyển khoản VietQR.</p></details>
-      <details><summary><span class="n">06</span><span>Ai hỗ trợ khi gặp sự cố?</span></summary><p>Engineer xây dựng Embra trực tiếp support qua <a href="https://zalo.me/0329589421">Zalo</a>, <a href="https://t.me/hxuan190">Telegram</a> hoặc hello@embra.cloud. Không gửi token, mật khẩu qua kênh công khai. <a href="https://github.com/embra-labs/.github/blob/main/SUPPORT.md">Cách báo lỗi →</a></p></details>
+  <section class="rules" id="quyen">
+    <div class="wrap head">
+      <h2 class="say">Agent deploy được. <span>Duyệt, xoá, restore và tiền thì chỉ bạn.</span></h2>
+      <a class="lnk" href="https://docs.embra.cloud/huong-dan/ai-agent/">Quyền của agent, kể cả agent chạy CLI</a>
     </div>
-  </section>
-
-
-  <!-- ============ HOW TO JOIN ============ -->
-  <section class="join" id="join" aria-labelledby="h-join">
-    <div class="join-inner">
-      <div class="col-text">
-        <h2 class="h-display rv" id="h-join">Bắt đầu trên console</h2>
-        <p class="body-copy rv">Đăng nhập bằng GitHub, workspace dùng thử 14 ngày tạo ngay. Nạp tiền khi muốn giữ app. <a href="https://docs.embra.cloud/huong-dan/tai-khoan-va-goi/">Điều kiện dùng thử →</a></p>
-        <p class="rv"><a class="bracket join-go" href="https://console.embra.cloud/">[Dùng thử miễn phí bằng GitHub]</a></p>
-        <p class="join-contact rv">Muốn hỏi trước? <a href="https://zalo.me/0329589421">Zalo</a> · <a href="https://t.me/hxuan190">Telegram</a> · <a href="mailto:hello@embra.cloud">hello@embra.cloud</a> · <a href="https://docs.embra.cloud/bat-dau/bat-dau-nhanh/">Bắt đầu nhanh →</a></p>
+    <div class="inwrap">
+      <div class="cells c4">
+        <div><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M20 21a8 8 0 0 0-16 0"/></svg><h3>Production chờ bạn</h3><p>Plan production dừng ở chờ duyệt, trừ khi owner bật cho agent tự deploy.</p></div>
+        <div><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.7 9a1 1 0 0 1-.7 0C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.2-2.7a1.2 1.2 0 0 1 1.6 0C14.5 3.8 17 5 19 5a1 1 0 0 1 1 1z"/></svg><h3>Chặn ở server</h3><p>Qua MCP, agent không approve, xoá, restore, export hay đụng billing được, dù được cấp quyền gì.</p></div>
+        <div><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m15.5 7.5 2.3 2.3a1 1 0 0 0 1.4 0l2.1-2.1a1 1 0 0 0 0-1.4L19 4M21 2l-9.6 9.6"/><circle cx="7.5" cy="15.5" r="5.5"/></svg><h3>Database riêng</h3><p>Mỗi app một PostgreSQL riêng, không mở ra internet.</p></div>
+        <div><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 12h8M13 18h8M13 6h8M3 12h1M3 18h1M3 6h1M8 12h1M8 18h1M8 6h1"/></svg><h3>Embra truy cập có ghi lại</h3><p>Đội Embra truy cập phải ghi lý do, bạn thấy trong Activity.</p></div>
       </div>
+    </div>
+  </section>
+
+  <section class="cta" id="join">
+    <div class="wrap">
+      <h2 class="say">Bắt đầu trên console. <span>Đăng nhập bằng GitHub, workspace dùng thử tạo ngay.</span></h2>
+      <div class="acts">
+        <a class="btn inv xl" href="https://console.embra.cloud/">Dùng thử 14 ngày</a>
+        <a class="btn line xl" href="https://zalo.me/0329589421">Hỏi trước qua Zalo</a>
+      </div>
+      <p class="meta" id="trang-thai"><a href="/hoi-dap/">Hỏi đáp</a></p>
     </div>
   </section>
 </main>
 
-<footer class="foot dark">
-  <div class="in">
-    <div class="brand">
-      <a class="logo" href="#main" aria-label="Embra"><b aria-hidden="true"><svg viewBox="13.5 8 37 40" aria-hidden="true"><path d="M25.5 8L30.5 8L29.5 12L50.5 12L48.5 20L30.5 20L29.5 24L42.5 24L40.5 32L27.5 32L26.5 36L44.5 36L43.5 40L38.5 44L21.5 44L20.5 48L15.5 48L16.5 44L13.5 44L20.5 16L21.5 12L24.5 12Z"/></svg></b></a>
-      <p class="legal">© 2026 EMBRA · BETA TRẢ PHÍ<br>Dự án cá nhân, chưa có pháp nhân · chưa xuất hoá đơn VAT · <a href="mailto:hello@embra.cloud">hello@embra.cloud</a></p>
+<footer>
+  <div class="wrap">
+    <div>
+      <a class="brand" href="/" aria-label="Embra"><span class="logo" aria-hidden="true"><svg viewBox="13.5 8 37 40" aria-hidden="true" focusable="false"><path fill="currentColor" d="M25.5 8L30.5 8L29.5 12L50.5 12L48.5 20L30.5 20L29.5 24L42.5 24L40.5 32L27.5 32L26.5 36L44.5 36L43.5 40L38.5 44L21.5 44L20.5 48L15.5 48L16.5 44L13.5 44L20.5 16L21.5 12L24.5 12Z"/></svg></span>Embra</a>
+      <p class="legal" id="nguoi-lam">© 2026 Embra. <a href="mailto:hello@embra.cloud">hello@embra.cloud</a></p>
       <a class="unikorn" href="https://unikorn.vn/p/embra?ref=embed-embra" target="_blank" rel="noopener"><img src="https://unikorn.vn/api/widgets/badge/embra?theme=light" alt="Embra trên Unikorn.vn" width="256" height="64" loading="lazy" decoding="async"></a>
     </div>
     <nav aria-label="Chân trang">
-      <a href="https://console.embra.cloud/">[   ĐĂNG NHẬP   ]</a>
-      <a href="https://docs.embra.cloud/">[   TÀI LIỆU   ]</a>
-      <a href="https://status.embra.cloud/">[   TRẠNG THÁI   ]</a>
-      <a href="https://github.com/embra-labs/.github/blob/main/SUPPORT.md">[   HỖ TRỢ   ]</a>
-      <a href="/engineering/">[   ENGINEERING   ]</a>
-      <a href="/so-sanh/">[   SO SÁNH   ]</a>
-      <a href="llms.txt">[   LLMS.TXT   ]</a>
-      <a href="/privacy/">[   QUYỀN RIÊNG TƯ   ]</a>
-      <a href="/terms/">[   ĐIỀU KHOẢN   ]</a>
-      <a href="chinh-sach-du-lieu.html">[   DỮ LIỆU CÁ NHÂN   ]</a>
-      <a href="chinh-sach-du-lieu.html#nguon">[   NGUỒN ẢNH   ]</a>
-      <a href="/bang-gia/">[   BẢNG GIÁ   ]</a> <a href="https://zalo.me/0329589421">[   ZALO   ]</a> <a href="https://t.me/hxuan190">[   TELEGRAM   ]</a>
+      <a href="https://console.embra.cloud/">Đăng nhập</a>
+      <a href="https://docs.embra.cloud/">Tài liệu</a>
+      <a href="https://status.embra.cloud/">Trạng thái</a>
+      <a href="/bang-gia/">Bảng giá</a>
+      <a href="/so-sanh/">So sánh</a>
+      <a href="/engineering/">Engineering</a>
+      <a href="https://github.com/embra-labs/.github/blob/main/docs/changelog.md">Changelog</a>
+      <a href="https://github.com/embra-labs/.github/blob/main/SUPPORT.md">Hỗ trợ</a>
+      <a href="/hoi-dap/">Hỏi đáp</a>
+      <a href="https://zalo.me/0329589421">Zalo</a>
+      <a href="https://t.me/hxuan190">Telegram</a>
+      <a href="/terms/">Điều khoản</a>
+      <a href="/privacy/">Quyền riêng tư</a>
+      <a href="chinh-sach-du-lieu.html">Dữ liệu cá nhân</a>
+      <a href="llms.txt">llms.txt</a>
     </nav>
   </div>
 </footer>
 
 <script>
-const API = location.hostname === "embra.cloud" ? "https://api.embra.cloud" : "";
-(() => {
-  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-  /* ---------- nền tối: vết loang, vệt xước, bụi (giống ảnh nền của TheHub) ---------- */
-  (function stain() {
-    const W = 1400, H = 900, c = document.createElement("canvas"); c.width = W; c.height = H;
-    const g = c.getContext("2d");
-    g.fillStyle = "#232323"; g.fillRect(0, 0, W, H);
-    const blob = (x, y, r, a, light) => { for (const dx of [-W, 0, W]) for (const dy of [-H, 0, H]) {
-      const gr = g.createRadialGradient(x + dx, y + dy, 0, x + dx, y + dy, r), col = light ? "255,255,245" : "0,0,0";
-      gr.addColorStop(0, `rgba(${col},${a})`); gr.addColorStop(1, `rgba(${col},0)`); g.fillStyle = gr; g.fillRect(x + dx - r, y + dy - r, r * 2, r * 2); } };
-    for (let i = 0; i < 55; i++) blob(Math.random() * W, Math.random() * H, 120 + Math.random() * 320, 0.02 + Math.random() * 0.035, Math.random() > 0.6);
-    for (let i = 0; i < 70; i++) blob(Math.random() * W, Math.random() * H, 10 + Math.random() * 50, 0.012 + Math.random() * 0.02, Math.random() > 0.6);
-    for (let i = 0; i < 90; i++) { const x = Math.random() * W, y = Math.random() * H, len = 30 + Math.random() * 380, light = Math.random() > 0.35;
-      g.strokeStyle = light ? `rgba(255,255,245,${0.02 + Math.random() * 0.04})` : `rgba(0,0,0,${0.08 + Math.random() * 0.12})`; g.lineWidth = Math.random() > 0.8 ? 1.6 : 0.8;
-      g.beginPath(); g.moveTo(x, y); g.lineTo(x + (Math.random() - 0.5) * 4, y + len); g.stroke(); }
-    const img = g.getImageData(0, 0, W, H), d = img.data;
-    for (let i = 0; i < d.length; i += 4) { const n = (Math.random() - 0.5) * 18; d[i] += n; d[i + 1] += n; d[i + 2] += n; }
-    g.putImageData(img, 0, 0);
-    for (let i = 0; i < 500; i++) { const light = Math.random() > 0.4;
-      g.fillStyle = light ? `rgba(255,255,245,${0.04 + Math.random() * 0.1})` : `rgba(0,0,0,${0.15 + Math.random() * 0.2})`;
-      g.beginPath(); g.arc(Math.random() * W, Math.random() * H, Math.random() < 0.92 ? 0.6 + Math.random() * 0.8 : 1.4 + Math.random() * 1.6, 0, 7); g.fill(); }
-    document.documentElement.style.setProperty("--stain", `url(${c.toDataURL("image/jpeg", 0.86)})`);
-  })();
-
-  /* ---------- hero: luồng log nền — cuộn lên, nửa dưới được sinh mới mỗi vòng ---------- */
-  (function logStream() {
-    const box = document.querySelector(".hero .log-stream");
-    if (!box) return;
-    const rnd = (n) => Math.floor(Math.random() * n);
-    const pick = (a) => a[rnd(a.length)];
-    const hex = (n) => Array.from({ length: n }, () => rnd(256).toString(16).padStart(2, "0")).join(" ");
-    const tid = () => "t-" + rnd(0xffff).toString(16).padStart(4, "0");
-    const rel = () => "r0" + (100 + rnd(90));
-    const pad = (s, n) => (s + " ".repeat(n)).slice(0, n);
-    let t = Date.now() - 90e3;
-    const logT = [
-      [30, () => ["", "gate", `lab rehearsal m-${rnd(9999)} on clone@snap · lock ${1 + rnd(9)}ms · 0 bad rows`]],
-      [10, () => ["", "build", `${tid()} step ${1 + rnd(7)}/7 ${pick(["npm ci", "next build", "go build ./...", "prisma generate"])} ${(2 + Math.random() * 30).toFixed(1)}s`]],
-      [8,  () => ["", "pg", `checkpoint complete: wrote ${200 + rnd(3000)} buffers (${(Math.random() * 14).toFixed(1)}%)`]],
-      [8,  () => ["", "pg", `wal archived 00000001000000${hex(1).toUpperCase()}000000${hex(1).toUpperCase()}`]],
-      [7,  () => ["", "zvol", `snapshot tank/${tid()}@pre-${rel()} ${(0.01 + Math.random() * 0.05).toFixed(3)}s`]],
-      [7,  () => ["OK", "gate", `rehearsal m-${rnd(9999)} on clone: AccessExclusive ${1 + rnd(9)}ms · 0 bad rows`]],
-      [6,  () => ["OK", "deploy", `${rel()} → staging · healthcheck ${3 + rnd(4)}/${3 + rnd(4)} pass`]],
-      [6,  () => ["", "lab", `pitr restore → ${rel()} · rpo ${50 + rnd(15)}s · rto ${48 + rnd(12)}s`]],
-      [5,  () => ["WARN", "waf", `lab flood ${200 + rnd(400)} ip → ${tid()} · tenant khác p99 ${(0.5 + Math.random()).toFixed(1)}ms`]],
-      [4,  () => ["WARN", "pg", `replica lag ${(1 + Math.random() * 40).toFixed(1)} MB · throttle backfill`]],
-      [2,  () => ["ERR", "health", `svc-${hex(2).replace(" ", "")} /healthz timeout 5000ms → retry 1/3`]],
-    ];
-    const rawT = [
-      [60, () => ["", "", `0x${rnd(0xffff).toString(16).padStart(4, "0")}  ${hex(12)}`]],
-      [20, () => ["", "lsn", `${hex(1).toUpperCase()}/${rnd(0xffffff).toString(16).toUpperCase()} → replay`]],
-      [12, () => ["OK", "sync", `fsync ${(Math.random() * 3).toFixed(2)}ms · txg ${1e6 + rnd(9e5)}`]],
-      [8,  () => ["WARN", "io", `zd${rnd(64)} util ${80 + rnd(20)}% · queue ${rnd(40)}`]],
-    ];
-    const cls = { OK: "ok", WARN: "warn", ERR: "bad" };
-    /* một dòng gate lớp B, câu chữ theo thông báo thật của Embra; số liệu là ví dụ */
-    const gateB = () => {
-      t += 40 + rnd(900);
-      const ts = new Date(t + 7 * 36e5).toISOString().slice(11, 23);
-      return `<span class="gate-b">${ts}  WAIT  gate    DROP COLUMN legacy_ref → <b>lớp B</b> · chờ chủ workspace duyệt</span>`;
-    };
-    const draw = (tpl) => { let w = tpl.reduce((s, [n]) => s + n, 0) * Math.random();
-      for (const [n, f] of tpl) if ((w -= n) < 0) return f(); return tpl[0][1](); };
-    const line = (tpl) => {
-      t += 40 + rnd(900);
-      const [lv, svc, msg] = draw(tpl), ts = new Date(t + 7 * 36e5).toISOString().slice(11, 23);
-      const txt = `${ts}  ${pad(lv || "INFO", 4)}  ${pad(svc, 6)}  ${msg}`;
-      return lv ? `<span class="${cls[lv]}">${txt}</span>` : txt;
-    };
-    const rows = Math.ceil(box.clientHeight / 18) + 6;
-    const cols = [...box.querySelectorAll(".log-col")].map((col, i) => {
-      const tpl = col.classList.contains("raw") ? rawT : logT;
-      const [a, b] = col.querySelectorAll(".track > div");
-      const raw = col.classList.contains("raw");
-      const fill = () => { const at = raw ? -1 : Math.floor(rows * (.35 + Math.random() * .3));
-        return Array.from({ length: rows }, (_, k) => k === at ? gateB() : line(tpl)).join("\n") + "\n"; };
-      a.innerHTML = fill(); b.innerHTML = fill();
-      const track = col.firstElementChild;
-      track.style.setProperty("--dur", `${rows * (i ? 1.15 : 0.8)}s`);
-      /* về đầu vòng: nửa trên nhận lại đúng nội dung đang hiện, nửa dưới là log mới → không giật, không lặp */
-      track.addEventListener("animationiteration", () => { a.innerHTML = b.innerHTML; b.innerHTML = fill(); });
-      return track;
-    });
-    if (still || !cols.length) return;
-    new IntersectionObserver(([e]) => box.classList.toggle("paused", !e.isIntersecting)).observe(box);
-    document.addEventListener("visibilitychange", () => box.classList.toggle("paused", document.hidden));
-  })();
-
-  /* ---------- hero: tàn than tụ lại thành chữ ---------- */
-  (function emberIntro() {
-    const h = document.querySelector(".hero-h"), d = document.getElementById("ember-d");
-    if (still || !h || !d) return;
-    h.classList.add("ember");
-    const t0 = performance.now(), dur = 1500;
-    const step = (now) => {
-      const k = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - k, 3);
-      d.setAttribute("scale", (60 * (1 - e)).toFixed(1));
-      if (k < 1) return requestAnimationFrame(step);
-      h.classList.add("cooled"); h.classList.remove("ember");
-    };
-    (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => requestAnimationFrame(step));
-  })();
-
-  /* ---------- dải bảng mã chạy ngang ---------- */
-  const blk = `<span class="blk"><span>EMBRA</span><span>RELEASE PLAN</span><span>0201</span><span>VN-HCM 21:16</span><span>RESTORE POINT</span><span>0202</span><span>R0142</span><span>0103 / 0012</span><span></span></span>`;
-  document.getElementById("ticker").innerHTML = blk.repeat(14);
-
-  /* ---------- hiện dần khi cuộn (kiểu Wix fadeIn của TheHub) ---------- */
-  if ("IntersectionObserver" in window && !still) {
-    document.documentElement.classList.add("js");
-    const els = [...document.querySelectorAll(".rv")];
-    const io = new IntersectionObserver((es) => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { rootMargin: "0px 0px -8% 0px", threshold: 0.05 });
-    els.forEach(el => io.observe(el));
-    const sweep = () => els.forEach(el => { const r = el.getBoundingClientRect(); if (r.top < innerHeight && r.bottom > 0) el.classList.add("in"); });
-    requestAnimationFrame(() => requestAnimationFrame(sweep)); setTimeout(sweep, 1200);
-    addEventListener("scroll", () => { clearTimeout(sweep.t); sweep.t = setTimeout(sweep, 220); }, { passive: true });
-  }
-
-  /* ---------- đồng hồ giờ Việt Nam trong bảng mã ---------- */
-  const clocks = document.querySelectorAll("[data-clock]");
-  const fmt = new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Ho_Chi_Minh", hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false });
-  const tickClock = () => { const t = "HCM " + fmt.format(new Date()); clocks.forEach(c => (c.textContent = t)); };
-  tickClock(); setInterval(tickClock, 1000);
-
-
-  /* ---------- 01: tab ba chốt (Migration / AI agent / Restore) ---------- */
-  (function tabs() {
-    const bar = document.querySelector(".g-tabs"), sec = document.getElementById("quyen");
-    if (!bar || !sec) return;
-    const btns = [...bar.querySelectorAll("[role=tab]")];
-    const panels = btns.map(b => document.getElementById(b.getAttribute("aria-controls")));
-    panels.forEach((p, i) => { p.setAttribute("role", "tabpanel"); p.setAttribute("aria-labelledby", btns[i].id); });
-    const show = (i, focus) => {
-      btns.forEach((b, k) => { const on = k === i; b.setAttribute("aria-selected", on); b.tabIndex = on ? 0 : -1; panels[k].hidden = !on; });
-      if (focus) btns[i].focus();
-      /* chữ .rv trong panel vừa hiện chưa qua IntersectionObserver lần nào */
-      panels[i].querySelectorAll(".rv").forEach(el => el.classList.add("in"));
-    };
-    bar.hidden = false; sec.classList.add("tabbed"); show(0);
-    btns.forEach((b, i) => b.addEventListener("click", () => show(i)));
-    bar.addEventListener("keydown", (e) => {
-      const i = btns.indexOf(document.activeElement); if (i < 0) return;
-      const k = e.key === "ArrowRight" ? (i + 1) % 3 : e.key === "ArrowLeft" ? (i + 2) % 3 : e.key === "Home" ? 0 : e.key === "End" ? 2 : -1;
-      if (k >= 0) { e.preventDefault(); show(k, true); }
-    });
-    /* link tới #gate / #agent / #stage (vd "Xem flow sản phẩm") mở đúng tab trước khi cuộn */
-    const ids = panels.map(p => p.id);
-    const open = (hash) => { const i = ids.indexOf(hash.slice(1)); if (i >= 0) show(i); };
-    document.querySelectorAll("a[href^='#']").forEach(a => a.addEventListener("click", () => open(a.getAttribute("href"))));
-    if (location.hash) open(location.hash);
-    addEventListener("hashchange", () => open(location.hash));
-  })();
-
-  /* ---------- đo chuyển đổi: click vào console ---------- */
   document.querySelectorAll("a[href^='https://console.embra.cloud']").forEach(a => a.addEventListener("click", () => window.plausible("Console")));
-
-  /* ---------- nav: đánh dấu section đang xem ---------- */
-  const links = [...document.querySelectorAll(".nav a[href^='#']:not(.join-btn)")];
-  const nio = new IntersectionObserver((es) => es.forEach(e => { if (e.isIntersecting) links.forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#" + e.target.id)); }), { rootMargin: "-45% 0px -50% 0px" });
-  links.forEach(a => { const t = document.querySelector(a.getAttribute("href")); if (t) nio.observe(t); });
-
-  /* ---------- cửa sổ sản phẩm tự diễn: sự cố dữ liệu → khôi phục ra DB mới → owner duyệt chuyển (minh hoạ) ---------- */
-  (function story() {
-    const win = document.getElementById("window"), stage = document.getElementById("stage");
-    if (!win) return;
-    const li = Object.fromEntries([...document.querySelectorAll("#steps li")].map(el => [el.dataset.k, el]));
-    const st = document.getElementById("rel-status"), stT = st.querySelector("span");
-    const dl = [...document.querySelectorAll("#diff .ln")], cl = () => [...document.querySelectorAll("#check .ln")];
-    const bad = document.querySelector("#diff .d"), acts = document.getElementById("acts"), check = document.getElementById("check");
-    const toast = document.getElementById("toast"), tGo = document.getElementById("toast-go"), oBtn = document.getElementById("open-btn");
-    const emg = document.getElementById("em-panel"), rBtn = document.getElementById("restore-btn");
-    const emT = document.getElementById("em-t"), emD = document.getElementById("em-d"), emN = document.getElementById("em-n");
-    const rL = document.getElementById("restore-l"), rS = document.getElementById("restore-s");
-    const CHECK0 = check.innerHTML;
-    /* câu chữ theo thông báo thật của Embra (server/restore.go, worker/restore.go); giờ và số dòng là ví dụ */
-    const PT = "26/10/2026 14:16:04 UTC";
-    const STEPS = {
-      pick: { s: "fail", t: "[✕] DỮ LIỆU SAI, APP VẪN KHOẺ",
-        d: `Có thể khôi phục về bất kỳ thời điểm nào từ 19/10/2026 14:20:11 UTC đến 26/10/2026 14:19:52 UTC.<br><br>Mốc chọn: ${PT} (21:16:04 giờ VN), ngay trước khi r_0142 nhận traffic.`,
-        l: "Khôi phục thử", m: "ra database mới · app chưa đổi", n: "Code không đổi: khôi phục chỉ đổi database." },
-      run: { s: "fail", t: "[·] ĐANG KHÔI PHỤC",
-        d: "Đang khôi phục vào một database mới chạy song song để kiểm tra; database đang chạy chưa bị đụng tới. Cần owner duyệt trước khi chuyển app sang bản khôi phục.",
-        l: "Đang khôi phục…", m: "database mới · song song", n: "" },
-      wait: { s: "wait", t: "[‖] CHỜ OWNER DUYỆT",
-        d: `Đã khôi phục thử về mốc ${PT}; dữ liệu thật tới ${PT} vào một database mới chạy song song. Nếu duyệt, app chuyển sang database mới mà không ngừng: dữ liệu ghi SAU mốc này sẽ KHÔNG có trên database mới. Số dòng ước lượng (không phải số đếm thật): orders ~18204; customers ~6120;<span class="lost">Sẽ mất: mọi ghi sau 21:16:04, ví dụ 37 đơn đặt trong 3 phút sau mốc.</span>`,
-        l: "Duyệt chuyển", m: "chỉ owner · agent không có quyền duyệt", n: "Database cũ được giữ 72 giờ; trong thời gian đó hoàn tác bằng rollback cần owner duyệt (mất mọi ghi nhận từ lúc chuyển)." },
-      sw: { s: "wait", t: "[·] ĐANG CHUYỂN",
-        d: "Trong vài giây chuyển, database cũ chuyển sang chỉ-đọc nên mọi ghi từ app cũ sẽ lỗi (đọc vẫn chạy), không có ghi nào báo thành công rồi mất.",
-        l: "Đang chuyển…", m: "database cũ chỉ-đọc", n: "" },
+  (() => {
+    const stage = document.getElementById("stage"), badge = document.getElementById("st-badge"),
+          ok = document.getElementById("st-approve"), again = document.getElementById("st-again"),
+          typed = document.getElementById("st-typed"), prompt = typed.textContent,
+          steps = [...stage.querySelectorAll(".st")], calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let timers = [];
+    const later = (fn, ms) => timers.push(setTimeout(fn, calm ? 0 : ms));
+    // The pixel agent. 11x10 grid, two leg frames; it stands on the demo's top edge.
+    const bot = document.createElement("div"); bot.className = "bot"; bot.setAttribute("aria-hidden", "true");
+    bot.innerHTML = '<span class="bf"><svg viewBox="0 -6 11 16"><path d="M5 0h1v2H5zM2 2h7v1H2zM1 3h9v4H1zM2 7h7v1H2z"/>' +
+      // faces: normal, wide (startled), happy, closed (blink, asleep)
+      '<g fill="#fff"><path class="f f-n" d="M5 4h1v2H5zM8 4h1v2H8z"/><path class="f f-w" d="M4 4h2v2H4zM7 4h2v2H7z"/>' +
+      '<path class="f f-h" d="M2 5h1v1H2zM3 4h1v1H3zM4 5h1v1H4zM6 5h1v1H6zM7 4h1v1H7zM8 5h1v1H8z"/><path class="f f-c" d="M4 5h2v1H4zM7 5h2v1H7z"/></g>' +
+      // emotes above the head: "!", "...", "z", tick
+      '<path class="m m-bang" d="M9-6h1v3H9zM9-2h1v1H9z"/><path class="m m-dots" d="M6-3h1v1H6zM8-3h1v1H8zM10-3h1v1h-1z"/>' +
+      // flame, two flicker frames, breathed out of the right side
+      '<g class="fire fr1"><path fill="#dc2626" d="M10 4h3v3h-3zM13 5h2v1h-2zM13 3h1v1h-1z"/><path fill="#f59e0b" d="M10 5h2v1h-2z"/></g>' +
+      '<g class="fire fr2"><path fill="#dc2626" d="M10 4h4v3h-4zM14 4h1v1h-1zM14 6h2v1h-2z"/><path fill="#f59e0b" d="M10 5h3v1h-3z"/></g>' +
+      '<path class="m m-z" d="M6-6h5v1H6zM9-5h1v1H9zM8-4h1v1H8zM7-3h1v1H7zM6-2h5v1H6z"/><path class="m m-ok" d="M7-3h1v1H7zM8-2h1v1H8zM9-3h1v1H9zM10-4h1v1h-1z"/>' +
+      '<g class="l1"><path d="M3 8h1v1H3zM7 8h1v1H7zM3 9h2v1H3zM7 9h2v1H7z"/></g><g class="l2"><path d="M4 8h1v1H4zM6 8h1v1H6zM4 9h2v1H4zM6 9h2v1H6z"/></g></svg></span>';
+    stage.offsetParent.appendChild(bot);
+    let spot = "start", curX = 18, roamId = 0;
+    const spots = () => { const w = stage.offsetWidth; return { start: 18, wait: Math.max(70, w - 190), end: w - 62 }; };
+    // `to` is a named spot or an x offset along the demo's top edge. The agent turns to face where it is going.
+    const walk = (to, ms, cls) => { const x = Math.min(typeof to === "number" ? to : spots()[to], spots().end);
+      if (Math.abs(x - curX) > 1) bot.firstChild.style.transform = `scaleX(${x > curX ? 1 : -1})`;
+      spot = to; curX = x; bot.className = "bot" + (cls ? " " + cls : "") + (bot.classList.contains("fire") ? " fire" : "");
+      bot.style.transition = ms && !calm ? `transform ${ms}ms linear` : "none";
+      bot.style.transform = `translate(${stage.offsetLeft + x}px,${stage.offsetTop - 64}px)`; };
+    const here = () => bot.getBoundingClientRect().left - stage.getBoundingClientRect().left;
+    const halt = cls => { roamId++; curX = here(); walk(curX, 0, cls); };
+    // Pacing: pick a point in the range, walk there, look around for a moment, pick another.
+    const roam = (lo, hi) => { if (calm) return; const id = ++roamId;
+      const step = () => { if (id !== roamId) return; const sp = spots(), a = lo(sp), b = hi(sp);
+        let x = a + Math.random() * (b - a); if (Math.abs(x - curX) < 50) x = curX < (a + b) / 2 ? b : a;
+        const ms = Math.abs(x - curX) / .07; walk(x, ms, "go");
+        later(() => { if (id !== roamId) return; walk(x, 0, Math.random() < .5 ? "wait" : "");
+          later(step, 600 + Math.random() * 1500); }, ms); };
+      step(); };
+    const pace = () => roam(sp => Math.max(30, sp.wait - 260), sp => sp.end);
+    const feel = (face, emo) => { bot.dataset.face = face; bot.dataset.emo = emo || ""; };
+    feel("n");
+    // Blinks now and then, unless it is already making another face.
+    if (!calm) setInterval(() => { if (bot.dataset.face !== "n") return; bot.dataset.face = "c";
+      setTimeout(() => { if (bot.dataset.face === "c" && bot.dataset.emo !== "z") bot.dataset.face = "n"; }, 140); }, 3400);
+    const risky = steps.filter(el => /DROP COLUMN/.test(el.textContent)).sort((a, b) => a.textContent.length - b.textContent.length)[0];
+    // Leaning on the button wakes it up and makes it impatient.
+    ok.addEventListener("pointerenter", () => { if (stage.dataset.s === "wait") { halt("wait fast"); feel("w", "bang"); } });
+    ok.addEventListener("pointerleave", () => { if (stage.dataset.s === "wait") { feel("n", "dots"); bot.classList.remove("fast"); later(pace, 500); } });
+    // Tap: it jumps. Tap again right away: it breathes fire.
+    let tapAt = 0, fireT = 0;
+    bot.addEventListener("click", () => { const now = performance.now(), twice = now - tapAt < 400; tapAt = twice ? 0 : now;
+      if (twice) { const f = bot.dataset.face, e = bot.dataset.emo; bot.classList.add("fire"); feel("w"); clearTimeout(fireT);
+        fireT = setTimeout(() => { bot.classList.remove("fire"); if (bot.dataset.face === "w" && !bot.dataset.emo) feel(f === "w" ? "n" : f, e); }, 1100); }
+      else { bot.classList.remove("jump"); void bot.offsetWidth; bot.classList.add("jump"); setTimeout(() => bot.classList.remove("jump"), 600); } });
+    walk("start", 0); addEventListener("resize", () => { const roaming = bot.classList.contains("go") && typeof spot === "number"; walk(spot, 0, bot.classList.contains("wait") ? "wait" : ""); if (roaming) (stage.dataset.s === "live" ? () => roam(() => 18, sp => sp.end) : pace)(); });
+    const setBadge = (text, kind) => { badge.textContent = text; badge.className = "badge st on" + (kind ? " " + kind : ""); };
+    const run = () => {
+      timers.forEach(clearTimeout); timers = [];
+      steps.forEach(el => el.classList.remove("on"));
+      stage.dataset.s = "idle"; ok.disabled = true; ok.textContent = "Duyệt"; again.hidden = true;
+      badge.textContent = "Đang diễn tập"; badge.className = "badge st";
+      // The prompt is typed first; every later step is offset by the typing time.
+      const lead = calm ? 0 : 500 + prompt.length * 38 + 450;
+      typed.textContent = calm ? prompt : ""; stage.classList.add("typing");
+      steps[0].classList.add("on");
+      roamId++; walk("start", 0); feel("n"); later(() => walk("wait", lead + 2300, "go"), 60);
+      // Startled when the statement that drops a column shows up.
+      if (risky && !calm) { const at = lead + +risky.dataset.at - 900; later(() => feel("w", "bang"), at); later(() => { if (stage.dataset.s === "idle") feel("n"); }, at + 1000); }
+      // Left waiting too long, it dozes off.
+      later(() => { if (stage.dataset.s === "wait" && !calm) { halt(""); bot.firstChild.style.transform = ""; feel("c", "z"); } }, lead + 2400 + 9000);
+      if (!calm) [...prompt].forEach((_, i) => later(() => { typed.textContent = prompt.slice(0, i + 1); }, 500 + i * 38));
+      later(() => stage.classList.remove("typing"), lead);
+      steps.filter(el => el.dataset.at !== "done" && el !== steps[0]).forEach(el => later(() => el.classList.add("on"), lead + +el.dataset.at - 900));
+      later(() => { setBadge("Chờ duyệt", "warn"); stage.dataset.s = "wait"; ok.disabled = false; walk("wait", 0, "wait"); feel("n", "dots"); later(pace, 900); }, lead + 2400);
     };
-    const small = (k, text) => { li[k].querySelector("small").textContent = text; };
-    let timers = [], ticks = [], running = false, phase = "";
-    const at = (ms, fn) => timers.push(setTimeout(fn, ms));
-    const set = (k, s, r) => { li[k].dataset.s = s; if (r !== undefined) li[k].querySelector(".r").textContent = r; };
-    const status = (s, text) => { st.dataset.s = s; stT.textContent = text; };
-    const sec = (n) => n < 60 ? n + "s" : `${Math.floor(n / 60)}m ${String(n % 60).padStart(2, "0")}s`;
-    const count = (k, total, dur) => { const r = li[k].querySelector(".r"), t0 = performance.now();
-      const id = setInterval(() => { const p = Math.min(1, (performance.now() - t0) / dur); r.textContent = sec(Math.round(total * p)); if (p >= 1) clearInterval(id); }, 60); ticks.push(id); };
-    const clear = () => { timers.forEach(clearTimeout); ticks.forEach(clearInterval); timers = []; ticks = []; };
-    /* bảng khôi phục: mỗi pha một câu từ sản phẩm, nút làm đúng việc của pha đó */
-    const panel = (k) => {
-      phase = k; const p = STEPS[k];
-      win.classList.toggle("is-emergency", !!p); emg.hidden = !p;
-      if (!p) return;
-      emg.dataset.s = p.s; emT.textContent = p.t; emD.innerHTML = p.d; emN.textContent = p.n; emN.hidden = !p.n;
-      rL.textContent = p.l; rS.textContent = p.m; rBtn.classList.remove("press");
-      rBtn.disabled = k === "run" || k === "sw";
-    };
-    const incident = () => {
-      set("build", "ok", "38s"); set("plan", "ok", "2s"); set("promote", "ok", "12s"); set("health", "ok", "khoẻ"); set("job", "ok", "2s");
-      set("restore", "pending", "—"); small("restore", "chưa chạy"); status("fail", "DỮ LIỆU SAI");
-      check.innerHTML = CHECK0; dl.forEach(l => l.classList.remove("off")); bad.classList.add("flag"); acts.classList.remove("off");
-      toast.classList.remove("show"); tGo.classList.remove("press"); oBtn.classList.remove("press"); oBtn.hidden = false; panel("");
-    };
-    const reset = () => {
-      Object.keys(li).forEach(k => set(k, "pending", "—")); small("restore", "chưa chạy"); status("run", "ĐANG CHẠY");
-      check.innerHTML = CHECK0; dl.concat(cl()).forEach(l => l.classList.add("off"));
-      bad.classList.remove("flag"); acts.classList.add("off");
-      toast.classList.remove("show"); tGo.classList.remove("press"); oBtn.classList.remove("press"); oBtn.hidden = false; panel("");
-    };
-    /* pha khôi phục: chọn mốc → khôi phục thử ra DB mới → owner duyệt → chuyển → xong */
-    const restoreTry = (t) => {
-      at(t, () => { rBtn.classList.add("press"); });
-      at(t + 250, () => { panel("run"); set("restore", "run", "…"); small("restore", "ra database mới chạy song song"); status("run", "ĐANG KHÔI PHỤC"); });
-      at(t + 1900, () => { panel("wait"); set("restore", "wait", "chờ duyệt"); small("restore", "dữ liệu tới " + PT); status("wait", "CHỜ DUYỆT"); });
-    };
-    const approve = (t) => {
-      at(t, () => rBtn.classList.add("press"));
-      at(t + 250, () => { panel("sw"); set("restore", "run", "…"); small("restore", "database cũ chỉ-đọc · đang chuyển"); status("run", "ĐANG CHUYỂN"); });
-      at(t + 1500, () => {
-        panel(""); set("restore", "ok", "↺ 21:16:04"); small("restore", "app dùng database mới · code giữ nguyên");
-        status("live", "ĐÃ KHÔI PHỤC"); oBtn.hidden = true;
-        check.innerHTML = `<div class="ln back">[✓] Database về ${PT}; 18204 đơn trở lại trạng thái trước r_0142.</div><div class="ln bad">[✕] Mất các ghi sau mốc, ví dụ 37 đơn mới.</div><div class="ln">Database cũ được giữ 72 giờ; hoàn tác bằng rollback cần owner duyệt.</div>`;
-      });
-      if (!win.dataset.manual) at(t + 6500, play);
-    };
-    const play = () => {
-      clear(); delete win.dataset.manual; win.classList.add("anim"); reset();
-      at(400,  () => { set("build", "run", "0s"); count("build", 38, 1300); });
-      at(1800, () => { set("build", "ok", "38s"); set("plan", "run", "…"); dl.forEach(l => l.classList.remove("off")); });
-      at(2300, () => { set("plan", "ok", "2s"); set("promote", "run", "0s"); count("promote", 12, 800); });
-      at(3200, () => { set("promote", "ok", "12s"); status("live", "LIVE"); set("health", "run", "…"); });
-      at(3900, () => { set("health", "ok", "khoẻ"); cl()[0].classList.remove("off"); });
-      at(4600, () => { set("job", "run", "…"); });
-      at(5200, () => { set("job", "ok", "2s"); bad.classList.add("flag"); cl()[1].classList.remove("off"); });
-      at(6200, () => toast.classList.add("show"));
-      at(7300, () => tGo.classList.add("press"));
-      at(7550, () => { tGo.classList.remove("press"); toast.classList.remove("show"); status("fail", "DỮ LIỆU SAI"); acts.classList.remove("off"); });
-      at(8300, () => oBtn.classList.add("press"));
-      at(8550, () => panel("pick"));
-      restoreTry(10200);
-      approve(14200);
-    };
-    /* lần đầu thấy demo: bắt đầu ngay ở cảnh dữ liệu sai, không chờ build; các vòng sau chạy đủ */
-    let played = false;
-    const first = () => {
-      clear(); delete win.dataset.manual; win.classList.add("anim"); incident();
-      at(900, () => oBtn.classList.add("press"));
-      at(1150, () => panel("pick"));
-      restoreTry(2800);
-      approve(6800);
-    };
-    const stop = () => { clear(); running = false; };
-    /* người xem tự bấm: dừng vòng tự diễn, đi từng bước bằng nút (bàn phím dùng được) */
-    oBtn.addEventListener("click", () => { clear(); win.dataset.manual = "1"; incident(); panel("pick"); rBtn.focus({ preventScroll: true }); });
-    rBtn.addEventListener("click", () => {
-      if (!win.dataset.manual) { clear(); win.dataset.manual = "1"; }
-      if (phase === "pick") restoreTry(0); else if (phase === "wait") approve(0);
+    ok.addEventListener("click", () => {
+      ok.disabled = true; ok.textContent = "Đã duyệt"; stage.dataset.s = "run"; setBadge("Đang chạy"); window.plausible("Demo Approve"); halt(""); walk("end", Math.min(1650, Math.max(400, Math.abs(spots().end - curX) / .2)), "go"); feel("h");
+      later(() => { setBadge("Live", "ok"); stage.dataset.s = "live"; again.hidden = false; halt("yay"); bot.firstChild.style.transform = ""; feel("h", "ok");
+        // Job done: after the little dance it wanders the whole edge.
+        later(() => { feel("h"); roam(() => 18, sp => sp.end); }, 1900);
+        stage.querySelector('[data-at="done"]').classList.add("on"); }, 1800);
     });
-    if (still || !("IntersectionObserver" in window)) return;
-    new IntersectionObserver(([e]) => { if (e.isIntersecting && !running) { running = true; if (!win.dataset.manual) { played ? play() : first(); played = true; } } else if (!e.isIntersecting && running) stop(); }, { threshold: 0.3 }).observe(stage);
-    document.addEventListener("visibilitychange", () => { if (document.hidden) stop(); });
+    again.addEventListener("click", run);
+    // Start when the visitor has scrolled the demo into view, not on page load.
+    typed.textContent = ""; steps[0].classList.add("on"); stage.classList.add("typing");
+    if (!("IntersectionObserver" in window)) run();
+    else { const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); run(); } }, { rootMargin: "0px 0px -35% 0px" }); io.observe(stage); }
   })();
-
-})();
+  (() => {
+    const b = document.getElementById("onboard");
+    b.addEventListener("click", async () => {
+      try { await navigator.clipboard.writeText(b.querySelector(".mono").textContent); } catch { return; }
+      b.classList.add("done"); window.plausible("Copy MCP");
+      setTimeout(() => b.classList.remove("done"), 1500);
+    });
+  })();
+</script>
+<script>
+  // Construction lines, as on an architect's working drawing: ruled strokes that run far past
+  // their corners, each edge struck several times at a slightly different angle, and the demo
+  // window projected back into a wireframe box. Seeded so the strokes do not reshuffle on resize.
+  (() => {
+    const main = document.getElementById("main"), NS = "http://www.w3.org/2000/svg";
+    const rng = seed => () => { seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed);
+      t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+    // One ruled edge: `passes` strokes through roughly the same two points, each overshooting by lo..hi px.
+    const rule = (r, x1, y1, x2, y2, lo, hi, passes, ink) => {
+      const len = Math.hypot(x2 - x1, y2 - y1), ux = (x2 - x1) / len, uy = (y2 - y1) / len; let out = "";
+      for (let p = 0; p < passes; p++) {
+        const a = lo + r() * (hi - lo), b = lo + r() * (hi - lo), o1 = (r() - .5) * 2.6, o2 = (r() - .5) * 2.6;
+        const sx = x1 - ux * a - uy * o1, sy = y1 - uy * a + ux * o1, ex = x2 + ux * b - uy * o2, ey = y2 + uy * b + ux * o2;
+        out += `<path d="M${sx.toFixed(1)} ${sy.toFixed(1)}L${ex.toFixed(1)} ${ey.toFixed(1)}" stroke-width="${(.45 + r() * .5).toFixed(2)}" opacity="${(ink * (.45 + r() * .55)).toFixed(2)}"/>`;
+      }
+      return out;
+    };
+    const box = (r, x, y, w, h, lo, hi, passes, ink) =>
+      rule(r, x, y, x + w, y, lo, hi, passes, ink) + rule(r, x, y + h, x + w, y + h, lo, hi, passes, ink) +
+      rule(r, x, y, x, y + h, lo, hi, passes, ink) + rule(r, x + w, y, x + w, y + h, lo, hi, passes, ink);
+    const draw = () => {
+      main.querySelectorAll("svg.sk").forEach(el => el.remove());
+      const m = main.getBoundingClientRect(), k = innerWidth < 700 ? .3 : innerWidth < 1100 ? .6 : 1, pad = 300 * k + 12;
+      main.querySelectorAll("[data-sk]").forEach((el, n) => {
+        const b = el.getBoundingClientRect(), w = b.width, h = b.height, r = rng(71 + n * 977); let g = "";
+        if (el.dataset.sk === "cells") {
+          const xs = new Set(), ys = new Set();
+          [...el.children].forEach(c => { const cb = c.getBoundingClientRect();
+            if (cb.left - b.left > 2) xs.add(Math.round(cb.left - b.left)); if (cb.top - b.top > 2) ys.add(Math.round(cb.top - b.top)); });
+          g += box(r, 0, 0, w, h, 16 * k, 64 * k, 3, .5);
+          xs.forEach(x => g += rule(r, x, 0, x, h, 10 * k, 40 * k, 2, .42));
+          ys.forEach(y => g += rule(r, 0, y, w, y, 10 * k, 40 * k, 2, .42));
+        } else {
+          const dx = 84 * k, dy = -62 * k;                      // depth of the projected box
+          g += box(r, dx, dy, w, h, 30 * k, 170 * k, 2, .34);   // back face
+          [[0, 0], [w, 0], [0, h], [w, h]].forEach(([x, y]) =>  // edges running back from each corner
+            g += rule(r, x, y, x + dx, y + dy, 50 * k, 240 * k, 2, .4));
+          g += box(r, 0, 0, w, h, 60 * k, 280 * k, 3, .55);     // front face, struck hardest
+          g += rule(r, w * .365, 0, w * .365, h, 30 * k, 150 * k, 2, .3); // the split between the two panes
+        }
+        const svg = document.createElementNS(NS, "svg");
+        svg.setAttribute("class", "sk"); svg.setAttribute("aria-hidden", "true");
+        svg.setAttribute("viewBox", `${-pad} ${-pad} ${w + pad * 2} ${h + pad * 2}`);
+        svg.style.cssText = `left:${b.left - m.left - pad}px;top:${b.top - m.top - pad}px;width:${w + pad * 2}px;height:${h + pad * 2}px`;
+        // The demo sits on its section's bottom rule: strokes end there instead of trailing into the next block.
+        if (el.dataset.sk !== "cells") svg.style.clipPath = `inset(0 0 ${pad - 1}px 0)`;
+        svg.innerHTML = g; main.insertBefore(svg, main.firstChild);
+      });
+    };
+    let raf = 0; const queue = () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(draw); };
+    if ("ResizeObserver" in window) new ResizeObserver(queue).observe(main); else draw();
+    addEventListener("load", queue);
+  })();
 </script>
 </body>
 </html>
