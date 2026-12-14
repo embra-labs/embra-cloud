@@ -169,9 +169,14 @@
   @media print{.sk{display:none}}
 
   /* Embra's own pixel agent: runs along the demo's top edge, waits at "Chờ duyệt", moves on after approval. */
-  .bot{position:absolute;left:0;top:0;width:33px;height:48px;z-index:3;pointer-events:none;will-change:transform}
+  .bot{position:absolute;left:0;top:0;width:33px;height:48px;z-index:3;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;will-change:transform}
   .bot svg{display:block;width:100%;height:100%;shape-rendering:crispEdges;fill:var(--ink)}
-  .bot .l2,.bot .f,.bot .m{visibility:hidden}
+  .bot svg{overflow:visible}
+  .bot .l2,.bot .f,.bot .m,.bot .fire{visibility:hidden}
+  .bot.fire .fr1{visibility:visible;animation:bot-a .14s steps(1) infinite}
+  .bot.fire .fr2{animation:bot-b .14s steps(1) infinite}
+  .bot.jump svg{animation:bot-jump .55s cubic-bezier(.2,.7,.3,1)!important}
+  @keyframes bot-jump{0%,100%{transform:none}42%{transform:translateY(-28px)}}
   .bot[data-face="n"] .f-n,.bot[data-face="w"] .f-w,.bot[data-face="h"] .f-h,.bot[data-face="c"] .f-c,
   .bot[data-emo="bang"] .m-bang,.bot[data-emo="dots"] .m-dots,.bot[data-emo="z"] .m-z,.bot[data-emo="ok"] .m-ok{visibility:visible}
   .bot[data-emo="dots"] .m-dots{animation:bot-pulse 1.2s steps(2) infinite}
@@ -589,12 +594,15 @@
       '<path class="f f-h" d="M2 5h1v1H2zM3 4h1v1H3zM4 5h1v1H4zM6 5h1v1H6zM7 4h1v1H7zM8 5h1v1H8z"/><path class="f f-c" d="M4 5h2v1H4zM7 5h2v1H7z"/></g>' +
       // emotes above the head: "!", "...", "z", tick
       '<path class="m m-bang" d="M9-6h1v3H9zM9-2h1v1H9z"/><path class="m m-dots" d="M6-3h1v1H6zM8-3h1v1H8zM10-3h1v1h-1z"/>' +
+      // flame, two flicker frames, breathed out of the right side
+      '<g class="fire fr1"><path fill="#dc2626" d="M10 4h3v3h-3zM13 5h2v1h-2zM13 3h1v1h-1z"/><path fill="#f59e0b" d="M10 5h2v1h-2z"/></g>' +
+      '<g class="fire fr2"><path fill="#dc2626" d="M10 4h4v3h-4zM14 4h1v1h-1zM14 6h2v1h-2z"/><path fill="#f59e0b" d="M10 5h3v1h-3z"/></g>' +
       '<path class="m m-z" d="M6-6h5v1H6zM9-5h1v1H9zM8-4h1v1H8zM7-3h1v1H7zM6-2h5v1H6z"/><path class="m m-ok" d="M7-3h1v1H7zM8-2h1v1H8zM9-3h1v1H9zM10-4h1v1h-1z"/>' +
       '<g class="l1"><path d="M3 8h1v1H3zM7 8h1v1H7zM3 9h2v1H3zM7 9h2v1H7z"/></g><g class="l2"><path d="M4 8h1v1H4zM6 8h1v1H6zM4 9h2v1H4zM6 9h2v1H6z"/></g></svg>';
     stage.offsetParent.appendChild(bot);
     let spot = "start";
     const spots = () => { const w = stage.offsetWidth; return { start: 18, wait: Math.max(70, w - 190), end: w - 51 }; };
-    const walk = (to, ms, cls) => { spot = to; bot.className = "bot" + (cls ? " " + cls : "");
+    const walk = (to, ms, cls) => { spot = to; bot.className = "bot" + (cls ? " " + cls : "") + (bot.classList.contains("fire") ? " fire" : "");
       bot.style.transition = ms && !calm ? `transform ${ms}ms linear` : "none";
       bot.style.transform = `translate(${stage.offsetLeft + spots()[to]}px,${stage.offsetTop - 48}px)`; };
     const feel = (face, emo) => { bot.dataset.face = face; bot.dataset.emo = emo || ""; };
@@ -606,6 +614,12 @@
     // Leaning on the button wakes it up and makes it impatient.
     ok.addEventListener("pointerenter", () => { if (stage.dataset.s === "wait") { feel("w", "bang"); bot.classList.add("wait", "fast"); } });
     ok.addEventListener("pointerleave", () => { if (stage.dataset.s === "wait") { feel("n", "dots"); bot.classList.remove("fast"); } });
+    // Tap: it jumps. Tap again right away: it breathes fire.
+    let tapAt = 0, fireT = 0;
+    bot.addEventListener("click", () => { const now = performance.now(), twice = now - tapAt < 400; tapAt = twice ? 0 : now;
+      if (twice) { const f = bot.dataset.face, e = bot.dataset.emo; bot.classList.add("fire"); feel("w"); clearTimeout(fireT);
+        fireT = setTimeout(() => { bot.classList.remove("fire"); if (bot.dataset.face === "w" && !bot.dataset.emo) feel(f === "w" ? "n" : f, e); }, 1100); }
+      else { bot.classList.remove("jump"); void bot.offsetWidth; bot.classList.add("jump"); setTimeout(() => bot.classList.remove("jump"), 600); } });
     walk("start", 0); addEventListener("resize", () => walk(spot, 0, bot.classList.contains("wait") ? "wait" : ""));
     const setBadge = (text, kind) => { badge.textContent = text; badge.className = "badge st on" + (kind ? " " + kind : ""); };
     const run = () => {
