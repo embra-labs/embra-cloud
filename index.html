@@ -67,7 +67,7 @@
 
   /* khung trang: hai nét dọc chạy suốt, mỗi khối là một hàng */
   .wrap{max-width:var(--w);margin:0 auto;padding:0 var(--pad)}
-  main{position:relative}
+  main{position:relative;overflow-x:clip}
   @media (max-width:1263px){main::before{display:none}}
   main::before{content:"";position:absolute;top:0;bottom:0;left:50%;width:min(var(--w),100%);transform:translateX(-50%);border-left:1px solid var(--line);border-right:1px solid var(--line);pointer-events:none}
   section{position:relative;border-top:1px solid var(--line)}
@@ -157,6 +157,11 @@
   .js .stage .st{opacity:0;transform:translateY(4px);transition:opacity .35s ease,transform .35s ease}
   .js .stage .st.on{opacity:1;transform:none}
   @media (prefers-reduced-motion:reduce){.stage[data-s="wait"] #st-approve,.stage.typing .caret{animation:none}}
+
+  /* nét dựng vẽ tay: kẻ lố qua góc, đi lại hai ba lần. Chỉ ở khung demo và thang điểm. */
+  .sk{position:absolute;pointer-events:none;z-index:2;overflow:visible}
+  .sk path{fill:none;stroke:var(--ink);stroke-linecap:round}
+  @media print{.sk{display:none}}
 
   /* ô kẻ chung viền */
   .cells{display:grid;border-top:1px solid var(--line)}
@@ -350,7 +355,7 @@
         </ul>
       </div>
 
-      <div class="stage" id="stage" data-s="idle" role="group" aria-label="Minh hoạ: agent tạo plan production, người duyệt">
+      <div class="stage" id="stage" data-sk data-s="idle" role="group" aria-label="Minh hoạ: agent tạo plan production, người duyệt">
         <div class="ag">
           <div class="sh"><span class="mono">claude code</span><span class="mono dim">shop-vn</span></div>
           <div class="ab">
@@ -403,7 +408,7 @@
       <a class="lnk" href="https://docs.embra.cloud/huong-dan/migration-an-toan/">Cách Embra chấm migration</a>
     </div>
     <div class="inwrap">
-      <ol class="cells c6 scale">
+      <ol class="cells c6 scale" data-sk="cells">
         <li class="g-a"><b>A</b><h3>An toàn</h3></li>
         <li class="g-w"><b>C</b><h3>Khoá bảng lâu</h3></li>
         <li class="g-w"><b>D</b><h3>Không chạy trong transaction</h3></li>
@@ -579,6 +584,51 @@
       b.classList.add("done"); window.plausible("Copy MCP");
       setTimeout(() => b.classList.remove("done"), 1500);
     });
+  })();
+</script>
+<script>
+  // Hand-drawn construction lines: every edge is pencilled two or three times, slightly off,
+  // and overshoots its corners. Seeded so the strokes do not reshuffle on resize.
+  (() => {
+    const main = document.getElementById("main"), NS = "http://www.w3.org/2000/svg";
+    const rng = seed => () => { seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed);
+      t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+    const pencil = (r, x1, y1, x2, y2, over) => {
+      const len = Math.hypot(x2 - x1, y2 - y1), ux = (x2 - x1) / len, uy = (y2 - y1) / len, out = [];
+      const passes = 2 + (r() > .45 ? 1 : 0);
+      for (let p = 0; p < passes; p++) {
+        const a = over * (.25 + r() * .75), b = over * (.25 + r() * .75), off = (r() - .5) * 3.2, tilt = (r() - .5) * 4;
+        const sx = x1 - ux * a, sy = y1 - uy * a, L = len + a + b, n = Math.max(3, Math.round(L / 150)), pts = [];
+        for (let i = 0; i <= n; i++) { const t = i / n, w = off + tilt * (t - .5) + (r() - .5) * 1.5;
+          pts.push([sx + ux * L * t - uy * w, sy + uy * L * t + ux * w]); }
+        let d = `M${pts[0][0].toFixed(1)} ${pts[0][1].toFixed(1)}`;
+        for (let i = 1; i < n; i++) d += ` Q${pts[i][0].toFixed(1)} ${pts[i][1].toFixed(1)} ${((pts[i][0] + pts[i + 1][0]) / 2).toFixed(1)} ${((pts[i][1] + pts[i + 1][1]) / 2).toFixed(1)}`;
+        d += ` L${pts[n][0].toFixed(1)} ${pts[n][1].toFixed(1)}`;
+        out.push(`<path d="${d}" stroke-width="${(.6 + r() * .6).toFixed(2)}" opacity="${(.22 + r() * .34).toFixed(2)}"/>`);
+      }
+      return out.join("");
+    };
+    const draw = () => {
+      main.querySelectorAll("svg.sk").forEach(el => el.remove());
+      const m = main.getBoundingClientRect(), over = innerWidth < 700 ? 9 : 30, pad = over * 1.5 + 6;
+      main.querySelectorAll("[data-sk]").forEach((el, k) => {
+        const b = el.getBoundingClientRect(), w = b.width, h = b.height, r = rng(71 + k * 977);
+        const xs = new Set(), ys = new Set();
+        if (el.dataset.sk === "cells") [...el.children].forEach(c => { const cb = c.getBoundingClientRect();
+          if (cb.left - b.left > 2) xs.add(Math.round(cb.left - b.left)); if (cb.top - b.top > 2) ys.add(Math.round(cb.top - b.top)); });
+        let g = pencil(r, 0, 0, w, 0, over) + pencil(r, 0, h, w, h, over) + pencil(r, 0, 0, 0, h, over) + pencil(r, w, 0, w, h, over);
+        xs.forEach(x => g += pencil(r, x, 0, x, h, over * .6));
+        ys.forEach(y => g += pencil(r, 0, y, w, y, over * .6));
+        const svg = document.createElementNS(NS, "svg");
+        svg.setAttribute("class", "sk"); svg.setAttribute("aria-hidden", "true");
+        svg.setAttribute("viewBox", `${-pad} ${-pad} ${w + pad * 2} ${h + pad * 2}`);
+        svg.style.cssText = `left:${b.left - m.left - pad}px;top:${b.top - m.top - pad}px;width:${w + pad * 2}px;height:${h + pad * 2}px`;
+        svg.innerHTML = g; main.appendChild(svg);
+      });
+    };
+    let raf = 0; const queue = () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(draw); };
+    if ("ResizeObserver" in window) new ResizeObserver(queue).observe(main); else draw();
+    addEventListener("load", queue);
   })();
 </script>
 </body>
