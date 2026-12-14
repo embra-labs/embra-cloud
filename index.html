@@ -621,9 +621,9 @@
           const xs = new Set(), ys = new Set();
           [...el.children].forEach(c => { const cb = c.getBoundingClientRect();
             if (cb.left - b.left > 2) xs.add(Math.round(cb.left - b.left)); if (cb.top - b.top > 2) ys.add(Math.round(cb.top - b.top)); });
-          g += box(r, 0, 0, w, h, 40 * k, 190 * k, 3, .5);
-          xs.forEach(x => g += rule(r, x, 0, x, h, 24 * k, 120 * k, 2, .42));
-          ys.forEach(y => g += rule(r, 0, y, w, y, 24 * k, 120 * k, 2, .42));
+          g += box(r, 0, 0, w, h, 16 * k, 64 * k, 3, .5);
+          xs.forEach(x => g += rule(r, x, 0, x, h, 10 * k, 40 * k, 2, .42));
+          ys.forEach(y => g += rule(r, 0, y, w, y, 10 * k, 40 * k, 2, .42));
         } else {
           const dx = 84 * k, dy = -62 * k;                      // depth of the projected box
           g += box(r, dx, dy, w, h, 30 * k, 170 * k, 2, .34);   // back face
@@ -636,6 +636,8 @@
         svg.setAttribute("class", "sk"); svg.setAttribute("aria-hidden", "true");
         svg.setAttribute("viewBox", `${-pad} ${-pad} ${w + pad * 2} ${h + pad * 2}`);
         svg.style.cssText = `left:${b.left - m.left - pad}px;top:${b.top - m.top - pad}px;width:${w + pad * 2}px;height:${h + pad * 2}px`;
+        // The demo sits on its section's bottom rule: strokes end there instead of trailing into the next block.
+        if (el.dataset.sk !== "cells") svg.style.clipPath = `inset(0 0 ${pad - 1}px 0)`;
         svg.innerHTML = g; main.insertBefore(svg, main.firstChild);
       });
     };
