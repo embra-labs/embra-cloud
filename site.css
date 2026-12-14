@@ -26,7 +26,7 @@ hr{border-top-color:var(--line)}
 img{border-color:var(--line)}
 th{background:var(--surface-sunk);color:var(--ink)}
 th,td{border-bottom-color:var(--line)}
-p:has(>em){color:var(--ink-3)}
+h1+p:has(>em),.byline{color:var(--ink-3)}
 .meta,.toc,.toc li{font-family:var(--font-sans);color:var(--ink-3)}
 .note{border-left-color:var(--line-strong)}
 
@@ -75,7 +75,7 @@ p:has(>em){color:var(--ink-3)}
 .sb .sx{position:relative}
 @media (max-width:900px){.sb>.sx>nav{display:none}.sb .sx{gap:8px}.sb-acts{margin-left:auto}.sf .sx{grid-template-columns:minmax(0,1fr);gap:32px}}
 @media (max-width:560px){.sx{padding:0 16px}.sb .sb-btn:not(.pri){display:none}.sf nav{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.skip{background:var(--ink);color:#fff}
+.skip,.skip:focus{background:var(--ink);color:#fff}
 @media (min-width:1100px){nav.toc{top:80px;max-height:calc(100vh - 104px)}}
 @media print{.sb,.sf{display:none!important}}
 
@@ -153,3 +153,8 @@ h3{font-weight:600;letter-spacing:-.01em}
 .pg-price .plan.hi{background:var(--surface-sunk)}
 .pg-price .receipt,.notice,.key-points,.cta-box,.context-cta{border-radius:0}
 @media (max-width:760px){.pg-price .plan,.pg-price .plan.hi{border-right:0;border-bottom:1px solid var(--line)}.pg-price .plan:last-child{border-bottom:0}}
+.pg-price .wrap{max-width:1200px;padding-left:32px;padding-right:32px}
+@media (max-width:960px){.pg-price .wrap{padding-left:24px;padding-right:24px}}
+@media (max-width:600px){.pg-price .wrap{padding-left:16px;padding-right:16px}}
+@media (max-width:1263px){body::before{display:none}}
+.toc,details.toc{border-color:var(--line)}

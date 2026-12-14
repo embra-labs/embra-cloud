@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Embra là hosting app và PostgreSQL cho developer và team nhỏ tại Việt Nam: deploy từ GitHub, database riêng có review migration, backup và restore theo thời điểm. Tính theo usage từ 88.000đ/tháng.">
 <meta name="theme-color" content="#ffffff">
-<title>Embra Cloud · Hosting Node.js và PostgreSQL tại Việt Nam</title>
+<title>Embra · Hosting app và PostgreSQL cho code do AI agent viết</title>
 <link rel="canonical" href="https://embra.cloud/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Embra">
@@ -68,6 +68,7 @@
   /* khung trang: hai nét dọc chạy suốt, mỗi khối là một hàng */
   .wrap{max-width:var(--w);margin:0 auto;padding:0 var(--pad)}
   main{position:relative}
+  @media (max-width:1263px){main::before{display:none}}
   main::before{content:"";position:absolute;top:0;bottom:0;left:50%;width:min(var(--w),100%);transform:translateX(-50%);border-left:1px solid var(--line);border-right:1px solid var(--line);pointer-events:none}
   section{position:relative;border-top:1px solid var(--line)}
   .pad{padding:112px 0}
@@ -152,6 +153,7 @@
   .caret{display:none;width:7px;height:15px;margin-left:2px;vertical-align:-2px;background:#ededed}
   .stage.typing .caret{display:inline-block;animation:blink 1s steps(1) infinite}
   @keyframes blink{50%{opacity:0}}
+  html:not(.js) .stage [data-at="done"],html:not(.js) #st-approve{display:none}
   .js .stage .st{opacity:0;transform:translateY(4px);transition:opacity .35s ease,transform .35s ease}
   .js .stage .st.on{opacity:1;transform:none}
   @media (prefers-reduced-motion:reduce){.stage[data-s="wait"] #st-approve,.stage.typing .caret{animation:none}}
@@ -181,7 +183,7 @@
 
   /* thang điểm: chỗ nổi duy nhất */
   .grades .head{padding-bottom:72px}
-  .scale>li{padding:28px 24px 32px}
+  .scale>li{padding:28px var(--pad) 32px}
   .scale b{display:block;font-size:clamp(72px,10.5vw,148px);line-height:.9;font-weight:500;letter-spacing:-.06em}
   .scale h3{margin-top:28px}
   .scale .g-a b{color:var(--ok)}
@@ -251,8 +253,9 @@
     .hero .facts{grid-auto-flow:column;justify-content:start;gap:20px;font-size:13px;color:var(--ink-3)}
     .stage{grid-template-columns:minmax(0,1fr);margin-top:56px}
     .ab{min-height:0}
-    .cs li .why{display:none}
-    .cs li{grid-template-columns:26px minmax(0,1fr)}
+    .cs li{grid-template-columns:26px minmax(0,1fr);padding-top:12px;padding-bottom:12px;row-gap:2px}
+    .cs li .mono{white-space:normal;overflow-wrap:anywhere}
+    .cs li .why{grid-column:2;white-space:normal}
     .c6{grid-template-columns:repeat(3,minmax(0,1fr))}
     .c6>*:nth-child(3n){border-right:0}
     .c6>*:nth-child(n+4){border-top:1px solid var(--line)}
@@ -354,7 +357,7 @@
             <p class="mono st" data-at="0"><span class="dim">&gt;</span> <span id="st-typed">deploy nhánh feat/orders-note lên production</span><span class="caret" aria-hidden="true"></span></p>
             <p class="mono dim st" data-at="900">embra_plan(environment: "shop-vn/production")</p>
             <p class="mono warnt st" data-at="3300">state: awaiting_approval</p>
-            <p class="tell st" data-at="3900">Plan đã diễn tập xong, lớp nặng nhất B. Cần chủ workspace duyệt trên console.</p>
+            <p class="tell st" data-at="3900">Plan đã diễn tập xong, lớp nặng nhất B. Cần Owner hoặc Admin duyệt trên console.</p>
             <p class="tell st" data-at="done">Production đang chạy bản mới.</p>
           </div>
         </div>
@@ -402,9 +405,9 @@
     <div class="inwrap">
       <ol class="cells c6 scale">
         <li class="g-a"><b>A</b><h3>An toàn</h3></li>
-        <li class="g-w"><b>B</b><h3>Đổi hoặc xoá data</h3></li>
         <li class="g-w"><b>C</b><h3>Khoá bảng lâu</h3></li>
         <li class="g-w"><b>D</b><h3>Không chạy trong transaction</h3></li>
+        <li class="g-w"><b>B</b><h3>Đổi hoặc xoá data</h3></li>
         <li class="g-x"><b>E</b><h3>Không đọc được</h3><span class="no">Embra không chạy</span></li>
         <li class="g-x"><b>F</b><h3>Bị cấm</h3><span class="no">Embra không chạy</span></li>
       </ol>
@@ -567,7 +570,7 @@
     // Start when the visitor has scrolled the demo into view, not on page load.
     typed.textContent = ""; steps[0].classList.add("on"); stage.classList.add("typing");
     if (!("IntersectionObserver" in window)) run();
-    else { const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); run(); } }, { threshold: .45 }); io.observe(stage); }
+    else { const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); run(); } }, { rootMargin: "0px 0px -35% 0px" }); io.observe(stage); }
   })();
   (() => {
     const b = document.getElementById("onboard");
