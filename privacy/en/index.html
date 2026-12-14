@@ -33,12 +33,12 @@
       <button type="button" class="print" onclick="window.print()">Print / Save as PDF</button>
     </div>
     <dl class="meta">
-      <div><dt>Version</dt><dd>2026-12-09</dd></div>
-      <div><dt>Effective</dt><dd>From the publication date of this version (2026-12-09)</dd></div>
+      <div><dt>Version</dt><dd>2026-12-14</dd></div>
+      <div><dt>Effective</dt><dd>From the publication date of this version (2026-12-14)</dd></div>
       <div><dt>Applies to</dt><dd>The Embra service: console, CLI, API, MCP and apps running on Embra</dd></div>
       <div><dt>Legal framework</dt><dd>Vietnam Personal Data Protection Law 91/2025/QH15; Decree 356/2025/ND-CP (as amended by Decree 392/2026/ND-CP); Consumer Protection Law 19/2023/QH15</dd></div>
       <div><dt>Language</dt><dd>English translation. The <a href="/privacy/" hreflang="vi">Vietnamese version</a> is the original and prevails if the two differ.</dd></div>
-      <div><dt>Previous version</dt><dd>2026-10-27 (see <a href="#lich-su">version history</a>)</dd></div>
+      <div><dt>Previous version</dt><dd>2026-12-09 (see <a href="#lich-su">version history</a>)</dd></div>
     </dl>
 
     <aside class="summary" aria-labelledby="tom-tat-h">
@@ -376,7 +376,8 @@
     <h3 id="xoa-workspace">When an owner deletes a workspace</h3>
     <p>All of the workspace's tokens and sessions are revoked immediately and every environment is deleted as above, including the backup copies at Cloudfly (within 7 days at most). What is kept: members' accounts, the workspace name, the member list, invitations (invited emails), the GitHub App connection (GitHub account name), activity history, the operation journal, build records and billing records (kept for the period required by accounting and tax law). To delete more, send a request as described in <a href="#thuc-hien">section 13</a>.</p>
     <h3 id="xoa-trial">When a trial expires</h3>
-    <p>The trial lasts 7 days. About 3 days before it ends, the workspace's activity history shows a warning and Embra emails the owner; about 24 hours before, Embra sends another email. When it expires you can no longer sign in or export, and the system <strong>automatically deletes the whole workspace and all its environments</strong> as above, usually within 10 minutes, then emails the owner. Deleting the backup copy at Cloudfly may finish after that email, within 7 days at most as above. Export anything you want to keep before the trial expires.</p>
+    <p>The trial lasts 14 days for new accounts (7 days for workspaces created before 08/12/2026). If you topped up at least once during the trial, the workspace keeps running after it ends and is billed by usage; apps and data are kept.</p>
+    <p>If you never topped up, the workspace is suspended when the trial ends, after Embra gives at least 7 days' notice by email. While suspended, apps are stopped and taken off the Internet; databases and backups keep running; <strong>data is kept for 30 days</strong>. During this time you can only top up, export data or delete the workspace. If you top up within those 30 days the apps run again; if 30 days pass without a top-up, <strong>the workspace and all its data are deleted</strong> as above. Deleting the backup copy at Cloudfly may finish after that, within 7 days at most as above. Export anything you want to keep before the 30 days end.</p>
     <p>Exceptions: the workspace is not deleted automatically if you have transferred money (even an underpayment) for a plan that has not been activated yet, or if the workspace has a suspended environment.</p>
     <h3 id="xoa-tam-ngung">When suspended for abuse</h3>
     <p>Apps are taken off the Internet and stopped, and the workspace becomes read-only, but data and backups are preserved. Embra does not automatically delete data of a suspended workspace.</p>
@@ -469,6 +470,7 @@
     <p>When the content changes, Embra updates the "Version" line at the top of the page, adds an entry to the history below and updates this translation. Changes that are less favourable to you (collecting more data, adding recipients, keeping data longer, using it for a new purpose) are announced by email to workspace owners before they take effect.</p>
     <h3 id="lich-su">Version history</h3>
     <ol class="history">
+      <li><span class="v">2026-12-14</span>Corrected "When a trial expires" to match Terms section 3: 14-day trial; if never topped up, the workspace is suspended and data kept 30 days before deletion, instead of automatic deletion within 10 minutes.</li>
       <li><span class="v">2026-12-09</span>Added Console usage statistics: screen views and a fixed set of actions, paths stripped of IDs, sent through Embra's server to self-hosted Plausible, no cookies, no stored IPs. Removed the waitlist API from the recipients table (discontinued).</li>
       <li><span class="v">2026-11-16</span>App database backup copies at Cloudfly (paid plans) are locked for 3 to 4 days, extended continuously, since 2026-11-15: while locked nobody can delete or change them, Embra included, and they cannot be deleted early on request. Removed the "separate area" for expired or replaced files (no longer used); deletion limits unchanged: within 7 days at most, including when an environment is deleted. Section 6, section 11 and the retention table updated to match.</li>
       <li><span class="v">2026-11-13</span>Added control database backups: hourly, encrypted on the server, copied to Cloudfly in Hanoi (Cloudfly cannot decrypt them), each copy locked for 7 days and deleted automatically no later than 10 days after it was made. Cloudfly now also receives these encrypted copies. Section 6, the recipients table, the retention table and the account deletion paragraph updated to match.</li>

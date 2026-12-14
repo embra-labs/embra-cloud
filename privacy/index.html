@@ -34,12 +34,12 @@
       <button type="button" class="print" onclick="window.print()">In / Lưu PDF</button>
     </div>
     <dl class="meta">
-      <div><dt>Phiên bản</dt><dd>2026-12-09</dd></div>
-      <div><dt>Hiệu lực</dt><dd>Từ ngày công bố phiên bản này (2026-12-09)</dd></div>
+      <div><dt>Phiên bản</dt><dd>2026-12-14</dd></div>
+      <div><dt>Hiệu lực</dt><dd>Từ ngày công bố phiên bản này (2026-12-14)</dd></div>
       <div><dt>Áp dụng cho</dt><dd>Dịch vụ Embra: console, CLI, API, MCP và app chạy trên Embra</dd></div>
       <div><dt>Căn cứ pháp lý</dt><dd>Luật Bảo vệ dữ liệu cá nhân 91/2025/QH15; Nghị định 356/2025/NĐ-CP (sửa đổi bởi Nghị định 392/2026/NĐ-CP); Luật Bảo vệ quyền lợi người tiêu dùng 19/2023/QH15</dd></div>
       <div><dt>Ngôn ngữ</dt><dd>Tiếng Việt (bản gốc). <a href="/privacy/en/" hreflang="en">Bản tiếng Anh</a> là bản dịch.</dd></div>
-      <div><dt>Bản trước</dt><dd>2026-10-27 (xem <a href="#lich-su">lịch sử phiên bản</a>)</dd></div>
+      <div><dt>Bản trước</dt><dd>2026-12-09 (xem <a href="#lich-su">lịch sử phiên bản</a>)</dd></div>
     </dl>
 
     <aside class="summary" aria-labelledby="tom-tat-h">
@@ -377,7 +377,8 @@
     <h3 id="xoa-workspace">Khi owner xoá workspace</h3>
     <p>Mọi token và phiên đăng nhập của workspace bị thu hồi ngay, và mọi environment bị xoá như trên, kể cả bản sao lưu ở Cloudfly (chậm nhất 7 ngày). Những gì vẫn được giữ: tài khoản của các thành viên, tên workspace, danh sách thành viên, lời mời (email được mời), kết nối GitHub App (tên tài khoản GitHub), lịch sử hoạt động, nhật ký thao tác, bản ghi build và hồ sơ thanh toán (giữ theo thời hạn pháp luật kế toán và thuế yêu cầu). Muốn xoá thêm, gửi yêu cầu theo <a href="#thuc-hien">mục 13</a>.</p>
     <h3 id="xoa-trial">Khi hết hạn dùng thử</h3>
-    <p>Gói dùng thử kéo dài 7 ngày. Khoảng 3 ngày trước khi hết hạn, lịch sử hoạt động của workspace hiện cảnh báo và Embra gửi email cho owner; khoảng 24 giờ trước, Embra gửi thêm một email. Khi hết hạn, bạn không đăng nhập hay export được nữa, và hệ thống <strong>tự xoá cả workspace cùng toàn bộ environment</strong> như trên, thường trong vòng 10 phút, rồi gửi email báo cho owner. Việc xoá bản sao lưu ở Cloudfly có thể xong sau email này, chậm nhất 7 ngày như trên. Hãy export dữ liệu cần giữ trước khi hết hạn.</p>
+    <p>Gói dùng thử kéo dài 14 ngày với tài khoản mới (7 ngày với workspace tạo trước 08/12/2026). Nếu bạn đã nạp tiền ít nhất một lần trong lúc dùng thử, hết dùng thử workspace chạy tiếp và được tính theo usage; app và dữ liệu giữ nguyên.</p>
+    <p>Nếu bạn chưa từng nạp tiền, hết dùng thử workspace bị tạm dừng sau khi Embra báo trước ít nhất 7 ngày bằng email. Khi tạm dừng, app dừng và bị gỡ khỏi Internet; database và backup vẫn chạy; <strong>dữ liệu được giữ 30 ngày</strong>. Trong thời gian này bạn chỉ nạp tiền, export dữ liệu hoặc xoá workspace được. Nạp tiền trong 30 ngày đó thì app chạy lại; hết 30 ngày mà chưa nạp tiền thì <strong>workspace và toàn bộ dữ liệu bị xoá</strong> như trên. Việc xoá bản sao lưu ở Cloudfly có thể xong sau đó, chậm nhất 7 ngày như trên. Hãy export dữ liệu cần giữ trước khi hết 30 ngày.</p>
     <p>Ngoại lệ: workspace không bị tự xoá nếu bạn đã chuyển tiền (kể cả chuyển thiếu) cho một gói chưa được kích hoạt, hoặc nếu workspace có environment đang bị tạm ngưng.</p>
     <h3 id="xoa-tam-ngung">Khi bị tạm ngưng vì lạm dụng</h3>
     <p>App bị gỡ khỏi Internet và dừng chạy, workspace chỉ đọc được, nhưng dữ liệu và bản sao lưu được giữ nguyên. Embra không tự xoá dữ liệu của workspace bị tạm ngưng.</p>
@@ -471,6 +472,7 @@
     <p>Khi đổi nội dung, Embra cập nhật dòng "Phiên bản" ở đầu trang, thêm một dòng vào lịch sử dưới đây và sửa bản tiếng Anh cho khớp. Thay đổi bất lợi cho bạn (thu thêm dữ liệu, thêm bên nhận, giữ lâu hơn, dùng cho mục đích mới) được báo qua email cho owner các workspace trước khi áp dụng.</p>
     <h3 id="lich-su">Lịch sử phiên bản</h3>
     <ol class="history">
+      <li><span class="v">2026-12-14</span>Sửa mục "Khi hết hạn dùng thử" cho khớp Điều khoản mục 3: dùng thử 14 ngày; chưa nạp tiền thì tạm dừng và giữ dữ liệu 30 ngày rồi mới xoá, thay vì tự xoá trong 10 phút.</li>
       <li><span class="v">2026-12-09</span>Thêm mục Thống kê sử dụng console: lượt xem màn và một số thao tác, đường dẫn đã che mã, gửi qua máy chủ Embra tới Plausible tự chạy, không cookie, không lưu IP. Bỏ API waitlist khỏi bảng bên nhận (đã ngừng).</li>
       <li><span class="v">2026-11-16</span>Bản sao lưu database của app ở Cloudfly (gói trả phí) được khoá 3 tới 4 ngày, gia hạn liên tục, từ 2026-11-15: trong thời gian khoá không ai xoá hay sửa được, kể cả Embra, và không xoá sớm được theo yêu cầu. Bỏ "vùng riêng" cho file hết hạn hoặc bị thay thế (không còn dùng); thời hạn xoá không đổi: chậm nhất 7 ngày, cả khi xoá environment. Sửa mục 6, mục 11 và bảng thời hạn lưu cho khớp.</li>
       <li><span class="v">2026-11-13</span>Thêm sao lưu database điều khiển: mỗi giờ, mã hoá trên máy chủ, chép sang Cloudfly tại Hà Nội (Cloudfly không giải mã được), mỗi bản khoá 7 ngày và tự xoá chậm nhất 10 ngày sau khi tạo. Cloudfly nhận thêm bản sao đã mã hoá này. Sửa mục 6, bảng bên nhận dữ liệu, bảng thời hạn lưu và đoạn xoá tài khoản cho khớp.</li>
