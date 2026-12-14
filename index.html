@@ -347,7 +347,7 @@
       <h1>Hosting app và PostgreSQL <br>cho code do AI agent viết</h1>
       <div class="row">
         <div>
-          <p class="sub">Agent build và deploy qua MCP. Production mặc định chờ bạn duyệt.</p>
+          <p class="sub">AI agent tự build và deploy. Mặc định, production chỉ đổi khi bạn bấm duyệt.</p>
           <div class="acts">
             <a class="btn pri xl" href="https://console.embra.cloud/">Dùng thử 14 ngày</a>
             <a class="btn xl" href="https://docs.embra.cloud/">Đọc tài liệu</a>
@@ -367,7 +367,7 @@
             <p class="mono st" data-at="0"><span class="dim">&gt;</span> <span id="st-typed">deploy nhánh feat/orders-note lên production</span><span class="caret" aria-hidden="true"></span></p>
             <p class="mono dim st" data-at="900">embra_plan(environment: "shop-vn/production")</p>
             <p class="mono warnt st" data-at="3300">state: awaiting_approval</p>
-            <p class="tell st" data-at="3900">Plan đã diễn tập xong, lớp nặng nhất B. Cần Owner hoặc Admin duyệt trên console.</p>
+            <p class="tell st" data-at="3900">Đã chạy thử trên bản sao database. Có một câu xoá cột. Cần Owner hoặc Admin duyệt trên console.</p>
             <p class="tell st" data-at="done">Production đang chạy bản mới.</p>
           </div>
         </div>
@@ -380,7 +380,7 @@
             <li class="st" data-at="2700"><span class="badge warn">B</span><span class="mono">ALTER TABLE orders DROP COLUMN legacy_ref;</span><span class="why">có nguy cơ mất dữ liệu</span></li>
           </ul>
           <div class="sf">
-            <span class="note st" data-at="3300">Minh hoạ. Lớp nặng nhất B, có snapshot trước khi chạy.</span>
+            <span class="note st" data-at="3300">Minh hoạ. Embra chụp snapshot trước khi chạy.</span>
             <button class="btn ghost" type="button" id="st-again" hidden>Xem lại</button>
             <button class="btn pri" type="button" id="st-approve" disabled>Duyệt</button>
           </div>
@@ -409,7 +409,7 @@
 
   <section class="grades" id="quyen-migration">
     <div class="wrap head">
-      <h2 class="say">Mỗi câu migration đều bị chấm điểm. <span>Không chứng minh được an toàn thì không chạy.</span></h2>
+      <h2 class="say">Một câu lệnh sai là mất dữ liệu. <span>Embra chạy thử từng thay đổi database trên bản sao, chấm điểm, rồi mới cho chạy thật.</span></h2>
       <a class="lnk" href="https://docs.embra.cloud/huong-dan/migration-an-toan/">Cách Embra chấm migration</a>
     </div>
     <div class="inwrap">
@@ -428,8 +428,8 @@
     <div class="inwrap">
       <dl class="cells c3" style="border-top:0">
         <div><dt>99,9%</dt><dd>Cam kết uptime mỗi tháng cho app và database production. <a href="/terms/#uptime">Điều khoản</a></dd></div>
-        <div><dt>33 ms</dt><dd>Một vòng mạng từ Việt Nam tới TP.HCM. Tới Singapore là 66 ms. <a href="/engineering/do-tre-viet-nam/">Cách đo</a></dd></div>
-        <div><dt>72 giờ</dt><dd>Bản cũ được giữ sau mỗi lần restore database. Dùng thử: 24 giờ.</dd></div>
+        <div><dt>33 ms</dt><dd>Độ trễ mạng từ Việt Nam tới TP.HCM. Tới Singapore là 66 ms. <a href="/engineering/do-tre-viet-nam/">Cách đo</a></dd></div>
+        <div><dt>72 giờ</dt><dd>Restore xong, bản database cũ vẫn được giữ 72 giờ. Dùng thử: 24 giờ.</dd></div>
         
       </dl>
     </div>
@@ -469,9 +469,9 @@
     <div class="inwrap">
       <ol class="cells c6 life">
         <li><h3>Tạo</h3><p>PostgreSQL 18 riêng, không mở ra internet. <span class="mono">DATABASE_URL</span> gắn sẵn vào app.</p></li>
-        <li><h3>Đổi</h3><p>Migration diễn tập trên bản sao, chấm rủi ro, chụp snapshot rồi mới áp.</p></li>
+        <li><h3>Đổi</h3><p>Migration được chạy thử trên bản sao, chấm điểm, chụp snapshot rồi mới áp.</p></li>
         <li><h3>Lưu</h3><p>Backup liên tục, có bản sao ngoài máy chủ tại Hà Nội.</p></li>
-        <li><h3>Lùi</h3><p>Restore ra database mới, bạn duyệt rồi mới chuyển. Bản cũ giữ 72 giờ.</p></li>
+        <li><h3>Lùi</h3><p>Restore về một thời điểm cũ, ra database mới. Bạn duyệt rồi mới chuyển.</p></li>
         <li><h3>Thử</h3><p>Mỗi PR một database trống, tự xoá khi đóng PR hoặc sau 72 giờ không có push.</p></li>
         <li><h3>Mang đi</h3><p>Tải <span class="mono">pg_dump</span>, image và <span class="mono">compose.yaml</span> để chạy ở nơi khác.</p></li>
       </ol>
@@ -480,7 +480,7 @@
 
   <section class="price" id="gia">
     <div class="wrap head">
-      <h2 class="say">Trả theo thứ bạn dùng, <span>nạp bằng VietQR.</span></h2>
+      <h2 class="say">App nhỏ khoảng 171.000đ mỗi tháng. <span>Dùng bao nhiêu trả bấy nhiêu, nạp bằng VietQR.</span></h2>
     </div>
     <div class="inwrap">
       <dl class="cells c4">
@@ -489,21 +489,21 @@
         <div><dt>RAM dùng thật</dt><dd>260.000đ <span>mỗi GiB</span></dd></div>
         <div><dt>Database disk</dt><dd>8.000đ <span>mỗi GB</span></dd></div>
       </dl>
-      <p class="eg">App nhỏ 1 database, RAM 0,15 GiB, database 0,5 GB: khoảng <b>171.000đ</b> mỗi tháng. <a class="lnk" href="/bang-gia/">Bảng giá và ví dụ hoá đơn</a></p>
+      <p class="eg"><b>171.000đ</b> là app có 1 database, RAM 0,15 GiB, disk 0,5 GB. <a class="lnk" href="/bang-gia/">Bảng giá và ví dụ hoá đơn</a></p>
     </div>
   </section>
 
   <section class="rules" id="quyen">
     <div class="wrap head">
-      <h2 class="say">Agent qua MCP deploy được, <span>không duyệt được.</span></h2>
+      <h2 class="say">Agent deploy được. <span>Duyệt, xoá, restore và tiền thì chỉ bạn.</span></h2>
       <a class="lnk" href="https://docs.embra.cloud/huong-dan/ai-agent/">Quyền của agent, kể cả agent chạy CLI</a>
     </div>
     <div class="inwrap">
       <div class="cells c4">
         <div><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M20 21a8 8 0 0 0-16 0"/></svg><h3>Production chờ bạn</h3><p>Plan production dừng ở chờ duyệt, trừ khi owner bật cho agent tự deploy.</p></div>
-        <div><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.7 9a1 1 0 0 1-.7 0C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.2-2.7a1.2 1.2 0 0 1 1.6 0C14.5 3.8 17 5 19 5a1 1 0 0 1 1 1z"/></svg><h3>Server từ chối</h3><p>Qua MCP, không quyền nào mở được approve, xoá, restore, export, billing.</p></div>
-        <div><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m15.5 7.5 2.3 2.3a1 1 0 0 0 1.4 0l2.1-2.1a1 1 0 0 0 0-1.4L19 4M21 2l-9.6 9.6"/><circle cx="7.5" cy="15.5" r="5.5"/></svg><h3>Database kín</h3><p>Mỗi app một PostgreSQL riêng, không mở ra internet.</p></div>
-        <div><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 12h8M13 18h8M13 6h8M3 12h1M3 18h1M3 6h1M8 12h1M8 18h1M8 6h1"/></svg><h3>Có ghi lại</h3><p>Đội Embra truy cập phải ghi lý do, bạn thấy trong Activity.</p></div>
+        <div><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.7 9a1 1 0 0 1-.7 0C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.2-2.7a1.2 1.2 0 0 1 1.6 0C14.5 3.8 17 5 19 5a1 1 0 0 1 1 1z"/></svg><h3>Chặn ở server</h3><p>Qua MCP, agent không approve, xoá, restore, export hay đụng billing được, dù được cấp quyền gì.</p></div>
+        <div><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m15.5 7.5 2.3 2.3a1 1 0 0 0 1.4 0l2.1-2.1a1 1 0 0 0 0-1.4L19 4M21 2l-9.6 9.6"/><circle cx="7.5" cy="15.5" r="5.5"/></svg><h3>Database riêng</h3><p>Mỗi app một PostgreSQL riêng, không mở ra internet.</p></div>
+        <div><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 12h8M13 18h8M13 6h8M3 12h1M3 18h1M3 6h1M8 12h1M8 18h1M8 6h1"/></svg><h3>Embra truy cập có ghi lại</h3><p>Đội Embra truy cập phải ghi lý do, bạn thấy trong Activity.</p></div>
       </div>
     </div>
   </section>
