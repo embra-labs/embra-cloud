@@ -149,9 +149,12 @@
   .cs .sf .btn{height:40px;padding:0 18px;font-size:14px}
   .stage[data-s="wait"] #st-approve{animation:ask 1.8s ease-out infinite}
   @keyframes ask{from{box-shadow:0 0 0 0 #0a0a0a40}to{box-shadow:0 0 0 10px #0a0a0a00}}
+  .caret{display:none;width:7px;height:15px;margin-left:2px;vertical-align:-2px;background:#ededed}
+  .stage.typing .caret{display:inline-block;animation:blink 1s steps(1) infinite}
+  @keyframes blink{50%{opacity:0}}
   .js .stage .st{opacity:0;transform:translateY(4px);transition:opacity .35s ease,transform .35s ease}
   .js .stage .st.on{opacity:1;transform:none}
-  @media (prefers-reduced-motion:reduce){.stage[data-s="wait"] #st-approve{animation:none}}
+  @media (prefers-reduced-motion:reduce){.stage[data-s="wait"] #st-approve,.stage.typing .caret{animation:none}}
 
   /* ô kẻ chung viền */
   .cells{display:grid;border-top:1px solid var(--line)}
@@ -348,7 +351,7 @@
         <div class="ag">
           <div class="sh"><span class="mono">claude code</span><span class="mono dim">shop-vn</span></div>
           <div class="ab">
-            <p class="mono st" data-at="0"><span class="dim">&gt;</span> deploy nhánh feat/orders-note lên production</p>
+            <p class="mono st" data-at="0"><span class="dim">&gt;</span> <span id="st-typed">deploy nhánh feat/orders-note lên production</span><span class="caret" aria-hidden="true"></span></p>
             <p class="mono dim st" data-at="900">embra_plan(environment: "shop-vn/production")</p>
             <p class="mono warnt st" data-at="3300">state: awaiting_approval</p>
             <p class="tell st" data-at="3900">Plan đã diễn tập xong, lớp nặng nhất B. Cần chủ workspace duyệt trên console.</p>
@@ -536,6 +539,7 @@
   (() => {
     const stage = document.getElementById("stage"), badge = document.getElementById("st-badge"),
           ok = document.getElementById("st-approve"), again = document.getElementById("st-again"),
+          typed = document.getElementById("st-typed"), prompt = typed.textContent,
           steps = [...stage.querySelectorAll(".st")], calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
     let timers = [];
     const later = (fn, ms) => timers.push(setTimeout(fn, calm ? 0 : ms));
@@ -545,8 +549,14 @@
       steps.forEach(el => el.classList.remove("on"));
       stage.dataset.s = "idle"; ok.disabled = true; ok.textContent = "Duyệt"; again.hidden = true;
       badge.textContent = "Đang diễn tập"; badge.className = "badge st";
-      steps.filter(el => el.dataset.at !== "done").forEach(el => later(() => el.classList.add("on"), +el.dataset.at));
-      later(() => { setBadge("Chờ duyệt", "warn"); stage.dataset.s = "wait"; ok.disabled = false; }, 3300);
+      // The prompt is typed first; every later step is offset by the typing time.
+      const lead = calm ? 0 : 500 + prompt.length * 38 + 450;
+      typed.textContent = calm ? prompt : ""; stage.classList.add("typing");
+      steps[0].classList.add("on");
+      if (!calm) [...prompt].forEach((_, i) => later(() => { typed.textContent = prompt.slice(0, i + 1); }, 500 + i * 38));
+      later(() => stage.classList.remove("typing"), lead);
+      steps.filter(el => el.dataset.at !== "done" && el !== steps[0]).forEach(el => later(() => el.classList.add("on"), lead + +el.dataset.at - 900));
+      later(() => { setBadge("Chờ duyệt", "warn"); stage.dataset.s = "wait"; ok.disabled = false; }, lead + 2400);
     };
     ok.addEventListener("click", () => {
       ok.disabled = true; ok.textContent = "Đã duyệt"; stage.dataset.s = "run"; setBadge("Đang chạy"); window.plausible("Demo Approve");
@@ -554,7 +564,10 @@
         stage.querySelector('[data-at="done"]').classList.add("on"); }, 1800);
     });
     again.addEventListener("click", run);
-    run();
+    // Start when the visitor has scrolled the demo into view, not on page load.
+    typed.textContent = ""; steps[0].classList.add("on"); stage.classList.add("typing");
+    if (!("IntersectionObserver" in window)) run();
+    else { const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); run(); } }, { threshold: .45 }); io.observe(stage); }
   })();
   (() => {
     const b = document.getElementById("onboard");
