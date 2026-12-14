@@ -23,9 +23,9 @@ VND mỗi tháng, nạp trước bằng VietQR (tối thiểu 100.000đ), hết 
 
 ## Tính năng và mức sẵn sàng
 
-- Đã có trong beta (cập nhật 09/12/2026): deploy từ GitHub qua dashboard, Embra tự build từ source; PostgreSQL riêng; review migration; backup liên tục và restore theo thời điểm; worker, cron và bucket lưu file; domain riêng + HTTPS; log/metrics; CLI và MCP (`embra mcp`: agent build, tạo plan, chạy thử migration và đọc log; không duyệt, xoá, export hay restore; production chờ owner duyệt; agent chạy trong terminal đã `embra login` thì dùng token của người dùng, duyệt được trong 12 giờ); export tự phục vụ trên dashboard (Cài đặt → Export). Đăng ký tự phục vụ: đăng nhập console bằng GitHub (tài khoản từ 30 ngày tuổi) là có workspace dùng thử miễn phí 14 ngày.
+- Đã có trong beta (cập nhật 09/12/2026): deploy từ GitHub qua dashboard, Embra tự build từ source; PostgreSQL riêng; review migration; backup liên tục và restore theo thời điểm; worker, cron và bucket lưu file; domain riêng + HTTPS; log/metrics; CLI và MCP (`embra mcp`: agent build, tạo plan, chạy thử migration và đọc log; không duyệt, xoá, export hay restore; production chờ owner duyệt; agent chạy CLI trong terminal đã `embra login` cũng không approve hay export được); export tự phục vụ trên dashboard (Cài đặt → Export). Đăng ký tự phục vụ: đăng nhập console bằng GitHub (tài khoản từ 30 ngày tuổi) là có workspace dùng thử miễn phí 14 ngày.
 - Chưa có: queue, auth, email, realtime (roadmap).
-- Beta tập trung vào frontend, Node.js / Next.js và PostgreSQL.
+- Stack: Embra tự build từ source bằng Railpack hoặc Dockerfile. Có hướng dẫn riêng cho Next.js, NestJS, Astro, Express, FastAPI (https://docs.embra.cloud/); trang chủ còn liệt kê React, Vite, Nuxt, Remix, Django, Laravel, các stack này chưa có hướng dẫn riêng. Client MCP: Claude Code và Claude.ai đã kiểm; ChatGPT, Cursor, VS Code, Codex có hướng dẫn kết nối nhưng chưa kiểm.
 - Màn hình demo trên trang chủ là minh hoạ, không phải giao diện phát hành. Không suy tính năng từ demo.
 
 ## Bằng chứng công khai
@@ -49,7 +49,7 @@ Giá: xem mục Bảng giá. Máy chủ đặt tại TP.HCM, Việt Nam. Vị tr
 
 ## Quyền kiểm soát và hỗ trợ
 
-Owner tự xuất app và dữ liệu trên dashboard (Cài đặt → Export): image, manifest, pg_dump và danh sách object, không kèm giá trị secret. Mỗi lần đội Embra truy cập log, metrics hay database của khách để hỗ trợ đều được ghi lại kèm lý do. Cam kết uptime 99,9% ở Điều khoản mục 1.1; không có hỗ trợ 24/7; hỗ trợ qua hello@embra.cloud. Người dùng chịu trách nhiệm code và logic ứng dụng; Hoàng Xuân trực tiếp support trong phạm vi được xác nhận ở lời mời.
+Owner tự xuất app và dữ liệu trên dashboard (Cài đặt → Export): image, manifest, pg_dump và danh sách object, không kèm giá trị secret. Mỗi lần đội Embra truy cập log, metrics hay database của khách để hỗ trợ đều được ghi lại kèm lý do. Cam kết uptime 99,9% ở Điều khoản mục 1.1; không có hỗ trợ 24/7; hỗ trợ qua hello@embra.cloud. Người dùng chịu trách nhiệm code và logic ứng dụng; Hoàng Xuân trực tiếp support.
 
 ## Người xây dựng
 
@@ -58,7 +58,7 @@ Hoàng Xuân, founder; dự án cá nhân, chưa có pháp nhân. [GitHub](https
 ## Điểm bắt đầu và liên hệ
 
 - [Bảng giá](https://embra.cloud/bang-gia/)
-- [Hỏi đáp và trạng thái beta](https://embra.cloud/hoi-dap/)
+- [Hỏi đáp](https://embra.cloud/hoi-dap/)
 - [Kết nối agent qua MCP](https://docs.embra.cloud/huong-dan/ket-noi-app/): server MCP remote https://mcp.embra.cloud/mcp, đăng nhập OAuth trên console; plan production mặc định chờ người duyệt.
 - [Console / dùng thử](https://console.embra.cloud/)
 - [Bắt đầu với Embra](https://docs.embra.cloud/bat-dau/bat-dau-nhanh/)
