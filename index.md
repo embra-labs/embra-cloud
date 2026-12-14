@@ -41,7 +41,7 @@ Rollback code và restore database là hai việc khác nhau. Restore về mốc
 
 Owner tự xuất app và dữ liệu trên dashboard (Cài đặt → Export): image, manifest, pg_dump và danh sách object, không kèm giá trị secret. Mỗi lần đội Embra truy cập log, metrics hay database của bạn để hỗ trợ đều được ghi lại kèm lý do.
 
-Bạn chịu trách nhiệm code và logic ứng dụng. Hoàng Xuân trực tiếp support; hỗ trợ qua hello@embra.cloud; beta chưa có SLA. [Hỗ trợ / báo lỗi](https://github.com/embra-labs/.github/blob/main/SUPPORT.md).
+Bạn chịu trách nhiệm code và logic ứng dụng. Hoàng Xuân trực tiếp support; hỗ trợ qua hello@embra.cloud; cam kết uptime 99,9% ở [Điều khoản mục 1.1](https://embra.cloud/terms/#uptime). [Hỗ trợ / báo lỗi](https://github.com/embra-labs/.github/blob/main/SUPPORT.md).
 
 ## Bắt đầu với beta
 

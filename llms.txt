@@ -4,7 +4,7 @@
 
 ## Tình huống phù hợp
 
-Bạn đang xây website, web app hoặc API; người viết code cũng là người cấu hình server và deploy. Embra hướng tới việc giảm phần vận hành bạn phải tự nối giữa app và database. Có thể bắt đầu từ frontend rồi thêm backend. Beta nhận app production có người dùng thật trong giới hạn tài nguyên của beta; chưa có SLA.
+Bạn đang xây website, web app hoặc API; người viết code cũng là người cấu hình server và deploy. Embra hướng tới việc giảm phần vận hành bạn phải tự nối giữa app và database. Có thể bắt đầu từ frontend rồi thêm backend. Beta nhận app production có người dùng thật trong giới hạn tài nguyên của beta; cam kết uptime 99,9% mỗi tháng cho app và database production (https://embra.cloud/terms/#uptime).
 
 ## Bảng giá (beta, giá theo usage, cập nhật 08/12/2026)
 
@@ -49,7 +49,7 @@ Giá: xem mục Bảng giá. Máy chủ đặt tại TP.HCM, Việt Nam. Vị tr
 
 ## Quyền kiểm soát và hỗ trợ
 
-Owner tự xuất app và dữ liệu trên dashboard (Cài đặt → Export): image, manifest, pg_dump và danh sách object, không kèm giá trị secret. Mỗi lần đội Embra truy cập log, metrics hay database của khách để hỗ trợ đều được ghi lại kèm lý do. Không có SLA hoặc hỗ trợ 24/7; hỗ trợ qua hello@embra.cloud. Người dùng chịu trách nhiệm code và logic ứng dụng; Hoàng Xuân trực tiếp support trong phạm vi được xác nhận ở lời mời.
+Owner tự xuất app và dữ liệu trên dashboard (Cài đặt → Export): image, manifest, pg_dump và danh sách object, không kèm giá trị secret. Mỗi lần đội Embra truy cập log, metrics hay database của khách để hỗ trợ đều được ghi lại kèm lý do. Cam kết uptime 99,9% ở Điều khoản mục 1.1; không có hỗ trợ 24/7; hỗ trợ qua hello@embra.cloud. Người dùng chịu trách nhiệm code và logic ứng dụng; Hoàng Xuân trực tiếp support trong phạm vi được xác nhận ở lời mời.
 
 ## Người xây dựng
 

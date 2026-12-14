@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Điều khoản sử dụng dịch vụ Embra: giai đoạn beta, tài khoản, dùng thử, giá theo usage và nạp tiền trước, gói trả trước và thanh toán chuyển khoản, băng thông, sử dụng hợp lệ, tạm ngưng, export và xoá dữ liệu, giới hạn trách nhiệm.">
+<meta name="description" content="Điều khoản sử dụng dịch vụ Embra: giai đoạn beta, cam kết uptime 99,9%, tài khoản, dùng thử, giá theo usage và nạp tiền trước, gói trả trước và thanh toán chuyển khoản, băng thông, sử dụng hợp lệ, tạm ngưng, export và xoá dữ liệu, giới hạn trách nhiệm.">
 <meta name="theme-color" content="#ffffff">
 <title>Điều khoản sử dụng · Embra</title>
 <link rel="canonical" href="https://embra.cloud/terms/">
@@ -48,7 +48,7 @@
 <main>
   <h1>Điều khoản sử dụng Embra</h1>
   <p>Đây là thoả thuận giữa bạn và Embra khi bạn dùng console, CLI, API hoặc chạy app trên Embra. Khi tạo workspace, chọn gói hoặc tiếp tục dùng dịch vụ, bạn đồng ý với các điều khoản này. Cách Embra xử lý dữ liệu nằm ở <a href="/privacy/">Chính sách quyền riêng tư</a>.</p>
-  <p class="meta">Phiên bản 2026-12-09 · Áp dụng pháp luật Việt Nam · <a href="#lich-su">Lịch sử thay đổi</a></p>
+  <p class="meta">Phiên bản 2026-12-14 · Áp dụng pháp luật Việt Nam · <a href="#lich-su">Lịch sử thay đổi</a></p>
 
   <ol class="toc">
     <li><a href="#dich-vu">Embra là gì, giai đoạn beta</a></li>
@@ -68,9 +68,30 @@
   <p>Embra chạy app của bạn từ repo GitHub (hoặc mã nguồn upload): build trong microVM, deploy, cấp cho mỗi environment một database Postgres riêng, kiểm tra migration trước khi chạy, sao lưu và khôi phục database, cấp bucket lưu file, tên miền <code>*.onembra.com</code> và tên miền riêng. Máy chủ đặt tại Việt Nam.</p>
   <p>Embra do Hoàng Xuân vận hành với tư cách cá nhân, chưa có pháp nhân. Dịch vụ đang ở giai đoạn beta trả phí:</p>
   <ul>
-    <li>Embra không cam kết mức sẵn sàng (SLA) và không bồi hoàn khi dịch vụ gián đoạn. Trạng thái hệ thống xem ở <a href="https://status.embra.cloud">status.embra.cloud</a>.</li>
+    <li>Embra cam kết uptime 99,9% cho app và database production (mục <a href="#uptime">1.1</a>). Trạng thái hệ thống xem ở <a href="https://status.embra.cloud">status.embra.cloud</a>.</li>
     <li>Tính năng, giới hạn và giao diện có thể thay đổi. Thay đổi làm mất tính năng bạn đang dùng sẽ được báo trước.</li>
     <li>Hiện Embra chạy trên một máy chủ. Backup database của app và database điều khiển có bản sao ngoài máy chủ tại Hà Nội. <strong>File trong bucket chưa có bản sao ngoài máy chủ</strong> (xem <a href="/privacy/#backup">mục Bản sao lưu</a>).</li>
+  </ul>
+
+  <h3 id="uptime">1.1. Cam kết uptime 99,9%</h3>
+  <ul>
+    <li><strong>Cam kết.</strong> Trong mỗi chu kỳ tháng, app và database của environment production thuộc tài khoản đang trả phí hoạt động ít nhất 99,9% thời gian. Áp dụng từ chu kỳ bắt đầu sau ngày 14/12/2026.</li>
+    <li><strong>Gián đoạn.</strong> Là khoảng thời gian từ 5 phút liên tục trở lên mà app hoặc database production của bạn không truy cập được do lỗi phía Embra. Thời gian tính theo ghi nhận của hệ thống giám sát và log của Embra; sự cố được công bố ở <a href="https://status.embra.cloud">status.embra.cloud</a>.</li>
+    <li><strong>Không tính là gián đoạn:</strong>
+      <ul>
+        <li>bảo trì Embra báo trước ít nhất 48 giờ qua email hoặc trang trạng thái, tổng cộng không quá 120 phút mỗi chu kỳ;</li>
+        <li>lỗi do code, cấu hình, migration hoặc mức RAM, disk bạn đặt cho app và database;</li>
+        <li>thời gian chạy thao tác bạn yêu cầu, như deploy, restore, đổi cỡ;</li>
+        <li>workspace dùng thử; environment staging, preview và fork;</li>
+        <li>build và deploy, console, CLI, API và MCP (cam kết chỉ tính cho app và database đang chạy);</li>
+        <li>thời gian tài khoản bị tạm ngưng theo mục <a href="#tam-ngung">7</a>;</li>
+        <li>sự kiện bất khả kháng theo quy định của pháp luật.</li>
+      </ul>
+    </li>
+    <li><strong>Mức bù.</strong> Uptime của chu kỳ dưới 99,9% thì Embra bù 10% hoá đơn của chu kỳ đó; dưới 99% bù 30%; dưới 95% bù 100%.</li>
+    <li><strong>Hình thức.</strong> Khoản bù được cộng thành <a href="#credit-khuyen-mai">credit khuyến mãi</a> của tài khoản thanh toán, dùng để trừ hoá đơn sau, không hoàn thành tiền.</li>
+    <li><strong>Yêu cầu.</strong> Gửi email tới <a href="mailto:hello@embra.cloud">hello@embra.cloud</a> trong 30 ngày kể từ khi hết chu kỳ, ghi workspace, environment và thời điểm gián đoạn. Embra trả lời trong 15 ngày làm việc.</li>
+    <li>Khoản bù này là cách Embra bù cho việc không đạt cam kết uptime. Nó không giới hạn các quyền của bạn mà pháp luật không cho phép giới hạn.</li>
   </ul>
 
   <h2 id="tai-khoan">2. Tài khoản và vai trò</h2>
@@ -221,7 +242,7 @@
 
   <h2 id="gioi-han">9. Giới hạn trách nhiệm</h2>
   <ul>
-    <li>Embra được cung cấp ở trạng thái beta, "như hiện có". Embra cố giữ dịch vụ ổn định và dữ liệu an toàn, nhưng không bảo đảm dịch vụ không gián đoạn hay không có lỗi.</li>
+    <li>Ngoài cam kết uptime ở mục <a href="#uptime">1.1</a>, Embra được cung cấp ở trạng thái beta, "như hiện có". Embra cố giữ dịch vụ ổn định và dữ liệu an toàn, nhưng không bảo đảm dịch vụ không gián đoạn hay không có lỗi.</li>
     <li>Trong phạm vi pháp luật cho phép, Embra không chịu trách nhiệm về thiệt hại gián tiếp như mất doanh thu, mất cơ hội kinh doanh hay mất dữ liệu mà bạn có thể tránh bằng cách giữ bản export riêng.</li>
     <li>Trong phạm vi pháp luật cho phép, tổng trách nhiệm của Embra với bạn không vượt quá số tiền bạn đã trả cho Embra trong 3 tháng trước sự việc.</li>
   </ul>
@@ -235,6 +256,7 @@
 
   <h2 id="lich-su">Lịch sử thay đổi</h2>
   <ul>
+    <li><strong>14/12/2026:</strong> cam kết uptime 99,9% cho app và database production, kèm mức bù bằng credit (mục 1.1, 9).</li>
     <li><strong>09/12/2026:</strong> egress vượt 1 TB giảm từ 2.000đ xuống 200đ mỗi GB, áp dụng cho chu kỳ bắt đầu từ 10/12/2026; traffic do tấn công không tính phí (mục 4, 5).</li>
     <li><strong>09/12/2026:</strong> giá không cộng VAT, chưa xuất hoá đơn VAT vì Embra chưa có pháp nhân (mục 4).</li>
     <li><strong>09/12/2026:</strong> hết dùng thử mà chưa nạp tiền thì tạm dừng, giữ dữ liệu 30 ngày, không tính tiền; credit khuyến mãi và thưởng giới thiệu của tài khoản giá theo usage; phí tài khoản khi xoá workspace; tạm ngưng khi quá hạn (mục 3, 4, 7). Trình bày lại cho dễ đọc, phần gói cũ gom về 4.5.</li>
