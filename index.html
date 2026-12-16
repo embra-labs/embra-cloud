@@ -348,6 +348,19 @@
     .price .eg .lnk{display:block;margin:8px 0 0}
     footer nav{grid-template-columns:repeat(2,minmax(0,1fr))}
   }
+  /* thử nghiệm hero đậm (exp/hero-bold): 1 màu nhấn, pixel lan ra, H1 nặng hơn */
+  :root{--accent:#2b4bff;--accent-soft:#c9d2ff}
+  .hero{position:relative;overflow:hidden}
+  .hero .wrap{position:relative;z-index:1}
+  .hero h1{font-weight:700;letter-spacing:-.055em}
+  .btn.pri{background:var(--accent);border-color:var(--accent)}
+  .btn.pri:hover{background:#1f3be0}
+  .stage .btn.pri{background:var(--ink);border-color:var(--ink)}
+  .stage .btn.pri:hover{background:#262626}
+  .bot svg{fill:var(--accent)}
+  .hero .px{position:absolute;right:0;top:0;width:min(384px,30vw);height:auto;shape-rendering:crispEdges;pointer-events:none}
+  .hero .px .a{fill:var(--accent)}.hero .px .s{fill:var(--accent-soft)}.hero .px .k{fill:var(--ink)}
+  @media (max-width:960px){.hero .px{width:42vw;opacity:.9}}
 </style>
 <script async src="https://stats.embra.cloud/js/pa-cnEYUDZc_wfEDXZL7VHi4.js"></script>
 <script>
@@ -378,6 +391,7 @@
 
 <main id="main">
   <section class="hero" aria-label="Embra">
+    <svg class="px" aria-hidden="true" viewBox="0 0 384 224" width="384" height="224"><rect class="a" x="192" y="0" width="32" height="32"/><rect class="a" x="224" y="0" width="32" height="32"/><rect class="s" x="256" y="0" width="32" height="32"/><rect class="a" x="288" y="0" width="32" height="32"/><rect class="a" x="320" y="0" width="32" height="32"/><rect class="a" x="352" y="0" width="32" height="32"/><rect class="k" x="128" y="32" width="32" height="32"/><rect class="a" x="192" y="32" width="32" height="32"/><rect class="a" x="224" y="32" width="32" height="32"/><rect class="a" x="256" y="32" width="32" height="32"/><rect class="a" x="288" y="32" width="32" height="32"/><rect class="k" x="320" y="32" width="32" height="32"/><rect class="s" x="352" y="32" width="32" height="32"/><rect class="s" x="224" y="64" width="32" height="32"/><rect class="a" x="256" y="64" width="32" height="32"/><rect class="a" x="288" y="64" width="32" height="32"/><rect class="a" x="320" y="64" width="32" height="32"/><rect class="a" x="352" y="64" width="32" height="32"/><rect class="s" x="64" y="96" width="32" height="32"/><rect class="a" x="192" y="96" width="32" height="32"/><rect class="a" x="224" y="96" width="32" height="32"/><rect class="k" x="256" y="96" width="32" height="32"/><rect class="a" x="320" y="96" width="32" height="32"/><rect class="a" x="352" y="96" width="32" height="32"/><rect class="a" x="256" y="128" width="32" height="32"/><rect class="a" x="288" y="128" width="32" height="32"/><rect class="s" x="320" y="128" width="32" height="32"/><rect class="s" x="352" y="128" width="32" height="32"/><rect class="k" x="160" y="160" width="32" height="32"/><rect class="a" x="288" y="160" width="32" height="32"/><rect class="a" x="320" y="160" width="32" height="32"/><rect class="a" x="352" y="160" width="32" height="32"/><rect class="s" x="320" y="192" width="32" height="32"/><rect class="a" x="352" y="192" width="32" height="32"/></svg>
     <div class="wrap">
       <h1>Cứ để AI agent deploy.</h1>
       <div class="row">
