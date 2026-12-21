@@ -492,6 +492,14 @@ h1,h2,h3,.lede,.sub{text-wrap:balance}
   .final .fl{order:2;border-bottom:0;border-top:1px solid var(--line)}
 }
 @media (max-width:640px){.logos li{height:40px;font-size:12px}.logos li svg{width:16px;height:16px}}
+
+/* Mobile density (founder 21/12): tab names only, facts on one small line. */
+@media (max-width:860px){
+  #tabs .tab>span{display:none}
+  #tabs .tab{padding-top:14px;padding-bottom:14px}
+  .hero .facts{flex-wrap:nowrap;gap:14px;margin-top:14px;font-size:12px;white-space:nowrap}
+}
+@media (max-width:380px){.hero .facts{flex-wrap:wrap;white-space:normal;justify-content:center}}
 </style>
 <script async src="https://stats.embra.cloud/js/pa-cnEYUDZc_wfEDXZL7VHi4.js"></script>
 <script>
