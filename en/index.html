@@ -909,7 +909,7 @@ schedule = <span class="s">"0 3 * * *"</span></span></pre></div>
   // Architecture canvas timeline (tab 5). Runs while the pane is shown, restarts each time it is opened.
   (() => {
     const pane = document.getElementById('p4'), cv = document.getElementById('cv'), add = document.getElementById('cv-add');
-    const fit = () => { const inr = cv.querySelector('.cv-in'); if (innerWidth > 960) { const k = Math.min(1, (cv.clientWidth - 48) / 780, (cv.clientHeight - 74) / 630); inr.style.transform = `scale(${k})`; } else inr.style.transform = ''; };
+    const fit = () => { const inr = cv.querySelector('.cv-in'); if (innerWidth > 960) { const k = Math.min(1, (cv.clientWidth - 48) / 780, (cv.clientHeight - 74) / 630); inr.style.transform = `scale(${k})`; inr.style.left = Math.max(36, (cv.clientWidth - 780 * k) / 2) + 'px'; } else { inr.style.transform = ''; inr.style.left = ''; } };
     const steps = [['n-api', 'n-pg', 'e-api-pg'], ['n-web', 'e-web-api'], ['n-wk', 'e-wk-pg'], ['n-vk', 'e-wk-vk'], ['n-ai', 'e-ai-pg'], ['n-bk', 'e-api-bk'], ['n-cr', 'e-cr-wk'], ['n-mg', 'e-mg-api'], ['n-ms', 'e-wk-ms']];
     const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const q = []; let vt = 0, held = false;
