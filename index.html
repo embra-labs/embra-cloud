@@ -574,6 +574,11 @@ h1,h2,h3,.lede,.sub{text-wrap:balance}
   .sh{padding:56px var(--gut) 28px}
   .cta-strip{padding:28px var(--gut)}
 }
+
+/* VietQR mark in hero facts (founder 21/12): the logo replaces the words. */
+.facts li.vq::before{display:none}
+.facts .vqr{height:16px;width:auto;display:block}
+@media (max-width:860px){.facts .vqr{height:14px}}
 </style>
 <script async src="https://stats.embra.cloud/js/pa-cnEYUDZc_wfEDXZL7VHi4.js"></script>
 <script>
@@ -611,7 +616,7 @@ h1,h2,h3,.lede,.sub{text-wrap:balance}
     <p class="lede rv1" style="animation-delay:.08s">Hosting app và PostgreSQL tại Việt Nam. AI agent deploy qua MCP, lệnh mất data chờ bạn duyệt.</p>
     <div class="acts rv1" style="animation-delay:.16s"><a class="btn dark lg" href="https://console.embra.cloud/">Dùng thử 14 ngày</a><div class="mcp-h"><code id="mcpcmd-h" aria-label="Lệnh kết nối MCP"><b>claude</b> mcp add --transport http embra https://mcp.embra.cloud/mcp</code><button type="button" id="mcpcopy-h">Chép</button></div></div>
     <p class="docs-l rv1" style="animation-delay:.2s"><a href="https://docs.embra.cloud/">Đọc tài liệu</a><span class="sr" id="mcpstat-h" role="status" aria-live="polite"></span></p>
-    <ul class="facts rv1" style="animation-delay:.24s"><li>Server tại TP.HCM</li><li>Nạp bằng VietQR</li></ul>
+    <ul class="facts rv1" style="animation-delay:.24s"><li>Server tại TP.HCM</li><li class="vq" title="Nạp bằng VietQR"><img class="vqr" src="/img/home/vietqr.webp" width="568" height="163" alt="Nạp bằng VietQR"></li></ul>
     </div>
       </div>
 
