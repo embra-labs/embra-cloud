@@ -774,9 +774,9 @@ schedule = <span class="s">"0 3 * * *"</span></span></pre></div>
   </div>
   <ol class="grades">
     <li><span class="gr A">A</span><h3>Safe</h3><code>ADD COLUMN</code></li>
+    <li><span class="gr B">B</span><h3>Changes or deletes data</h3><code>DROP COLUMN<span class="n">Needs typed confirmation</span></code></li>
     <li><span class="gr C">C</span><h3>Long table lock</h3><code>SET NOT NULL</code></li>
     <li><span class="gr D">D</span><h3>Can’t run in a transaction</h3><code>CREATE INDEX CONCURRENTLY</code></li>
-    <li><span class="gr B">B</span><h3>Changes or deletes data</h3><code>DROP COLUMN<span class="n">Needs typed confirmation</span></code></li>
     <li><span class="gr E">E</span><h3>Can’t be parsed</h3><code><span class="n" style="margin:0">Embra won’t run it</span></code></li>
     <li><span class="gr F">F</span><h3>Forbidden</h3><code>CREATE TRIGGER<span class="n">Embra won’t run it</span></code></li>
   </ol>
