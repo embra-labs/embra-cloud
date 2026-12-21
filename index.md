@@ -18,7 +18,7 @@ Stack: Embra tự build từ source bằng Railpack hoặc Dockerfile. Có hư�
 
 Migration được chấm theo lớp, từ nhẹ tới nặng: A an toàn, C khoá bảng lâu, D không chạy trong transaction, B đổi hoặc xoá data; E (không đọc được) và F (bị cấm) thì Embra không chạy.
 
-Chưa có: queue, auth, email, realtime (roadmap).
+Đang làm (chưa dùng được): queue/cache bằng Valkey (Redis-compatible) và vector search bằng pgvector. Chưa có: auth, email, realtime (roadmap).
 
 ## Có thể kiểm chứng ngay
 
