@@ -58,6 +58,7 @@ Hoàng Xuân, founder; dự án cá nhân, chưa có pháp nhân. [GitHub](https
 ## Điểm bắt đầu và liên hệ
 
 - [Bảng giá](https://embra.cloud/bang-gia/)
+- [Tính phí Vercel, Supabase, Railway ra tiền Việt](https://embra.cloud/may-tinh-phi/): công thức và nguồn giá, kiểm ngày 22/12/2026
 - [Hỏi đáp](https://embra.cloud/hoi-dap/)
 - [Kết nối agent qua MCP](https://docs.embra.cloud/huong-dan/ket-noi-app/): server MCP remote https://mcp.embra.cloud/mcp, đăng nhập OAuth trên console; plan production mặc định chờ người duyệt.
 - [Console / dùng thử](https://console.embra.cloud/)
