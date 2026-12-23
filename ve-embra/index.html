@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Về Embra Cloud</title>
-<meta name="description" content="Embra Cloud là hosting app và PostgreSQL tại TP.HCM. Vì sao có Embra, số đo từ production và cách liên hệ.">
+<meta name="description" content="Embra Cloud là hosting app và PostgreSQL tại TP.HCM. Vì sao có Embra, cách Embra cho bạn thấy trước dữ liệu sẽ đổi ra sao, số đo từ production và cách liên hệ.">
 <meta name="theme-color" content="#ffffff">
 <link rel="canonical" href="https://embra.cloud/ve-embra/">
-<meta property="og:site_name" content="Embra Cloud"><meta property="og:type" content="website"><meta property="og:title" content="Về Embra Cloud"><meta property="og:description" content="Embra Cloud là hosting app và PostgreSQL tại TP.HCM. Vì sao có Embra, số đo từ production và cách liên hệ."><meta property="og:url" content="https://embra.cloud/ve-embra/"><meta property="og:image" content="https://embra.cloud/og-home.png">
+<meta property="og:site_name" content="Embra Cloud"><meta property="og:type" content="website"><meta property="og:title" content="Về Embra Cloud"><meta property="og:description" content="Embra Cloud là hosting app và PostgreSQL tại TP.HCM. Vì sao có Embra, cách Embra cho bạn thấy trước dữ liệu sẽ đổi ra sao, số đo từ production và cách liên hệ."><meta property="og:url" content="https://embra.cloud/ve-embra/"><meta property="og:image" content="https://embra.cloud/og-home.png">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "AboutPage", "@id": "https://embra.cloud/ve-embra/", "url": "https://embra.cloud/ve-embra/", "name": "Về Embra Cloud", "inLanguage": "vi", "mainEntity": {"@type": "Organization", "@id": "https://embra.cloud/#org", "name": "Embra Cloud", "url": "https://embra.cloud/", "email": "hello@embra.cloud", "founder": {"@type": "Person", "@id": "https://embra.cloud/#founder", "name": "Hoàng Xuân", "jobTitle": "Founder", "url": "https://embra.cloud/ve-embra/", "sameAs": ["https://github.com/hxuan190", "https://www.linkedin.com/in/hxuan190"]}}}</script>
@@ -38,7 +38,10 @@ th{width:150px;padding-right:16px;font-weight:600}table th{background:none}
   <p>Nhiều hệ thống tài chính tới giờ vẫn chạy COBOL, một ngôn ngữ có từ khoảng năm 1960. Ngôn ngữ tốt hơn thì có lâu rồi, nhưng chuyển một hệ thống lớn mà lỡ sai thì không ai dám chịu, nên người ta để nguyên.</p>
   <p>Còn bây giờ, một người với AI là làm được phần mềm cho riêng mình, có khi chỉ trong một buổi tối. Phần mềm sẽ nhiều hơn, riêng hơn, và người làm ra nó không nhất thiết là dev.</p>
   <p>Mình xây dựng Embra cho những người đó. Builder hay vibe coder thì cũng cần một nơi đáng tin cậy để chạy app, dữ liệu được giữ an toàn, và ship nhanh tới người dùng.</p>
-  <p>Trên Embra, migration được chạy thử trên bản sao trước khi đụng vào dữ liệu thật. Lỡ có sai thì bạn restore về một thời điểm trong 7 ngày gần nhất, nên cứ mạnh dạn mà sửa.</p>
+  <h2>Thấy trước dữ liệu sẽ đổi ra sao</h2>
+  <p>AI viết migration rất nhanh, nhưng đọc file SQL thì khó biết nó sẽ làm gì với dữ liệu đang có. Vậy nên Embra chạy thử nó trên bản sao trước, rồi cho bạn xem bảng nào, cột nào được thêm, bị bỏ hay bị đổi, dữ liệu nào có thể mất và khoảng bao nhiêu dòng.</p>
+  <p>Bạn xem xong rồi mới duyệt, còn từ đầu tới lúc đó thì database thật chưa bị đụng tới.</p>
+  <p>App đang chạy mà lỡ xoá nhầm dữ liệu thì bạn restore về một thời điểm trong 7 ngày gần nhất, miễn là sau lần migration mới nhất.</p>
   <h2>Số đo từ production</h2>
   <table>
     <tr><th scope="row">Restore thử</th><td>165/165 lần đạt trong 30 ngày gần nhất.</td></tr>
