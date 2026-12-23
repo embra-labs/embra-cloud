@@ -27,7 +27,7 @@ table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.6}th,td{p
 <p>Deploy là đưa app từ máy bạn lên một máy chủ luôn bật, có link để ai cũng mở được. Còn chưa deploy thì app chỉ chạy trên máy bạn thôi, có gửi link cho ai thì người ta cũng không mở được.</p>
 <p>Trong bài này mình lấy một app có database rồi đưa nó lên mạng từ đầu tới cuối, bị kẹt ở chỗ nào thì mình ghi lại chỗ đó. App là trang nhận đơn cho một tiệm bánh. Mình dán đúng câu này vào Claude Code, ba phút rưỡi sau là có app:</p>
 <pre class=prompt><code class="language-none">Làm cho mình web nhận đơn cho tiệm bánh. Khách chọn bánh, nhập tên, số điện thoại, ngày lấy rồi đặt. Mình có trang quản lý riêng để xem đơn và đánh dấu đã giao. Đơn phải lưu vào database Postgres, tắt máy mở lại vẫn còn.</code></pre>
-<figure><img loading="lazy" src="assets/localhost.webp" width="1400" height="1050" alt="Trang đặt bánh chạy trên máy, có sáu loại bánh và ô nhập số lượng."><figcaption>App chạy trên máy, ở localhost:3000.</figcaption></figure>
+<figure><a class="zoom" href="assets/localhost.webp" target="_blank" rel="noopener" title="Mở ảnh cỡ gốc"><img loading="lazy" src="assets/localhost.webp" width="1400" height="1050" alt="Trang đặt bánh chạy trên máy, có sáu loại bánh và ô nhập số lượng."></a><figcaption>App chạy trên máy, ở localhost:3000.</figcaption></figure>
 <details class="toc"><summary>Trong bài này</summary><ul><li><a href="#la-gi">Deploy là gì?</a></li><li><a href="#hoi-ai">Hỏi AI thì nó chỉ gì</a></li><li><a href="#chon">Chọn cái nào</a></li><li><a href="#github">Đưa code lên GitHub</a></li><li><a href="#lan-dau">Deploy thử thì hỏng</a></li><li><a href="#nho-ai-sua">Nhờ AI sửa</a></li><li><a href="#duoc-gi">Sửa app như vậy để được gì</a></li><li><a href="#truoc-khi-gui">Trước khi gửi link cho người lạ</a></li><li><a href="#chi-phi">Tốn bao nhiêu</a></li></ul></details>
 
 <h2 id="la-gi">Deploy là gì?</h2>
@@ -60,7 +60,7 @@ table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.6}th,td{p
 <h2 id="lan-dau">Deploy thử thì hỏng</h2>
 <p>Mình đăng nhập console Embra bằng GitHub, chọn repo, bấm <strong>Tạo và deploy</strong>, chờ build xong rồi duyệt. App khởi động năm lần trong 50 giây mà lần nào cũng tắt. Log thì chỉ có đúng một dòng lặp đi lặp lại:</p>
 <pre><code class="language-none">Thiếu DATABASE_URL hoặc ADMIN_PASSWORD</code></pre>
-<figure><img loading="lazy" src="assets/deploy-hong.webp" width="1400" height="487" alt="Console Embra báo Có sự cố, health check không phản hồi, log lặp lại năm lần dòng Thiếu DATABASE_URL hoặc ADMIN_PASSWORD."><figcaption>Lần deploy đầu, 22/12/2026.</figcaption></figure>
+<figure><a class="zoom" href="assets/deploy-hong.webp" target="_blank" rel="noopener" title="Mở ảnh cỡ gốc"><img loading="lazy" src="assets/deploy-hong.webp" width="1400" height="487" alt="Console Embra báo Có sự cố, health check không phản hồi, log lặp lại năm lần dòng Thiếu DATABASE_URL hoặc ADMIN_PASSWORD."></a><figcaption>Lần deploy đầu, 22/12/2026.</figcaption></figure>
 <p>Trên máy mình, Docker dựng sẵn database và đọc mật khẩu từ <code>.env</code>. Còn khi lên mạng thì không có hai thứ đó. Trang duyệt của Embra cũng không báo trước là app đang thiếu database, chỗ này tụi mình phải sửa.</p>
 
 <h2 id="nho-ai-sua">Nhờ AI sửa</h2>
@@ -71,9 +71,9 @@ table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.6}th,td{p
 <p>Mật khẩu của trang quản lý thì bạn nên tự đặt, đừng dán vào khung chat với AI. Trong console, bạn vào <strong>Cài đặt → Secrets</strong>, thêm <code>ADMIN_PASSWORD</code>, giá trị là mật khẩu mà bạn chọn. Nhớ đặt trước rồi mới đẩy code, vì app chỉ nhận secret ở lần build kế tiếp.</p>
 <p>Code mới đẩy lên GitHub xong thì Embra tự build lại. Mình bấm duyệt, hơn một phút sau là app có link thật, có sẵn HTTPS luôn:</p>
 <p><a href="https://tiem-banh-production-wmvqi4.onembra.com">tiem-banh-production-wmvqi4.onembra.com</a></p>
-<figure class="phone"><img loading="lazy" src="assets/app-dien-thoai.webp" width="780" height="1688" alt="Trang đặt bánh mở bằng link thật ở cỡ màn hình điện thoại."><figcaption>App mở bằng link thật, cỡ màn hình điện thoại.</figcaption></figure>
+<figure class="phone"><a class="zoom" href="assets/app-dien-thoai.webp" target="_blank" rel="noopener" title="Mở ảnh cỡ gốc"><img loading="lazy" src="assets/app-dien-thoai.webp" width="780" height="1688" alt="Trang đặt bánh mở bằng link thật ở cỡ màn hình điện thoại."></a><figcaption>App mở bằng link thật, cỡ màn hình điện thoại.</figcaption></figure>
 <p>Có link rồi thì bạn nên thử thêm một chuyện nữa, là đặt một đơn, deploy lại, rồi coi đơn đó còn không. App nào mà lưu dữ liệu vào file nằm cạnh code, ví dụ như SQLite, thì trên nhiều nền tảng cứ deploy lại là mất sạch. Mình đặt đơn số 1 rồi deploy thêm một bản mới, đơn vẫn còn.</p>
-<figure><img loading="lazy" src="assets/quan-ly.webp" width="1400" height="684" alt="Trang quản lý có đơn số 1, khách tên Khách Thử, hai bánh kem dâu, tổng 500.000 đồng."><figcaption>Đơn số 1 trong trang quản lý. Tên và số điện thoại là giả.</figcaption></figure>
+<figure><a class="zoom" href="assets/quan-ly.webp" target="_blank" rel="noopener" title="Mở ảnh cỡ gốc"><img loading="lazy" src="assets/quan-ly.webp" width="1400" height="684" alt="Trang quản lý có đơn số 1, khách tên Khách Thử, hai bánh kem dâu, tổng 500.000 đồng."></a><figcaption>Đơn số 1 trong trang quản lý. Tên và số điện thoại là giả.</figcaption></figure>
 
 <h2 id="duoc-gi">Sửa app như vậy để được gì</h2>
 <p>App này mà đem lên VPS bằng Docker Compose thì gần như không phải sửa gì. Còn lên Embra thì phải sửa, đổi lại có mấy việc bạn khỏi phải tự làm.</p>

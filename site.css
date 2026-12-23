@@ -198,3 +198,12 @@ body{min-height:100vh}
 .sf h2{font-size:13px;font-weight:500;margin:0 0 12px;letter-spacing:0;color:var(--ink);border:0;padding:0;line-height:1.55;text-transform:none}
 td,th,.pg-price .odo,.pg-price .px{font-variant-numeric:tabular-nums}
 body:not(.pg-price)>main>dl.meta{max-width:720px!important;margin-left:auto!important;margin-right:auto!important}
+
+/* Bảng rộng trên điện thoại: giữ cột đầu, mép phải mờ khi còn cột chưa thấy */
+@media (max-width:700px){
+.table-scroll{background:linear-gradient(90deg,rgba(255,255,255,0),#fff 70%) 100% 0/36px 100% no-repeat local,linear-gradient(90deg,rgba(0,0,0,0),rgba(0,0,0,.16)) 100% 0/16px 100% no-repeat scroll}
+.table-scroll table,.table-scroll tr,.table-scroll td,.table-scroll th{background-color:transparent}
+.table-scroll tr>:first-child{position:sticky;left:0;z-index:1;background:#fff;max-width:132px;padding-right:12px;overflow-wrap:normal;word-break:normal}
+}
+/* Ảnh chụp bấm vào mở cỡ gốc */
+a.zoom,a.zoom:hover{display:block;border:0;text-decoration:none;background:none;cursor:zoom-in}
