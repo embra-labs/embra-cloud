@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Về Embra Cloud</title>
-<meta name="description" content="Embra Cloud là hosting app và PostgreSQL tại TP.HCM. Chuyện một lần restore không kịp, vì sao có Embra, số đo từ production và cách liên hệ.">
+<meta name="description" content="Embra Cloud là hosting app và PostgreSQL tại TP.HCM. Vì sao có Embra, số đo từ production và cách liên hệ.">
 <meta name="theme-color" content="#ffffff">
 <link rel="canonical" href="https://embra.cloud/ve-embra/">
-<meta property="og:site_name" content="Embra Cloud"><meta property="og:type" content="website"><meta property="og:title" content="Về Embra Cloud"><meta property="og:description" content="Embra Cloud là hosting app và PostgreSQL tại TP.HCM. Chuyện một lần restore không kịp, vì sao có Embra, số đo từ production và cách liên hệ."><meta property="og:url" content="https://embra.cloud/ve-embra/"><meta property="og:image" content="https://embra.cloud/og-home.png">
+<meta property="og:site_name" content="Embra Cloud"><meta property="og:type" content="website"><meta property="og:title" content="Về Embra Cloud"><meta property="og:description" content="Embra Cloud là hosting app và PostgreSQL tại TP.HCM. Vì sao có Embra, số đo từ production và cách liên hệ."><meta property="og:url" content="https://embra.cloud/ve-embra/"><meta property="og:image" content="https://embra.cloud/og-home.png">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "AboutPage", "@id": "https://embra.cloud/ve-embra/", "url": "https://embra.cloud/ve-embra/", "name": "Về Embra Cloud", "inLanguage": "vi", "mainEntity": {"@type": "Organization", "@id": "https://embra.cloud/#org", "name": "Embra Cloud", "url": "https://embra.cloud/", "email": "hello@embra.cloud", "founder": {"@type": "Person", "@id": "https://embra.cloud/#founder", "name": "Hoàng Xuân", "jobTitle": "Founder", "url": "https://embra.cloud/ve-embra/", "sameAs": ["https://github.com/hxuan190", "https://www.linkedin.com/in/hxuan190"]}}}</script>
@@ -35,14 +35,12 @@ th{width:150px;padding-right:16px;font-weight:600}table th{background:none}
 <main id="main">
   <h1>Về Embra</h1>
   <p class="lead">Embra Cloud là hosting app và PostgreSQL, server đặt ở TP.HCM.</p>
-  <h2>Backup có đủ, mà restore không kịp</h2>
-  <p>Đầu tháng 11/2026, Embra báo restore thử bị lỗi. Backup thì vẫn chạy đều, file vẫn nằm đủ trong kho. Nếu chỉ nhìn vào đó thì chẳng ai biết là đang có chuyện.</p>
-  <p>Mình lần theo thì ra một chỗ rất nhỏ. Để biết backup còn mới, mỗi phút Embra ghi một dấu mốc vào database. Cứ mỗi dấu mốc lại đẻ thêm một file, nên một ngày là khoảng 1.440 file, kể cả khi database không có ai dùng. Có database dồn tới 8.600 file. Lúc restore thì phải đọc lại từng file một, mà Embra chỉ chờ 10 phút là coi như hỏng.</p>
-  <p>Ngày 07/11 mình sửa xong. Hai database bị lỗi restore lại được, một cái mất gần 9 phút, một cái gần 12 phút. Dấu mốc mỗi phút cũng bỏ luôn.</p>
-  <p>Nếu Embra không tự restore thử, thì người phát hiện ra chuyện này sẽ là một khách đang cần lấy lại dữ liệu gấp. Vậy nên database production ở gói trả phí ngày nào cũng được restore thử, chứ không chỉ backup rồi để đó.</p>
-  <h2>Vì sao mình làm Embra</h2>
   <p>Nhiều hệ thống tài chính tới giờ vẫn chạy COBOL, một ngôn ngữ có từ khoảng năm 1960. Ngôn ngữ tốt hơn thì có lâu rồi, nhưng chuyển một hệ thống lớn mà lỡ sai thì không ai dám chịu, nên người ta để nguyên.</p>
-  <p>App nhỏ cũng y vậy. Có một cột trong database cần sửa mà cứ để đó, vì lỡ tay là mất dữ liệu của khách. Mình làm Embra để bạn dám bấm nút đó: migration được chạy thử trên bản sao trước, còn nếu vẫn sai thì restore về thời điểm bạn chọn trong 7 ngày.</p>
+  <p>App nhỏ cũng y vậy. Có một cột trong database cần sửa mà cứ để đó, vì lỡ tay là mất dữ liệu của khách.</p>
+  <p>Mình làm Embra để bạn dám bấm nút đó. Migration được chạy thử trên bản sao trước, còn nếu vẫn sai thì restore về thời điểm bạn chọn trong 7 ngày.</p>
+  <h2>Restore phải thử mới biết</h2>
+  <p>Đầu tháng 11/2026, backup vẫn chạy đều, file vẫn nằm đủ trong kho, mà Embra restore thử thì lại lỗi. Mỗi phút Embra ghi một dấu mốc vào database, mỗi dấu mốc đẻ thêm một file, có database dồn tới 8.600 file nên restore không kịp trong 10 phút cho phép.</p>
+  <p>Ngày 07/11 mình sửa xong và restore lại được. Nếu Embra không tự thử, thì người phát hiện ra sẽ là một khách đang cần lấy lại dữ liệu gấp. Vậy nên database production ở gói trả phí ngày nào cũng được restore thử.</p>
   <h2>Số đo từ production</h2>
   <table>
     <tr><th scope="row">Restore thử</th><td>165/165 lần đạt trong 30 ngày gần nhất.</td></tr>
