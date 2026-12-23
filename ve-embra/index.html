@@ -35,13 +35,14 @@ th{width:150px;padding-right:16px;font-weight:600}table th{background:none}
 <main id="main">
   <h1>Về Embra</h1>
   <p class="lead">Embra Cloud là hosting app và PostgreSQL, server đặt ở TP.HCM.</p>
-  <p>Nhiều hệ thống tài chính tới giờ vẫn chạy COBOL, một ngôn ngữ có từ khoảng năm 1960. Ngôn ngữ tốt hơn thì có lâu rồi, nhưng chuyển một hệ thống lớn mà lỡ sai thì không ai dám chịu, nên người ta để nguyên.</p>
-  <p>Còn bây giờ, một người với AI là làm được phần mềm cho riêng mình, có khi chỉ trong một buổi tối. Phần mềm sẽ nhiều hơn, riêng hơn, và người làm ra nó không nhất thiết là dev.</p>
-  <p>Mình xây dựng Embra cho những người đó. Builder hay vibe coder thì cũng cần một nơi đáng tin cậy để chạy app, dữ liệu được giữ an toàn, và ship nhanh tới người dùng.</p>
+  <p>Nhiều hệ thống tài chính tới giờ vẫn còn chạy COBOL, một ngôn ngữ có từ khoảng năm 1960. Ngôn ngữ tốt hơn thì có lâu rồi, nhưng chuyển cả một hệ thống lớn mà lỡ sai thì không ai dám chịu, nên người ta cứ để nguyên vậy.</p>
+  <p>Còn bây giờ thì một người ngồi với AI là làm được phần mềm cho riêng mình, có khi chỉ trong một buổi tối, mà cũng không cần phải là dev. Có điều làm xong rồi thì vẫn phải có chỗ để chạy, và khi đã có người dùng thật thì dữ liệu của họ mà mất là khó lấy lại lắm.</p>
+  <p>Vậy nên mình xây dựng Embra, để builder với vibe coder có một nơi đáng tin cậy, dữ liệu được giữ an toàn, mà vẫn ship nhanh tới người dùng.</p>
   <h2>Migration nào cũng phải qua gate</h2>
   <p>Mọi database migration đều phải qua gate để đánh giá tác động với dữ liệu production, an toàn thì mới được cho qua. Cái nào có nguy cơ làm mất dữ liệu thì gate dừng lại, chờ xác nhận từ con người.</p>
-  <p>Gate chạy thử migration trên bản sao, rồi cho bạn xem bảng nào, cột nào được thêm, bị bỏ hay bị đổi, dữ liệu nào có thể mất và khoảng bao nhiêu dòng. Tới lúc bạn duyệt thì database thật vẫn chưa bị đụng tới.</p>
-  <p>App đang chạy mà lỡ xoá nhầm dữ liệu thì bạn restore về một thời điểm trong 7 ngày gần nhất, miễn là sau lần migration mới nhất.</p>
+  <p>Ví dụ bạn nhờ AI dọn lại bảng khách hàng, và trong file nó viết có một dòng xoá cột số điện thoại. Đọc lướt qua thì dễ sót lắm. Gate sẽ chạy thử file đó trên bản sao trước, rồi báo cho bạn biết cột nào sắp bị xoá và trong đó đang có khoảng bao nhiêu dòng dữ liệu. Lúc này database thật vẫn chưa bị đụng tới, nên nếu thấy không ổn thì bạn chỉ cần đừng duyệt.</p>
+  <figure style="margin:28px 0"><img loading="lazy" src="assets/migration-gate.webp" width="944" height="780" style="display:block;width:100%;max-width:520px;height:auto" alt="Màn duyệt migration trên Embra: bỏ cột so_dien_thoai của bảng khach_hang, dữ liệu có thể mất khoảng 1240 dòng, production không đụng tới."><figcaption style="margin-top:10px;font-size:14px;color:#71717a">Màn duyệt trên console Embra, dữ liệu mẫu.</figcaption></figure>
+  <p>Còn nếu app đang chạy mà lỡ xoá nhầm dữ liệu, thì bạn restore về một thời điểm trong 7 ngày gần nhất, miễn là sau lần migration mới nhất.</p>
   <h2>Số đo từ production</h2>
   <table>
     <tr><th scope="row">Restore thử</th><td>165/165 lần đạt trong 30 ngày gần nhất.</td></tr>
@@ -50,9 +51,9 @@ th{width:150px;padding-right:16px;font-weight:600}table th{background:none}
   </table>
   <p style="margin-top:20px">Số restore và deploy lấy ngày 23/12/2026 từ <a href="https://console.embra.cloud/v1/status/metrics">API công khai</a>, bạn mở ra kiểm được. Tính năng đang có và chưa có thì xem ở <a href="/hoi-dap/#trang-thai">Hỏi đáp</a>.</p>
   <h2>Cần hỏi thì gặp ai?</h2>
-  <p>Bạn nhắn Zalo hay Telegram là gặp thẳng người làm ra Embra, không phải qua tổng đài. App đang chạy thật mà muốn chuyển sang thì cứ nhắn trước, Embra cùng bạn thử restore trên bản sao rồi mới chuyển dữ liệu.</p>
+  <p>Bạn cứ nhắn Zalo hay Telegram, founder sẽ trả lời bạn. App của bạn đang có người dùng mà muốn chuyển sang thì nhắn trước, để mình restore thử một bản sao cho chắc rồi hẵng chuyển thật.</p>
   <h2>Bài viết</h2>
-  <p>Hoàng Xuân, founder của Embra, viết từ những lần tự làm và tự đo.</p>
+  <p>Bài ở đây do founder của Embra viết, từ những lần tự làm và tự đo.</p>
   <ul><li><a href="/engineering/deploy-la-gi/">Deploy là gì? Đưa app code bằng AI lên mạng</a></li><li><a href="/engineering/supabase-la-gi/">Supabase là gì? Gói free dùng được tới đâu</a></li><li><a href="/engineering/backup-postgresql/">Backup PostgreSQL</a></li><li><a href="/engineering/do-tre-viet-nam/">Độ trễ từ Việt Nam tới các region gần</a></li><li><a href="/engineering/">Tất cả bài</a></li></ul>
   <h2>Liên hệ</h2>
   <p><a href="https://zalo.me/0329589421">Zalo</a> · <a href="https://t.me/hxuan190">Telegram</a> · <a href="mailto:hello@embra.cloud">hello@embra.cloud</a> · <a href="https://www.linkedin.com/in/hxuan190">LinkedIn</a> · <a href="https://github.com/hxuan190">GitHub</a></p>
