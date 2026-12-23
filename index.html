@@ -35,7 +35,7 @@
 {"@context":"https://schema.org","@graph":[
  {"@type":"WebSite","@id":"https://embra.cloud/#website","url":"https://embra.cloud/","name":"Embra Cloud","description":"Hosting app và PostgreSQL tại Việt Nam: deploy từ GitHub, app có database PostgreSQL riêng, migration được chạy thử trên bản sao rồi chờ bạn duyệt. Server tại TP.HCM.","inLanguage":"vi","publisher":{"@id":"https://embra.cloud/#org"}},
  {"@type":"Organization","@id":"https://embra.cloud/#org","name":"Embra Cloud","alternateName":["Embra","embra.cloud"],"url":"https://embra.cloud/","logo":{"@type":"ImageObject","url":"https://embra.cloud/apple-touch-icon.png"},"email":"hello@embra.cloud","areaServed":"VN","description":"Hosting app và PostgreSQL tại Việt Nam: deploy từ GitHub, app có database PostgreSQL riêng, migration được chạy thử trên bản sao rồi chờ bạn duyệt. Server tại TP.HCM.","founder":{"@id":"https://embra.cloud/#founder"},"sameAs":["https://github.com/embra-labs","https://www.facebook.com/embracloud"]},
- {"@type":"Person","@id":"https://embra.cloud/#founder","name":"Hoàng Xuân","jobTitle":"Founder","url":"https://embra.cloud/#nguoi-lam","sameAs":["https://github.com/hxuan190","https://www.linkedin.com/in/hxuan190"]}
+ {"@type":"Person","@id":"https://embra.cloud/#founder","name":"Hoàng Xuân","jobTitle":"Founder","url":"https://embra.cloud/ve-embra/","sameAs":["https://github.com/hxuan190","https://www.linkedin.com/in/hxuan190"]}
 ]}
 </script>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -663,7 +663,7 @@ schedule = <span class="s">"0 3 * * *"</span></span></pre></div>
         <div class="dl"><span>Đóng PR</span><span class="l">tự xoá</span></div>
         <div class="dl"><span>72 giờ không có push</span><span class="l">tự xoá</span></div>
       </div></div>
-      <h3>Preview</h3><p>Mỗi PR một database trống, tự xoá khi đóng PR hoặc sau 72 giờ không có push.</p>
+      <h3>Preview</h3><p>PR có database trống riêng, tự xoá khi đóng PR hoặc sau 72 giờ không có push. Mỗi lúc một preview.</p>
     </article>
     <article class="slide">
       <div class="vis"><div class="ui ui-card">
@@ -728,8 +728,8 @@ schedule = <span class="s">"0 3 * * *"</span></span></pre></div>
   <div class="pol-h">Cam kết của Embra (chính sách, không phải số đo)</div>
   <dl class="stats">
     <div><dt>99,9<small>%</small></dt><dd><a href="/terms/#uptime">Cam kết uptime</a></dd></div>
-    <div><dt>~10<small>ms</small></dt><dd>Latency · ping tới server TP.HCM</dd></div>
-    <div><dt>72<small>giờ</small></dt><dd>Giữ DB cũ sau restore</dd></div>
+    <div><dt>7<small>ngày</small></dt><dd>Restore database theo thời điểm</dd></div>
+    <div><dt>72<small>giờ</small></dt><dd>Giữ DB cũ sau restore (dùng thử: 24 giờ)</dd></div>
   </dl>
   <!-- Baked from gencloud 18/12/2026; refreshed from /v1/status/metrics (T284) when the call succeeds. -->
   <div class="live" id="live">
@@ -747,7 +747,7 @@ schedule = <span class="s">"0 3 * * *"</span></span></pre></div>
 <section class="row">
   <div class="sh">
     <h2 class="h2 rv">Hosting Next.js, NestJS, Astro và PostgreSQL tại Việt Nam</h2>
-    <div class="rv"><p class="sub">App, PostgreSQL và lịch sử deploy nằm chung một project. <b>Giữ nguyên stack của bạn.</b> Nối repo GitHub, Embra tự build từ source.</p><a class="more" href="https://docs.embra.cloud/bat-dau/bat-dau-nhanh/">Bắt đầu nhanh</a></div>
+    <div class="rv"><p class="sub">App, PostgreSQL và lịch sử deploy nằm chung một project. <b>Giữ nguyên stack của bạn.</b> Nối repo GitHub, Embra tự build từ source.</p><a class="more" href="https://docs.embra.cloud/bat-dau/bat-dau-nhanh/">Bắt đầu nhanh</a> <a class="more" style="margin-left:16px" href="/hosting-nodejs/">Hosting Node.js</a></div>
   </div>
   <div class="plat">
     <div><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><h3>Web app</h3><p>Deploy từ GitHub. Domain riêng, HTTPS tự động.</p></div>
@@ -761,19 +761,20 @@ schedule = <span class="s">"0 3 * * *"</span></span></pre></div>
 <section class="row final">
   <div class="fl">
     <h2 class="h2">Bắt đầu trên console.</h2>
-    <p class="sub" style="margin-top:14px">Đăng nhập bằng GitHub, workspace dùng thử tạo ngay.</p>
+    <p class="sub" style="margin-top:14px">Đăng nhập bằng GitHub (tài khoản từ 30 ngày tuổi), workspace dùng thử tạo ngay.</p>
+    <p class="sub">Code app bằng AI mà chưa deploy bao giờ thì đọc <a href="/engineering/deploy-la-gi/" style="text-decoration:underline">bài này</a> trước.</p>
     <div class="acts"><a class="btn dark lg" href="https://console.embra.cloud/">Dùng thử 14 ngày</a></div>
   </div>
   <div class="fr">
     <p class="price-big">171.000đ<small>khoảng / tháng</small></p>
     <dl class="ptab">
       <div><dt>Tài khoản</dt><dd><span class="num">49.000đ</span> mỗi tháng</dd></div>
-      <div><dt>Database production</dt><dd><span class="num">79.000đ</span> mỗi database, mỗi tháng</dd></div>
+      <div><dt>Database production</dt><dd><span class="num">79.000đ</span> mỗi database, mỗi tháng (từ database thứ 4: 49.000đ)</dd></div>
       <div><dt>RAM dùng thật</dt><dd><span class="num">260.000đ</span> mỗi GiB</dd></div>
       <div><dt>Database disk</dt><dd><span class="num">8.000đ</span> mỗi GB</dd></div>
     </dl>
     <p class="fine">Agency 10 dự án: 10 database, RAM 1,5 GiB, database 10 GB: 1.099.000đ.</p>
-    <p class="fine">171.000đ là app có 1 database, RAM 0,15 GiB, disk 0,5 GB. <a class="more" style="margin:0 0 0 6px" href="/bang-gia/">Bảng giá</a></p>
+    <p class="fine">171.000đ là app có 1 database, RAM 0,15 GiB, disk 0,5 GB. <a class="more" style="margin:0 0 0 6px" href="/bang-gia/">Bảng giá</a> <a class="more" style="margin:0 0 0 6px" href="/may-tinh-phi/">Máy tính phí</a></p>
   </div>
 </section>
 
