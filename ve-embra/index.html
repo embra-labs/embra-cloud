@@ -39,7 +39,7 @@ th{width:150px;padding-right:16px;font-weight:600}table th{background:none}
   <p>Còn bây giờ, một người với AI là làm được phần mềm cho riêng mình, có khi chỉ trong một buổi tối. Phần mềm sẽ nhiều hơn, riêng hơn, và người làm ra nó không nhất thiết là dev.</p>
   <p>Mình xây dựng Embra cho những người đó. Builder hay vibe coder thì cũng cần một nơi đáng tin cậy để chạy app, dữ liệu được giữ an toàn, và ship nhanh tới người dùng.</p>
   <h2>Migration nào cũng phải qua gate</h2>
-  <p>Mọi database migration đều phải qua gate để đánh giá tác động với dữ liệu production, an toàn thì mới được cho qua. Cái nào có nguy cơ làm mất dữ liệu thì gate dừng lại, chờ Owner hoặc Admin xác nhận.</p>
+  <p>Mọi database migration đều phải qua gate để đánh giá tác động với dữ liệu production, an toàn thì mới được cho qua. Cái nào có nguy cơ làm mất dữ liệu thì gate dừng lại, chờ xác nhận từ con người.</p>
   <p>Gate chạy thử migration trên bản sao, rồi cho bạn xem bảng nào, cột nào được thêm, bị bỏ hay bị đổi, dữ liệu nào có thể mất và khoảng bao nhiêu dòng. Tới lúc bạn duyệt thì database thật vẫn chưa bị đụng tới.</p>
   <p>App đang chạy mà lỡ xoá nhầm dữ liệu thì bạn restore về một thời điểm trong 7 ngày gần nhất, miễn là sau lần migration mới nhất.</p>
   <h2>Số đo từ production</h2>
