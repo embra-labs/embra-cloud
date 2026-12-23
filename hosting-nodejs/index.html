@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hosting Node.js có sẵn PostgreSQL tại Việt Nam · Embra</title>
+<meta name="description" content="Chạy app Node.js kèm PostgreSQL riêng, server tại TP.HCM. Deploy từ GitHub, trả VND bằng VietQR, app nhỏ khoảng 171.000đ mỗi tháng. Có giá, số đo và những gì Embra chưa làm được.">
+<link rel="canonical" href="https://embra.cloud/hosting-nodejs/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><meta name="theme-color" content="#ffffff">
+<meta property="og:type" content="website"><meta property="og:locale" content="vi_VN"><meta property="og:site_name" content="Embra Cloud"><meta property="og:title" content="Hosting Node.js có sẵn PostgreSQL tại Việt Nam"><meta property="og:description" content="Chạy app Node.js kèm PostgreSQL riêng, server tại TP.HCM. Deploy từ GitHub, trả VND bằng VietQR, app nhỏ khoảng 171.000đ mỗi tháng. Có giá, số đo và những gì Embra chưa làm được."><meta property="og:url" content="https://embra.cloud/hosting-nodejs/"><meta property="og:image" content="https://embra.cloud/og-home.png?v=20261213"><meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://embra.cloud/hosting-nodejs/", "url": "https://embra.cloud/hosting-nodejs/", "name": "Hosting Node.js có sẵn PostgreSQL tại Việt Nam", "description": "Chạy app Node.js kèm PostgreSQL riêng, server tại TP.HCM. Deploy từ GitHub, trả VND bằng VietQR, app nhỏ khoảng 171.000đ mỗi tháng. Có giá, số đo và những gì Embra chưa làm được.", "inLanguage": "vi", "dateModified": "2026-12-23", "publisher": {"@type": "Organization", "@id": "https://embra.cloud/#org", "name": "Embra", "url": "https://embra.cloud/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Trang chủ", "item": "https://embra.cloud/"}, {"@type": "ListItem", "position": 2, "name": "Hosting Node.js", "item": "https://embra.cloud/hosting-nodejs/"}]}]}</script>
+<!-- Privacy-friendly analytics by Plausible -->
+<script async src="https://stats.embra.cloud/js/pa-cnEYUDZc_wfEDXZL7VHi4.js"></script>
+<script>
+  window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
+  plausible.init()
+</script>
+<style>
+*{box-sizing:border-box}body{margin:0;font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+.skip{position:absolute;left:-9999px}.skip:focus{left:16px;top:16px;padding:12px;z-index:10}
+main{margin:0 auto;padding:64px 32px 96px}h1{margin:0 0 20px}article h2{margin:56px 0 12px;padding:0;border:0;scroll-margin-top:72px}article h3{font-size:17px;line-height:1.4;margin:28px 0 0}
+article p{margin:14px 0}article ul{padding-left:20px;margin:14px 0}article li{margin:8px 0}article strong{font-weight:600;color:var(--ink)}
+.cta{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px}.btn{display:inline-flex;align-items:center;height:40px;padding:0 16px;border-radius:6px;background:var(--ink);color:#fff!important;text-decoration:none;font-size:15px;font-weight:500}.btn:hover{background:#27272a}
+.table-scroll{margin:20px 0;overflow-x:auto}table{border-collapse:collapse;width:100%}th,td{padding:12px 14px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{font-weight:500}td:first-child{color:var(--ink);font-weight:500}
+code{padding:2px 5px;font-size:.88em}pre{padding:16px;margin:14px 0;font-size:14px;line-height:1.6}pre code{padding:0;font-size:inherit}
+.st{padding-left:22px}.st>li{margin:18px 0}.st>li>p{margin:0}
+@media(max-width:600px){main{padding:36px 20px 72px}article h2{margin-top:44px}.table-scroll table{min-width:560px}pre{font-size:13px}}
+</style>
+<link rel="stylesheet" href="/fonts/fonts.css?v=20261007">
+<link rel="stylesheet" href="/fonts/console.css?v=20261213">
+<link rel="stylesheet" href="/site.css?v=20261213"></head>
+<body><a class="skip" href="#main">Đến nội dung</a><header class="sb"><div class="sx"><a class="sb-brand" href="/" aria-label="Embra, trang chủ"><span class="sb-logo" aria-hidden="true"><svg viewBox="13.5 8 37 40" aria-hidden="true" focusable="false"><path fill="currentColor" d="M25.5 8L30.5 8L29.5 12L50.5 12L48.5 20L30.5 20L29.5 24L42.5 24L40.5 32L27.5 32L26.5 36L44.5 36L43.5 40L38.5 44L21.5 44L20.5 48L15.5 48L16.5 44L13.5 44L20.5 16L21.5 12L24.5 12Z"/></svg></span>Embra</a><nav class="sb-links" aria-label="Chính"><a href="/bang-gia/">Bảng giá</a><a href="/so-sanh/">So sánh</a><a href="/engineering/">Engineering</a><a href="https://docs.embra.cloud/">Tài liệu</a><a href="/hoi-dap/">Hỏi đáp</a></nav><span class="sb-sp"></span><a class="sb-lang" href="/en/pricing/" hreflang="en" lang="en">English</a><a class="sb-btn line sb-login" href="https://console.embra.cloud/">Đăng nhập</a><a class="sb-btn dark" href="https://console.embra.cloud/">Dùng thử</a><button class="sb-menu" type="button" aria-expanded="false" aria-controls="sb-drop" aria-label="Menu"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 5h12M2 11h12"/></svg></button></div><div class="sb-drop" id="sb-drop"><a href="/bang-gia/">Bảng giá</a><a href="/so-sanh/">So sánh</a><a href="/engineering/">Engineering</a><a href="https://docs.embra.cloud/">Tài liệu</a><a href="/hoi-dap/">Hỏi đáp</a><a href="https://console.embra.cloud/">Đăng nhập</a><a href="/en/pricing/" hreflang="en" lang="en">English</a></div></header>
+<main id="main"><article>
+<h1>Hosting Node.js có sẵn PostgreSQL, server tại TP.HCM</h1>
+<p>Embra chạy app Node.js cùng một database PostgreSQL riêng cho app đó, server đặt tại TP.HCM. Bạn nối repo GitHub, Embra build code, dựng database rồi đưa <code>DATABASE_URL</code> vào app.</p>
+<p>App nhỏ khoảng 171.000đ mỗi tháng, trả bằng VietQR. Dùng thử 14 ngày miễn phí, không cần thẻ.</p>
+<p class="cta"><a class="btn" href="https://console.embra.cloud/">Dùng thử 14 ngày</a> <a href="https://tiem-banh-production-wmvqi4.onembra.com">Xem app mẫu đang chạy</a></p>
+<h2 id="app-cua-ban-co-hop-khong">App của bạn có hợp không?</h2>
+<p><strong>Hợp:</strong> Express, NestJS, Next.js hoặc app Node.js khác có lưu dữ liệu vào PostgreSQL. App cần worker chạy nền hay cron cũng được.</p>
+<p><strong>Chọn chỗ khác thì hơn:</strong></p>
+<ul>
+<li>App dùng MySQL hoặc MongoDB. Embra chỉ có PostgreSQL.</li>
+<li>App cần Redis, ví dụ hàng đợi BullMQ. Embra chưa có.</li>
+<li>App cần extension như pgvector hay PostGIS. Embra chưa hỗ trợ <code>CREATE EXTENSION</code>.</li>
+<li>Web tĩnh, không lưu gì. <a href="https://developers.cloudflare.com/pages/">Cloudflare Pages</a> miễn phí và hợp hơn.</li>
+</ul>
+<h2 id="gia-bao-nhieu">Giá bao nhiêu?</h2>
+<div class="table-scroll" tabindex="0"><table><thead><tr><th scope="col">Khoản</th><th scope="col">Giá mỗi tháng</th><th scope="col">App tiệm bánh, đo thật</th><th scope="col">Ví dụ app nhỏ</th></tr></thead><tbody><tr><td>Phí tài khoản</td><td>49.000đ</td><td>49.000đ</td><td>49.000đ</td></tr><tr><td>Database production</td><td>79.000đ mỗi database</td><td>79.000đ</td><td>79.000đ</td></tr><tr><td>RAM dùng thật</td><td>260.000đ mỗi GiB</td><td>67 MiB: 17.000đ</td><td>0,15 GiB: 39.000đ</td></tr><tr><td>Disk database</td><td>8.000đ mỗi GB</td><td>0,05 GB: 400đ</td><td>0,5 GB: 4.000đ</td></tr><tr><td><strong>Tổng</strong></td><td></td><td><strong>khoảng 145.000đ</strong></td><td><strong>171.000đ</strong></td></tr></tbody></table></div>
+<p>Cột tiệm bánh lấy RAM đo từ 0 giờ tới 11 giờ 20 ngày 23/12/2026, lúc app gần như không có khách. App đông người thì RAM tăng, tiền tăng theo.</p>
+<p>RAM là mức app và database cộng lại dùng thật, không theo mức bạn đặt trước. CPU không tính tiền. Thêm app thứ hai thì không trả lại phí tài khoản. Embra chưa xuất hoá đơn VAT.</p>
+<p>Bảng đầy đủ ở <a href="/bang-gia/">Bảng giá</a>. So với Vercel, Supabase, Railway thì dùng <a href="/may-tinh-phi/">máy tính phí</a>.</p>
+<h2 id="so-voi-hosting-node-js-khac">So với hosting Node.js khác</h2>
+<p>Giá và tính năng lấy từ trang chính thức của từng bên ngày 23/12/2026.</p>
+<div class="table-scroll" tabindex="0"><table><thead><tr><th scope="col"></th><th scope="col">Embra</th><th scope="col"><a href="https://www.pavietnam.vn/vn/hosting/web-hosting-nodejs">P.A Vietnam NodeJS #0</a></th><th scope="col"><a href="https://www.hostinger.com/vn/nodejs-hosting">Hostinger Node.js</a></th></tr></thead><tbody><tr><td>Giá</td><td>Khoảng 171.000đ cho app nhỏ</td><td>98.000đ, còn 74.000đ nếu đăng ký 5 năm, chưa gồm VAT</td><td>69.900đ nếu trả trước 48 tháng (3.355.200đ), gia hạn 181.900đ</td></tr><tr><td>PostgreSQL</td><td>Có, mỗi app một database riêng</td><td>Có</td><td><a href="https://www.hostinger.com/support/which-databases-and-data-tools-are-supported-at-hostinger/">Không có trên gói này</a>: có MySQL, muốn PostgreSQL thì nối Supabase hoặc thuê VPS</td></tr><tr><td>RAM</td><td>Trả theo mức dùng, trần 2 GiB mỗi app</td><td>1,5 GB</td><td>3 GB</td></tr><tr><td>Backup</td><td>Liên tục, restore về một thời điểm trong 7 ngày</td><td>Hằng tuần, bản mới ghi đè bản cũ</td><td>Hằng ngày</td></tr><tr><td>Trả trước</td><td>Từ 100.000đ</td><td>Theo kỳ hạn</td><td>48 tháng để có giá trên</td></tr></tbody></table></div>
+<p>Cần rẻ nhất thì P.A Vietnam rẻ hơn Embra, và cũng có PostgreSQL. Tiền chênh của Embra nằm ở backup liên tục, chạy thử migration trên bản sao dữ liệu, và deploy bản mới mà bản cũ vẫn phục vụ trong lúc chờ.</p>
+<p>Biết quản trị Linux thì VPS cũng là lựa chọn tốt. Đổi lại, HTTPS, cập nhật máy, backup và restore là việc của bạn.</p>
+<h2 id="deploy-the-nao">Deploy thế nào?</h2>
+<ol class="st"><li>
+<p>Đăng nhập <a href="https://console.embra.cloud">console</a> bằng GitHub. Tài khoản GitHub phải tạo từ 30 ngày trở lên.</p>
+</li><li>
+<p>Thêm file <code>embra.toml</code> vào gốc repo:</p>
+<pre><code class="language-toml">[deploy]
+port = 3000
+health_path = "/healthz"
+migrations = "migrations"
+database = true</code></pre>
+</li><li>
+<p>Cho app nghe ở <code>0.0.0.0</code>, đọc <code>DATABASE_URL</code>, và có một đường dẫn trả về 200:</p>
+<pre><code class="language-js">import express from 'express';
+import pg from 'pg';
+
+const app = express();
+const pool = new pg.Pool({ connectionString: process.env.DATABASE_URL, max: 5 });
+// Thiếu dòng dưới, database ngắt kết nối là app tắt
+pool.on('error', (err) =&gt; console.error(err));
+
+app.get('/healthz', async (req, res) =&gt; {
+  await pool.query('SELECT 1');
+  res.json({ ok: true });
+});
+
+app.listen(process.env.PORT || 3000, '0.0.0.0');</code></pre>
+</li><li>
+<p>Đặt câu lệnh tạo bảng vào <code>migrations/0001_init.sql</code>.</p>
+</li><li>
+<p>Chọn repo trong console, bấm <strong>Tạo và deploy</strong>, chờ build xong rồi duyệt.</p>
+</li></ol>
+<p>App có link <code>*.onembra.com</code> kèm HTTPS. Các lần sau push lên GitHub là Embra tự build.</p>
+<p>Hay vấp nhất là chỗ tạo bảng: trên Embra app không có quyền đổi cấu trúc database. App đang tự tạo bảng lúc khởi động (<code>CREATE TABLE</code>, <code>synchronize: true</code>, <code>prisma migrate deploy</code>) thì phải chuyển phần đó sang thư mục <code>migrations</code>. Hướng dẫn cho <a href="https://docs.embra.cloud/framework/express/">Express</a>, <a href="https://docs.embra.cloud/framework/nestjs/">NestJS</a>, <a href="https://docs.embra.cloud/framework/nextjs/">Next.js</a>.</p>
+<p>Muốn xem một lần deploy thật, có cả lần hỏng: <a href="/engineering/deploy-la-gi/">Deploy là gì? Đưa app code bằng AI lên mạng</a>.</p>
+<h2 id="nhanh-co-nao">Nhanh cỡ nào?</h2>
+<p>Gọi API lấy danh sách bánh của app mẫu, mỗi lần gọi đọc PostgreSQL một lần:</p>
+<div class="table-scroll" tabindex="0"><table><thead><tr><th scope="col"></th><th scope="col">Số lần</th><th scope="col">Một nửa số lần nhanh hơn</th><th scope="col">90% số lần nhanh hơn</th><th scope="col">Chậm nhất</th></tr></thead><tbody><tr><td>Kết nối đang mở</td><td>120</td><td>13 ms</td><td>20 ms</td><td>102 ms</td></tr><tr><td>Mở kết nối mới</td><td>60</td><td>31 ms</td><td>46 ms</td><td>49 ms</td></tr></tbody></table></div>
+<p>Đo sáng 23/12/2026 từ một máy ở TP.HCM, một nhà mạng, app gần như không có người dùng. Chỗ khác hoặc lúc đông sẽ ra số khác.</p>
+<h2 id="embra-chua-lam-duoc-gi">Embra chưa làm được gì?</h2>
+<ul>
+<li><strong>Chạy trên một server, chưa có máy dự phòng.</strong> Server hỏng thì app dừng tới khi server chạy lại. Embra <a href="/terms/#uptime">cam kết uptime 99,9%</a> cho app production đang trả phí.</li>
+<li><strong>Mất dữ liệu tối đa 1–2 phút</strong> nếu ổ chứa database hỏng, vì backup được đẩy đi mỗi phút. Bản sao backup nằm ở Hà Nội.</li>
+<li><strong>Restore không lùi qua được một migration đã chạy.</strong> Trước migration có xoá cột hay xoá bảng thì export một bản trước.</li>
+<li><strong>File trong bucket chưa có bản sao ngoài server.</strong> File quan trọng thì giữ thêm một bản ở chỗ khác.</li>
+<li><strong>Không ghi file cạnh code được</strong>, trừ <code>/tmp</code>. Ảnh người dùng tải lên phải lưu vào bucket.</li>
+<li><strong>Không nối thẳng từ máy bạn vào database được.</strong> Database chỉ mở cho app trong cùng môi trường.</li>
+</ul>
+<p>Danh sách đầy đủ: <a href="https://docs.embra.cloud/kien-truc/gioi-han-he-thong/">Giới hạn hệ thống</a>.</p>
+<h2 id="hoi-dap">Hỏi đáp</h2>
+<h3 id="co-goi-mien-phi-khong">Có gói miễn phí không?</h3>
+<p>Không có gói miễn phí lâu dài. Dùng thử 14 ngày gồm một app và một PostgreSQL, chưa có domain riêng và cron. Hết 14 ngày mà chưa nạp tiền thì app tạm dừng, dữ liệu giữ thêm 30 ngày.</p>
+<h3 id="co-chay-websocket-khong">Có chạy WebSocket không?</h3>
+<p>Có. Thử ngày 23/12/2026, một kết nối gửi tin mỗi 15 giây và một kết nối im lặng đều giữ được đủ 30 phút tới lúc tự đóng.</p>
+<p>Mỗi lần deploy bản mới, kết nối đang mở bị cắt, nên code phía trình duyệt phải tự nối lại. Lúc thử, nối lại sau 1 giây là vào bản mới.</p>
+<h3 id="dung-prisma-duoc-khong">Dùng Prisma được không?</h3>
+<p>Được. Giữ <code>prisma generate</code> lúc build, bỏ <code>prisma migrate deploy</code> lúc chạy, và đưa SQL vào thư mục <code>migrations</code>. <a href="https://docs.embra.cloud/huong-dan/database-va-migration/#dùng-prisma">Cách làm</a>.</p>
+<h3 id="dang-chay-tren-vps-bang-docker-compose-hoac-pm2-thi-chuyen-sao">Đang chạy trên VPS bằng Docker Compose hoặc PM2 thì chuyển sao?</h3>
+<p>Lấy bản dump PostgreSQL, viết <code>embra.toml</code>, deploy, nạp dữ liệu rồi trỏ domain. <a href="https://docs.embra.cloud/chuyen-nha/tu-vps-docker-compose/">Các bước chuyển từ VPS</a>.</p>
+<h3 id="co-can-dockerfile-khong">Có cần Dockerfile không?</h3>
+<p>Không bắt buộc. Repo có <code>Dockerfile</code> thì Embra dùng nó, không có thì Embra tự nhận ra Node.js và build.</p>
+<p class="cta"><a class="btn" href="https://console.embra.cloud/">Dùng thử 14 ngày</a> <a href="/bang-gia/">Bảng giá</a></p>
+</article></main>
+<footer class="sf"><div class="sx sf-in"><div><a class="sb-brand" href="/" aria-label="Embra, trang chủ"><span class="sb-logo" aria-hidden="true"><svg viewBox="13.5 8 37 40" aria-hidden="true" focusable="false"><path fill="currentColor" d="M25.5 8L30.5 8L29.5 12L50.5 12L48.5 20L30.5 20L29.5 24L42.5 24L40.5 32L27.5 32L26.5 36L44.5 36L43.5 40L38.5 44L21.5 44L20.5 48L15.5 48L16.5 44L13.5 44L20.5 16L21.5 12L24.5 12Z"/></svg></span>Embra</a><p><a href="mailto:hello@embra.cloud">hello@embra.cloud</a></p></div><div><h3>Sản phẩm</h3><ul><li><a href="https://console.embra.cloud/">Đăng nhập</a></li><li><a href="/bang-gia/">Bảng giá</a></li><li><a href="/so-sanh/">So sánh</a></li><li><a href="https://status.embra.cloud/">Trạng thái</a></li></ul></div><div><h3>Tài nguyên</h3><ul><li><a href="https://docs.embra.cloud/">Tài liệu</a></li><li><a href="/engineering/">Engineering</a></li><li><a href="https://github.com/embra-labs/.github/blob/main/docs/changelog.md">Changelog</a></li><li><a href="/hoi-dap/">Hỏi đáp</a></li><li><a href="/llms.txt">llms.txt</a></li></ul></div><div><h3>Hỗ trợ</h3><ul><li><a href="https://github.com/embra-labs/.github/blob/main/SUPPORT.md">GitHub</a></li><li><a href="https://zalo.me/0329589421">Zalo</a></li><li><a href="https://t.me/hxuan190">Telegram</a></li></ul></div></div><div class="sx sf-legal"><span>© 2026 Embra.</span><span><a href="/terms/">Điều khoản</a> · <a href="/privacy/">Quyền riêng tư</a> · <a href="/chinh-sach-du-lieu.html">Dữ liệu cá nhân</a></span></div></footer>
+<script src="/nav.js?v=20261219" defer></script></body></html>
