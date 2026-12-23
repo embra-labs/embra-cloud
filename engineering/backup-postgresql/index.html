@@ -24,48 +24,48 @@ table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.6}th,td{p
 <main id="main"><p class="kicker">Engineering / Hướng dẫn thực hành</p><article><h1 id="backup-postgresql">Backup PostgreSQL: chưa restore thử thì chưa phải backup</h1>
 <p class="byline"><em>Hoàng Xuân · Xuất bản 02/11/2026 · Mọi lệnh chạy thử trên PostgreSQL 18.6 cùng ngày · Khoảng 8 phút đọc.</em></p>
 <aside class="key-points" aria-label="Kết luận chính"><p class="kp-title">Kết luận chính</p><ul>
-<li>Backup chỉ dùng được khi đã restore thử vào một server riêng và đối chiếu được dữ liệu.</li>
+<li>Backup chỉ tính là dùng được khi bạn đã restore thử vào một server riêng và đối chiếu thấy dữ liệu khớp.</li>
 <li>Dùng <code>pg_dump -Fc</code> cho dữ liệu và <code>pg_dumpall --globals-only</code> cho role: bản dump của một database không chứa role.</li>
-<li>Restore luôn kèm <code>--exit-on-error</code> và kiểm exit code. Thiếu role, <code>pg_restore</code> mặc định vẫn chạy hết, báo 4 lỗi rồi trả exit 1.</li>
+<li>Lúc restore thì luôn thêm <code>--exit-on-error</code> và kiểm exit code. Thiếu role, <code>pg_restore</code> mặc định vẫn chạy hết, báo 4 lỗi rồi trả exit 1.</li>
 <li>Mỗi lần backup là một file mới có ngày giờ, giữ nhiều ngày, và luôn có một bản nằm ngoài máy chứa database.</li>
 <li>Trong lab, database 665 MB dump trong 15 giây ra file 110 MB, restore trong 17 giây.</li>
 </ul></aside>
-<p>Một bản backup chưa từng restore thử mới chỉ là một file. Bài này đi qua bốn bước để file đó dùng được khi mất dữ liệu: dump đúng định dạng, restore thử và đối chiếu, giữ nhiều bản, chép ra ngoài máy.</p>
-<p>Mọi lệnh đã chạy trên PostgreSQL 18.6 ngày 02/11/2026, với database thử 200.000 khách và 3 triệu đơn hàng. Hướng dẫn dùng được với VPS, PaaS khác hay tự host; không cần tài khoản Embra.</p>
+<p>Một bản backup mà chưa từng restore thử thì mới chỉ là một file thôi. Bài này đi qua bốn bước để lúc mất dữ liệu thì file đó dùng được thật: dump đúng định dạng, restore thử rồi đối chiếu, giữ nhiều bản, và chép ra ngoài máy.</p>
+<p>Mọi lệnh trong bài mình đều đã chạy trên PostgreSQL 18.6 vào ngày 02/11/2026, với một database thử có 200.000 khách và 3 triệu đơn hàng. Bạn chạy trên VPS, trên PaaS khác hay tự host thì đều làm theo được, không cần có tài khoản Embra.</p>
 <details class="toc" open><summary>Trong bài này</summary><ul><li><a href="#chon-kieu-backup">Chọn kiểu backup trước</a></li><li><a href="#buoc-1">Bước 1: Dump đúng định dạng</a></li><li><a href="#buoc-2">Bước 2: Restore thử vào một server riêng</a></li><li><a href="#buoc-3">Bước 3: Mỗi ngày một file mới, giữ nhiều ngày</a></li><li><a href="#buoc-4">Bước 4: Chép một bản ra ngoài máy</a></li><li><a href="#pitr">Khi nào cần PITR</a></li><li><a href="#loi-hay-gap">Lỗi hay gặp</a></li><li><a href="#gioi-han">Giới hạn của hướng dẫn này</a></li><li><a href="#ghi-ket-qua">Ghi kết quả</a></li></ul></details>
 
 <h2 id="chon-kieu-backup">Chọn kiểu backup trước</h2>
-<p>Có hai cách chính. Chúng khác nhau ở chỗ bạn có thể mất bao nhiêu dữ liệu và restore được về lúc nào.</p>
+<p>Có hai cách chính. Chọn cách nào là tuỳ vào việc bạn chịu mất bao nhiêu dữ liệu, và cần restore về được lúc nào.</p>
 <div class="table-scroll"><table><thead><tr><th></th><th><code>pg_dump</code> định kỳ</th><th>Base backup + WAL (PITR)</th></tr></thead><tbody>
 <tr><td>Có thể mất</td><td>Mọi thay đổi sau lần dump gần nhất; dump mỗi ngày thì tới 24 giờ</td><td>Phần WAL chưa kịp đẩy đi, thường vài phút trở xuống</td></tr>
 <tr><td>Restore về</td><td>Đúng lúc dump</td><td>Một thời điểm bất kỳ trong khoảng còn giữ</td></tr>
 <tr><td>Phạm vi</td><td>Một database</td><td>Cả cluster</td></tr>
 <tr><td>Công cụ</td><td><code>pg_dump</code>, <code>pg_restore</code> có sẵn</td><td><code>archive_command</code>, thường dùng pgBackRest hoặc WAL-G</td></tr>
 </tbody></table></div>
-<p>App nhỏ, mất tối đa một ngày dữ liệu vẫn chấp nhận được: bắt đầu với <code>pg_dump</code> hằng ngày như bài này. Không chấp nhận được: xem phần <a href="#pitr">PITR</a>. Cả hai cách đều cần bước restore thử bên dưới.</p>
+<p>Nếu app nhỏ, và lỡ có mất tối đa một ngày dữ liệu bạn vẫn chịu được, thì cứ bắt đầu với <code>pg_dump</code> hằng ngày như trong bài này. Còn không chịu được thì bạn xem phần <a href="#pitr">PITR</a>. Cách nào thì cũng cần phải restore thử như bên dưới.</p>
 
 <h2 id="buoc-1">Bước 1: Dump đúng định dạng</h2>
 <pre><code class="language-bash">pg_dump -Fc -d shop -f shop.dump
 pg_dumpall --globals-only -f globals.sql
 </code></pre>
-<p><code>-Fc</code> (custom format) nén sẵn và cho <code>pg_restore</code> chạy song song hoặc chọn từng bảng để restore. Trong lab, database 665 MB cho file 110 MB sau 15 giây. Cùng dữ liệu xuất dạng SQL thường (<code>pg_dump &gt; shop.sql</code>) là 371 MB văn bản.</p>
-<p><code>pg_dump</code> lấy một ảnh nhất quán và không chặn đọc hay ghi của app. Nó giữ lock <code>ACCESS SHARE</code> trên các bảng tới khi dump xong, nên lệnh cần lock độc quyền như <code>ALTER TABLE</code> sẽ phải chờ, và truy vấn tới bảng đó xếp hàng sau lệnh ấy. Tránh chạy migration trong giờ backup.</p>
+<p><code>-Fc</code> (custom format) nén sẵn và cho <code>pg_restore</code> chạy song song hoặc chọn từng bảng để restore. Trong lab của mình thì database 665 MB dump mất 15 giây, ra file 110 MB. Cũng dữ liệu đó mà xuất ra dạng SQL thường (<code>pg_dump &gt; shop.sql</code>) thì là 371 MB văn bản.</p>
+<p><code>pg_dump</code> lấy một ảnh nhất quán và không chặn đọc hay ghi của app. Nó giữ lock <code>ACCESS SHARE</code> trên các bảng tới khi dump xong, nên lệnh cần lock độc quyền như <code>ALTER TABLE</code> sẽ phải chờ, và truy vấn tới bảng đó xếp hàng sau lệnh ấy. Vì vậy bạn nên tránh chạy migration trong giờ backup.</p>
 <p>Bản dump của một database không chứa role và quyền ở cấp cluster; <code>globals.sql</code> giữ phần đó. Dùng <code>pg_dump</code> cùng hoặc mới hơn major version của server.</p>
-<p>Mật khẩu kết nối nên nằm trong <code>~/.pgpass</code> (quyền 0600), không ghi vào lệnh. Mật khẩu trong lệnh sẽ nằm lại trong lịch sử shell và danh sách process.</p>
+<p>Mật khẩu kết nối thì nên để trong <code>~/.pgpass</code> (quyền 0600), đừng ghi vào lệnh, vì nó sẽ nằm lại trong lịch sử shell và trong danh sách process.</p>
 
 <h2 id="buoc-2">Bước 2: Restore thử vào một server riêng</h2>
-<p>Restore vào một server khác, không phải database production. Tạo role trước, rồi database, rồi mới restore:</p>
+<p>Bạn restore vào một server khác, đừng đụng vào database production. Tạo role trước, rồi tới database, sau đó mới restore:</p>
 <pre><code class="language-bash">psql -d postgres -f globals.sql
 createdb -O app_owner shop_verify
 pg_restore --exit-on-error -j 4 -d shop_verify shop.dump
 echo $?   # phải là 0
 </code></pre>
-<p><code>globals.sql</code> báo role <code>postgres</code> đã tồn tại là bình thường. Trong lab, restore với 4 tiến trình mất 17 giây và trả exit 0.</p>
+<p>Nếu <code>globals.sql</code> có báo là role <code>postgres</code> đã tồn tại thì cũng bình thường. Trong lab, restore với 4 tiến trình mất 17 giây và trả exit 0.</p>
 <h3 id="exit-on-error">Vì sao phải có <code>--exit-on-error</code></h3>
 <p>Lần thử đầu, mình restore vào một server chưa có role <code>app_owner</code> và không dùng cờ này. <code>pg_restore</code> vẫn chạy tới cuối và nạp đủ 3 triệu đơn. Nó in 4 lỗi <code>role "app_owner" does not exist</code>, rồi trả exit 1.</p>
-<p>Dữ liệu đủ nhưng chủ sở hữu bảng sai. Một script chỉ xem "đã chạy xong" sẽ coi đó là thành công. Với <code>--exit-on-error</code>, lỗi đầu tiên dừng restore ngay và exit code khác 0.</p>
+<p>Dữ liệu thì đủ, nhưng chủ sở hữu của bảng lại sai. Script nào mà chỉ xem "đã chạy xong" thì sẽ coi như vậy là thành công. Còn có <code>--exit-on-error</code> thì vừa gặp lỗi đầu tiên là restore dừng ngay, và exit code sẽ khác 0.</p>
 <h3 id="doi-chieu">Đối chiếu dữ liệu, không chỉ đếm dòng</h3>
-<p>Exit 0 chỉ nói restore không lỗi. Để biết dữ liệu đúng, chạy cùng một truy vấn trên nguồn và trên bản restore, rồi so kết quả:</p>
+<p>Exit 0 thì chỉ cho bạn biết là restore không bị lỗi. Còn muốn biết dữ liệu có đúng không thì bạn chạy cùng một truy vấn trên nguồn và trên bản restore, rồi so kết quả với nhau:</p>
 <pre><code class="language-sql">SELECT (SELECT count(*) FROM customers),
        (SELECT count(*) FROM orders),
        (SELECT sum(total) FROM orders),
@@ -73,13 +73,13 @@ echo $?   # phải là 0
        (SELECT md5(string_agg(code || total, ',' ORDER BY id))
           FROM orders WHERE id % 1000 = 0);
 </code></pre>
-<p>Trong lab, hai bên khớp: 200.000 khách, 3.000.000 đơn, cùng tổng tiền, cùng mã đơn lớn nhất, cùng md5 của mẫu 1/1000 đơn. Thêm một mã đơn bạn biết trước, như <code>DH000123456</code>, và so từng trường.</p>
-<p>Lab không có ghi đồng thời lúc dump. Database đang chạy thì số trên nguồn sẽ tăng sau đó; khi ấy so trên các đơn tạo trước giờ dump.</p>
-<p>Ghi lại thời gian restore. Đó gần với thời gian app phải dừng nếu phải restore thật.</p>
+<p>Trong lab, hai bên khớp: 200.000 khách, 3.000.000 đơn, cùng tổng tiền, cùng mã đơn lớn nhất, cùng md5 của mẫu 1/1000 đơn. Bạn nên lấy thêm một mã đơn mà mình đã biết trước, ví dụ <code>DH000123456</code>, rồi so từng trường.</p>
+<p>Trong lab thì lúc dump không có ai ghi vào. Còn với database đang chạy thì số trên nguồn sẽ tiếp tục tăng, nên bạn chỉ so những đơn được tạo trước giờ dump.</p>
+<p>Bạn cũng nên ghi lại thời gian restore, vì nếu phải restore thật thì app cũng sẽ dừng gần chừng đó thời gian.</p>
 
 <h2 id="buoc-3">Bước 3: Mỗi ngày một file mới, giữ nhiều ngày</h2>
-<p>Lỗi hay gặp nhất là cron ghi đè cùng một file mỗi đêm. Nếu bản đó hỏng, hoặc dữ liệu đã sai từ hôm qua, bạn không còn bản nào cũ hơn.</p>
-<p>Script dưới tạo file mới theo giờ UTC, ghi checksum, rồi xoá bản quá hạn:</p>
+<p>Lỗi hay gặp nhất là để cron đêm nào cũng ghi đè lên cùng một file. Lỡ mà bản đó bị hỏng, hoặc dữ liệu đã sai từ hôm qua, thì bạn không còn bản nào cũ hơn để lấy lại.</p>
+<p>Script dưới đây sẽ tạo file mới theo giờ UTC, ghi checksum, rồi xoá mấy bản đã quá hạn:</p>
 <pre><code class="language-bash">#!/bin/sh
 set -eu
 DB=${1:?database name}
@@ -100,12 +100,12 @@ echo "ok $FILE"
 <pre><code class="language-cron"># /etc/cron.d/pg-backup: 02:15 mỗi đêm, giữ 14 ngày
 15 2 * * * postgres BACKUP_DIR=/var/backups/pg KEEP_DAYS=14 /usr/local/bin/backup.sh shop
 </code></pre>
-<p>Dump vào tên tạm <code>.part</code> rồi mới đổi tên, nên một lần dump dở không trông như file hoàn chỉnh. <code>set -e</code> dừng script với exit khác 0 khi <code>pg_dump</code> lỗi, trước khi kịp xoá bản cũ; file <code>.part</code> còn lại là dấu vết của lần lỗi đó.</p>
+<p>Script dump vào tên tạm <code>.part</code> trước rồi mới đổi tên, nên lỡ có dump dở thì bạn cũng không nhầm nó với file hoàn chỉnh. <code>set -e</code> dừng script với exit khác 0 khi <code>pg_dump</code> lỗi, trước khi kịp xoá bản cũ; file <code>.part</code> còn lại là dấu vết của lần lỗi đó.</p>
 <p>Trong lab, với <code>KEEP_DAYS=7</code> và 10 bản cũ giả lập, script giữ lại 7 bản: 6 bản cũ và bản mới. Chạy lần hai ngay sau đó vẫn tạo file mới, không ghi đè.</p>
-<p>Đặt thêm một cảnh báo khi file mới nhất cũ hơn 26 giờ. Cảnh báo đó bắt được trường hợp cron đã ngừng chạy mà không ai biết.</p>
+<p>Bạn nên đặt thêm một cảnh báo khi file mới nhất đã cũ hơn 26 giờ. Nhờ vậy mà cron có ngừng chạy thì bạn sẽ biết.</p>
 
 <h2 id="buoc-4">Bước 4: Chép một bản ra ngoài máy</h2>
-<p>Backup nằm cùng máy với database sẽ mất cùng lúc khi máy hỏng, bị xoá nhầm hay bị chiếm quyền. Giữ ít nhất một bản ở nơi khác, ví dụ object storage S3-compatible ở nhà cung cấp hoặc region khác.</p>
+<p>Backup mà nằm chung máy với database thì khi máy hỏng, bị xoá nhầm hay bị chiếm quyền là mất cả hai cùng lúc. Bạn nên giữ ít nhất một bản ở nơi khác, ví dụ object storage S3-compatible ở nhà cung cấp hoặc region khác.</p>
 <pre><code class="language-bash">export RCLONE_CONFIG_OFFSITE_TYPE=s3
 export RCLONE_CONFIG_OFFSITE_PROVIDER=Other
 export RCLONE_CONFIG_OFFSITE_ENDPOINT=https://s3.example.com
@@ -115,12 +115,12 @@ rclone copy /var/backups/pg offsite:my-pg-backups --include '*.dump' --include '
 rclone check /var/backups/pg offsite:my-pg-backups --one-way --download --include '*.dump'
 </code></pre>
 <p><code>rclone check --download</code> tải lại từng file để so nội dung, không chỉ so kích thước. Trong lab, đích là <code>rclone serve s3</code> chạy cục bộ thay cho dịch vụ thật; kết quả 8 file khớp.</p>
-<p>Khoá truy cập chỉ nên có quyền ghi vào đúng một bucket. Bật versioning hoặc object lock trên bucket để ai chiếm được máy cũng không xoá được bản sao. Dữ liệu có thông tin khách thì mã hoá file trước khi gửi đi.</p>
+<p>Khoá truy cập chỉ nên có quyền ghi vào đúng một bucket. Bật versioning hoặc object lock trên bucket để ai chiếm được máy cũng không xoá được bản sao. Nếu dữ liệu có thông tin của khách thì bạn nhớ mã hoá file trước khi gửi đi.</p>
 
 <h2 id="pitr">Khi nào cần PITR</h2>
-<p><code>pg_dump</code> mất mọi thay đổi sau lần dump. Nếu app nhận đơn hay thanh toán, mất một ngày thường không chấp nhận được.</p>
-<p>PITR (point-in-time recovery) giữ một base backup cộng chuỗi WAL, nhật ký mọi thay đổi. Nhờ đó bạn restore được về một thời điểm cụ thể, ví dụ một phút trước lệnh <code>DELETE</code> nhầm.</p>
-<p>Tự cấu hình được bằng <code>archive_command</code> theo tài liệu PostgreSQL. Phần giữ chuỗi WAL liền mạch, xoay vòng và restore nên giao cho công cụ như pgBackRest hoặc WAL-G. Restore thử và bản sao ngoài máy vẫn cần như trên.</p>
+<p>Dùng <code>pg_dump</code> thì mọi thay đổi sau lần dump cuối đều sẽ mất. App mà có nhận đơn hay thanh toán thì mất một ngày dữ liệu thường là không chịu được.</p>
+<p>PITR (point-in-time recovery) giữ một base backup cộng chuỗi WAL, nhật ký mọi thay đổi. Nhờ vậy mà bạn restore được về đúng một thời điểm, ví dụ như một phút trước khi lỡ chạy nhầm lệnh <code>DELETE</code>.</p>
+<p>Bạn có thể tự cấu hình bằng <code>archive_command</code> theo tài liệu PostgreSQL. Nhưng phần giữ cho chuỗi WAL liền mạch, xoay vòng rồi restore thì nên giao cho công cụ như pgBackRest hoặc WAL-G. Dùng cách này thì vẫn phải restore thử và có bản sao ngoài máy như ở trên.</p>
 <p class="context-cta"><strong>Database chạy trên Embra:</strong> WAL được đẩy vào backup ít nhất mỗi phút, bản đầy đủ chạy mỗi 7 ngày, và mỗi 7 ngày Embra tự restore thử từ backup rồi hiện kết quả trên console. Backup còn được chép khoảng mỗi phút sang object storage tại Hà Nội, ngoài server chạy database. Chi tiết ở <a href="https://docs.embra.cloud/huong-dan/rollback-va-khoi-phuc/">tài liệu backup và khôi phục</a>.</p>
 
 <h2 id="loi-hay-gap">Lỗi hay gặp</h2>
@@ -135,11 +135,11 @@ rclone check /var/backups/pg offsite:my-pg-backups --one-way --download --includ
 </ul>
 
 <h2 id="gioi-han">Giới hạn của hướng dẫn này</h2>
-<p>Lab chạy trên một máy dev (8 vCPU, 30 GiB RAM, SSD), dữ liệu tổng hợp 665 MB, không có ghi đồng thời lúc dump. Thời gian trên database thật phụ thuộc kích thước, index và đĩa; hãy đo trên dữ liệu của bạn.</p>
+<p>Lab chạy trên một máy dev (8 vCPU, 30 GiB RAM, SSD), dữ liệu tổng hợp 665 MB, không có ghi đồng thời lúc dump. Trên database thật thì thời gian còn tuỳ vào kích thước, index và đĩa, nên bạn cần đo lại trên dữ liệu của mình.</p>
 <p>Đích offsite trong lab là <code>rclone serve s3</code> cục bộ, không phải dịch vụ thật. Bài không thay runbook PITR cho hệ thống của bạn.</p>
 
 <h2 id="ghi-ket-qua">Ghi kết quả</h2>
-<p>Bảng dưới là mẫu để tự điền, không phải kết quả của Embra. "Chưa chạy" khác với "đạt".</p>
+<p>Bảng dưới đây là mẫu để bạn tự điền, không phải là kết quả của Embra. Mục nào chưa chạy thì cứ ghi "chưa chạy", đừng ghi là "đạt".</p>
 <div class="table-scroll"><table><thead><tr><th>Phép kiểm</th><th>Bằng chứng cần lưu</th><th>Kết quả của bạn</th></tr></thead><tbody>
 <tr><td>Dump</td><td>File mới có ngày giờ, checksum, exit 0</td><td>Chưa chạy</td></tr>
 <tr><td>Role</td><td><code>globals.sql</code> có các role app dùng</td><td>Chưa chạy</td></tr>
