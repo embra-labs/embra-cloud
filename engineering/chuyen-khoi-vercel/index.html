@@ -22,13 +22,13 @@ table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.6}th,td{p
 <link rel="stylesheet" href="/fonts/console.css?v=20261213"><link rel="stylesheet" href="/site.css?v=20261213"></head>
 <body><a class="skip" href="#main">Đến nội dung</a><header class="sb"><div class="sx"><a class="sb-brand" href="/" aria-label="Embra, trang chủ"><span class="sb-logo" aria-hidden="true"><svg viewBox="13.5 8 37 40" aria-hidden="true" focusable="false"><path fill="currentColor" d="M25.5 8L30.5 8L29.5 12L50.5 12L48.5 20L30.5 20L29.5 24L42.5 24L40.5 32L27.5 32L26.5 36L44.5 36L43.5 40L38.5 44L21.5 44L20.5 48L15.5 48L16.5 44L13.5 44L20.5 16L21.5 12L24.5 12Z"/></svg></span>Embra</a><nav class="sb-links" aria-label="Chính"><a href="/bang-gia/">Bảng giá</a><a href="/so-sanh/">So sánh</a><a href="/engineering/" aria-current="page">Engineering</a><a href="https://docs.embra.cloud/">Tài liệu</a><a href="/hoi-dap/">Hỏi đáp</a></nav><span class="sb-sp"></span><a class="sb-lang" href="/en/" hreflang="en" lang="en">English</a><a class="sb-btn line sb-login" href="https://console.embra.cloud/">Đăng nhập</a><a class="sb-btn dark" href="https://console.embra.cloud/">Dùng thử</a><button class="sb-menu" type="button" aria-expanded="false" aria-controls="sb-drop" aria-label="Menu"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 5h12M2 11h12"/></svg></button></div><div class="sb-drop" id="sb-drop"><a href="/bang-gia/">Bảng giá</a><a href="/so-sanh/">So sánh</a><a href="/engineering/">Engineering</a><a href="https://docs.embra.cloud/">Tài liệu</a><a href="/hoi-dap/">Hỏi đáp</a><a href="https://console.embra.cloud/">Đăng nhập</a><a href="/en/" hreflang="en" lang="en">English</a></div></header>
 <main id="main"><p class="kicker">Engineering / Hướng dẫn thực hành</p><article><h1>Chuyển app Next.js có Postgres khỏi Vercel: kiểm gì trước ngày đổi DNS?</h1>
-<p class="byline"><em>Hoàng Xuân · Xuất bản 21/10/2026 · Đối chiếu tài liệu Next.js, Vercel và PostgreSQL cùng ngày · Khoảng 7 phút đọc.</em></p><aside class="key-points" aria-label="Kết luận chính"><p class="kp-title">Kết luận chính</p><ul><li>Kiểm kê trước những gì Vercel đang làm thay bạn: biến môi trường, integration, cron, domain, cache/ISR, preview.</li><li>Next.js chạy ngoài Vercel với <code>output: 'standalone'</code>; nhớ chép <code>public</code> và <code>.next/static</code>, build lại khi đổi biến <code>NEXT_PUBLIC_</code>.</li><li>Chuyển database bằng <code>pg_dump</code>/<code>pg_restore</code> hai lần: một lần diễn tập để đo thời gian, một lần thật trong cửa sổ dừng ghi.</li><li>Hạ TTL trước 24–48 giờ, có HTTPS ở nơi mới trước khi đổi DNS, giữ deployment cũ và database cũ chỉ đọc làm đường quay lại.</li></ul></aside>
-<p>Phần khó của việc rời Vercel thường không phải build app ở nơi khác. Phần khó là những việc Vercel đang làm thay bạn mà không ai ghi lại, và database phải chuyển sang mà không mất đơn hàng được ghi trong lúc chuyển.</p><p>Bài này đi qua bốn bước: kiểm kê, build chạy ngoài Vercel, chuyển database có diễn tập, đổi DNS có đường quay lại.</p>
-<p>Hướng dẫn dùng được khi bạn chuyển sang VPS, một PaaS khác hay tự host. Không cần tài khoản Embra.</p>
+<p class="byline"><em>Hoàng Xuân · Xuất bản 21/10/2026 · Đối chiếu tài liệu Next.js, Vercel và PostgreSQL cùng ngày · Khoảng 7 phút đọc.</em></p><aside class="key-points" aria-label="Kết luận chính"><p class="kp-title">Kết luận chính</p><ul><li>Trước tiên là kiểm kê xem Vercel đang làm thay bạn những gì: biến môi trường, integration, cron, domain, cache/ISR, preview.</li><li>Next.js chạy ngoài Vercel với <code>output: 'standalone'</code>; bạn nhớ chép cả <code>public</code> và <code>.next/static</code>, và phải build lại mỗi khi đổi biến <code>NEXT_PUBLIC_</code>.</li><li>Chuyển database bằng <code>pg_dump</code>/<code>pg_restore</code> hai lần. Lần đầu là diễn tập để đo thời gian, lần sau mới là chuyển thật, trong lúc app dừng ghi.</li><li>Hạ TTL trước 24–48 giờ, nơi mới phải có HTTPS rồi mới đổi DNS, và giữ lại deployment cũ cùng database cũ ở chế độ chỉ đọc để còn có đường quay lại.</li></ul></aside>
+<p>Rời Vercel thì việc build app ở nơi khác thường không khó. Khó là ở mấy việc Vercel vẫn đang làm thay bạn mà không ai ghi lại, và ở chỗ chuyển database sang sao cho không mất những đơn hàng được ghi đúng lúc đang chuyển.</p><p>Bài này đi qua bốn bước: kiểm kê, build cho app chạy được ngoài Vercel, chuyển database có diễn tập trước, rồi đổi DNS mà vẫn còn đường quay lại.</p>
+<p>Bạn chuyển sang VPS, sang một PaaS khác hay tự host thì đều làm theo được, không cần có tài khoản Embra.</p>
 <details class="toc" open><summary>Trong hướng dẫn này</summary><ul><li><a href="#kiem-ke">1. Kiểm kê những gì Vercel đang làm thay bạn</a></li><li><a href="#build">2. Build Next.js chạy được ngoài Vercel</a></li><li><a href="#nhieu-instance">Khi chạy nhiều instance</a></li><li><a href="#database">3. Chuyển database có diễn tập</a></li><li><a href="#dns">4. Đổi DNS có đường quay lại</a></li><li><a href="#checklist">Ghi kết quả trước ngày chuyển</a></li></ul></details>
 
 <h2 id="kiem-ke">1. Kiểm kê những gì Vercel đang làm thay bạn</h2>
-<p>Mở dashboard của project và ghi lại từng mục dưới đây. Mỗi dòng “có” là một việc nơi mới phải làm được, hoặc bạn phải tự làm.</p>
+<p>Bạn mở dashboard của project ra rồi ghi lại từng mục dưới đây. Dòng nào mà “có” thì tức là nơi mới cũng phải làm được việc đó, còn không thì bạn phải tự làm.</p>
 <div class="table-scroll" tabindex="0" role="region" aria-label="Bảng kiểm kê, có thể cuộn ngang"><table>
 <thead><tr><th>Ở Vercel</th><th>Cần kiểm</th><th>Nơi mới phải có</th></tr></thead>
 <tbody>
@@ -39,61 +39,61 @@ table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.6}th,td{p
 <tr><td>Image Optimization, cache, ISR</td><td>Trang nào dùng <code>revalidate</code>, ảnh nào qua <code>next/image</code></td><td>Xem <a href="#build">bước 2</a></td></tr>
 <tr><td>Preview Deployments</td><td>Team có dùng link preview cho mỗi pull request không</td><td>Môi trường preview, nếu vẫn cần</td></tr>
 </tbody></table></div>
-<p>Nếu database của bạn từng là Vercel Postgres, nó <a href="https://vercel.com/docs/postgres">đã được chuyển sang Neon từ 12/2024</a>. Chuỗi kết nối hiện trỏ tới Neon; bạn có thể giữ database ở đó và chỉ chuyển app, hoặc chuyển cả hai.</p>
+<p>Nếu database của bạn từng là Vercel Postgres, nó <a href="https://vercel.com/docs/postgres">đã được chuyển sang Neon từ 12/2024</a>. Chuỗi kết nối hiện giờ đang trỏ tới Neon, nên bạn có thể để database ở đó rồi chỉ chuyển app thôi, hoặc là chuyển cả hai.</p>
 
 <h2 id="build">2. Build Next.js chạy được ngoài Vercel</h2>
-<p>Next.js chạy bằng <code>next start</code> trên một server Node.js có <a href="https://nextjs.org/docs/app/guides/self-hosting">Image Optimization, Proxy và ISR hoạt động không cần cấu hình thêm</a>. Để đóng gói gọn vào container, bật <code>output: 'standalone'</code>:</p>
+<p>Next.js chạy bằng <code>next start</code> trên một server Node.js có <a href="https://nextjs.org/docs/app/guides/self-hosting">Image Optimization, Proxy và ISR hoạt động không cần cấu hình thêm</a>. Muốn đóng gói cho gọn vào container thì bạn bật <code>output: 'standalone'</code>:</p>
 <pre><code class="language-js">// next.config.js
 module.exports = {
   output: 'standalone',
 }</code></pre>
-<p>Build sẽ tạo <code>.next/standalone</code> kèm <code>server.js</code>. Thư mục này <a href="https://nextjs.org/docs/app/api-reference/config/next-config-js/output">không tự chép <code>public</code> và <code>.next/static</code></a>; thiếu bước này, trang chạy nhưng CSS, JS và ảnh trả 404:</p>
+<p>Build sẽ tạo <code>.next/standalone</code> kèm <code>server.js</code>. Thư mục này <a href="https://nextjs.org/docs/app/api-reference/config/next-config-js/output">không tự chép <code>public</code> và <code>.next/static</code></a>; nếu quên bước này thì trang vẫn chạy, nhưng CSS, JS và ảnh sẽ trả về 404:</p>
 <pre><code class="language-bash">cp -r public .next/standalone/ &amp;&amp; cp -r .next/static .next/standalone/.next/
 PORT=3000 HOSTNAME=0.0.0.0 node .next/standalone/server.js</code></pre>
-<p>Bốn điểm hay lỗi khi rời Vercel:</p>
+<p>Có bốn chỗ hay bị lỗi khi rời Vercel:</p>
 <ul>
-<li><strong>Biến <code>NEXT_PUBLIC_</code> được nhúng vào bundle lúc build.</strong> Đổi giá trị ở runtime không có tác dụng; phải build lại cho từng môi trường. Biến không có tiền tố chỉ đọc ở server; giá trị lúc chạy chỉ có tác dụng khi trang render động, còn trang prerender dùng giá trị lúc build.</li>
-<li><strong>Đặt reverse proxy phía trước.</strong> Tài liệu Next.js khuyến nghị dùng reverse proxy như nginx thay vì mở thẳng server ra internet. Nếu dùng nginx và có streaming, tắt buffering (header <code>X-Accel-Buffering: no</code>), nếu không trang sẽ chờ render xong mới trả.</li>
-<li><strong>Image Optimization trên Linux glibc.</strong> Image Optimization có thể dùng nhiều bộ nhớ và cần <a href="https://sharp.pixelplumbing.com/install#linux-memory-allocator">cấu hình thêm cho sharp</a>. Theo dõi RAM của container trong vài ngày đầu.</li>
-<li><strong>Tắt server cho đúng.</strong> Gửi <code>SIGTERM</code> và chờ 10–30 giây để request đang chạy và callback <code>after()</code> hoàn tất.</li>
+<li><strong>Biến <code>NEXT_PUBLIC_</code> được nhúng vào bundle lúc build.</strong> Bạn có đổi giá trị ở runtime thì cũng không có tác dụng, mà phải build lại cho từng môi trường. Biến không có tiền tố chỉ đọc ở server; giá trị lúc chạy chỉ có tác dụng khi trang render động, còn trang prerender dùng giá trị lúc build.</li>
+<li><strong>Đặt reverse proxy phía trước.</strong> Tài liệu Next.js khuyến nghị dùng reverse proxy như nginx thay vì mở thẳng server ra internet. Nếu bạn dùng nginx và có streaming thì nhớ tắt buffering (header <code>X-Accel-Buffering: no</code>), không thì trang sẽ phải chờ render xong hết rồi mới trả về.</li>
+<li><strong>Image Optimization trên Linux glibc.</strong> Image Optimization có thể dùng nhiều bộ nhớ và cần <a href="https://sharp.pixelplumbing.com/install#linux-memory-allocator">cấu hình thêm cho sharp</a>. Nên vài ngày đầu bạn để ý RAM của container một chút.</li>
+<li><strong>Tắt server cho đúng.</strong> Bạn gửi <code>SIGTERM</code> rồi chờ khoảng 10–30 giây, để những request đang chạy và callback <code>after()</code> làm xong đã.</li>
 </ul>
 
 <h3 id="nhieu-instance">Khi chạy nhiều instance</h3>
-<p>Cache và ISR mặc định nằm trên đĩa của từng instance. Một instance với đĩa bền vững thì chạy đúng ngay. Từ hai instance trở lên, hoặc khi đĩa không bền, cần thêm:</p>
+<p>Mặc định thì cache và ISR nằm trên đĩa của từng instance. Nếu chỉ có một instance và đĩa bền vững thì chạy đúng luôn. Còn từ hai instance trở lên, hoặc khi đĩa không bền, thì bạn cần có thêm:</p>
 <ul>
 <li>Một <a href="https://nextjs.org/docs/app/guides/self-hosting#configuring-caching"><code>cacheHandler</code></a> dùng chung (ví dụ Redis), nếu không mỗi instance giữ bản cache riêng và <code>revalidateTag</code> chỉ xoá cache trên một instance.</li>
 <li>Cùng một <code>NEXT_SERVER_ACTIONS_ENCRYPTION_KEY</code> cho mọi instance, nếu không sẽ gặp lỗi “Failed to find Server Action”.</li>
 <li>Một <code>deploymentId</code> để khi deploy cuốn chiếu, trình duyệt đang mở bản cũ được tải lại sang bản mới thay vì gọi asset hoặc Server Action không còn tồn tại.</li>
 </ul>
-<p>Nếu app nhỏ, một instance kèm restart tự động thường đơn giản hơn nhiều so với việc dựng đủ các phần trên.</p>
+<p>App nhỏ thì cứ chạy một instance, có tự động restart, thường là đơn giản hơn nhiều so với việc dựng đủ mấy phần ở trên.</p>
 
 <h2 id="database">3. Chuyển database có diễn tập</h2>
-<p>Với database cỡ vài GB, cách dễ kiểm nhất là <code>pg_dump</code> rồi <code>pg_restore</code>. <code>pg_dump</code> <a href="https://www.postgresql.org/docs/18/app-pgdump.html">tạo bản xuất nhất quán và không chặn người đọc hay ghi</a>, nhưng bản xuất chỉ chứa dữ liệu tới thời điểm bắt đầu dump. Đơn ghi sau đó không có trong bản này.</p>
-<p>Vì vậy hãy làm hai lần: một lần diễn tập, một lần thật.</p>
+<p>Với database cỡ vài GB thì cách dễ kiểm nhất là <code>pg_dump</code> rồi <code>pg_restore</code>. <code>pg_dump</code> <a href="https://www.postgresql.org/docs/18/app-pgdump.html">tạo bản xuất nhất quán và không chặn người đọc hay ghi</a>, nhưng bản xuất đó chỉ có dữ liệu tới lúc bắt đầu dump thôi. Đơn nào ghi sau lúc đó thì sẽ không có trong bản này.</p>
+<p>Vì vậy bạn nên làm hai lần, một lần diễn tập trước rồi mới tới lần thật.</p>
 <ol>
 <li><strong>Kiểm phiên bản.</strong> Server đích nên cùng hoặc mới hơn major version của nguồn. Dùng <code>pg_dump</code> cùng major với server đích; nó từ chối dump từ server mới hơn chính nó, và bản dump không chắc nạp được vào server cũ hơn. Khác major thì thêm <code>--quote-all-identifiers</code>. Ghi lại các extension đang dùng (<code>\dx</code>) và kiểm nơi mới có đủ.</li>
-<li><strong>Diễn tập.</strong> Dump database đang chạy, restore vào database trống ở nơi mới, trỏ một bản app thử vào đó. Đọc lại vài bản ghi cụ thể bạn biết trước (mã đơn, tổng tiền), không chỉ đếm số dòng. Ghi lại thời gian dump và restore.</li>
-<li><strong>Chọn cửa sổ dừng ghi.</strong> Thời gian diễn tập cho biết app cần dừng ghi bao lâu. Báo trước cho người dùng; bật chế độ chỉ đọc hoặc trang bảo trì cho các route ghi.</li>
-<li><strong>Chuyển thật.</strong> Dừng ghi, dump lần cuối, restore, chạy lại bước đối chiếu, rồi mới trỏ app mới vào database mới.</li>
+<li><strong>Diễn tập.</strong> Dump database đang chạy, restore vào database trống ở nơi mới, trỏ một bản app thử vào đó. Bạn đọc lại vài bản ghi cụ thể mà mình đã biết trước (mã đơn, tổng tiền), chứ đừng chỉ đếm số dòng. Nhớ ghi lại thời gian dump và restore.</li>
+<li><strong>Chọn cửa sổ dừng ghi.</strong> Nhìn vào thời gian diễn tập là bạn biết app cần dừng ghi bao lâu. Bạn báo trước cho người dùng, rồi bật chế độ chỉ đọc hoặc trang bảo trì cho các route ghi.</li>
+<li><strong>Chuyển thật.</strong> Bạn dừng ghi, dump lần cuối, restore, chạy lại bước đối chiếu, xong hết rồi mới trỏ app mới vào database mới.</li>
 </ol>
 <pre><code class="language-bash"># Định dạng custom để pg_restore chọn lọc được
 pg_dump --format=custom --dbname="$SOURCE_URL" --file=app.dump
 # Bỏ owner và GRANT của role ở nơi cũ; dừng ngay khi có lỗi, áp trong một transaction
 pg_restore --no-owner --no-privileges --exit-on-error --single-transaction \
   --dbname="$TARGET_URL" app.dump</code></pre>
-<p>Mặc định <code>pg_restore</code> chạy tiếp khi gặp lỗi, nên một restore “xong” vẫn có thể thiếu bảng; <code>--exit-on-error</code> làm lỗi hiện ra ngay. Nếu nguồn là Neon, dùng chuỗi kết nối direct, không qua pooler.</p><p>Đọc chuỗi kết nối từ biến môi trường, không dán mật khẩu vào lệnh để tránh lưu vào lịch sử shell. Nếu không chấp nhận được thời gian dừng ghi, bạn cần replication (ví dụ logical replication) thay vì dump; việc đó phức tạp hơn và nên diễn tập riêng.</p>
-<p>Sau khi chuyển, giữ database cũ ở chế độ chỉ đọc vài ngày. Đó là đường quay lại nếu phát hiện thiếu dữ liệu, với điều kiện bạn chấp nhận bỏ các lần ghi đã xảy ra ở nơi mới.</p><p>Ở nơi mới, dựng backup hằng ngày có restore thử ngay từ đầu: <a href="/engineering/backup-postgresql/">hướng dẫn backup PostgreSQL</a>.</p>
+<p>Mặc định thì <code>pg_restore</code> gặp lỗi vẫn chạy tiếp, nên restore báo “xong” rồi mà vẫn có thể bị thiếu bảng. Thêm <code>--exit-on-error</code> thì lỗi sẽ hiện ra ngay. Nếu nguồn là Neon thì bạn dùng chuỗi kết nối direct, đừng đi qua pooler.</p><p>Chuỗi kết nối thì nên đọc từ biến môi trường, đừng dán mật khẩu vào lệnh, vì nó sẽ bị lưu lại trong lịch sử shell. Còn nếu app của bạn không thể dừng ghi lâu như vậy thì phải dùng replication (ví dụ logical replication) thay cho dump. Cách đó phức tạp hơn nên cũng cần diễn tập riêng.</p>
+<p>Chuyển xong thì bạn giữ database cũ lại vài ngày, ở chế độ chỉ đọc. Lỡ có phát hiện thiếu dữ liệu thì đó là đường quay lại, với điều kiện là bạn chấp nhận bỏ những gì đã ghi ở nơi mới.</p><p>Còn ở nơi mới thì bạn nên dựng backup hằng ngày, có restore thử, ngay từ đầu luôn: <a href="/engineering/backup-postgresql/">hướng dẫn backup PostgreSQL</a>.</p>
 
 <h2 id="dns">4. Đổi DNS có đường quay lại</h2>
 <ol>
-<li><strong>Hạ TTL trước 24–48 giờ</strong>, ví dụ xuống 300 giây, để khi đổi bản ghi, phần lớn người dùng nhận địa chỉ mới nhanh.</li>
-<li><strong>Chuẩn bị HTTPS ở nơi mới trước khi đổi.</strong> Nếu chứng chỉ chỉ cấp được sau khi DNS trỏ về, sẽ có vài phút người dùng gặp lỗi chứng chỉ. Có thể cấp trước bằng DNS-01 challenge; nếu domain đang dùng nameserver của Vercel, chuyển bản ghi hoặc nameserver và kiểm bản ghi CAA trước.</li>
-<li><strong>Giữ deployment cũ trên Vercel</strong> cho tới khi nơi mới chạy ổn định vài ngày. Quay lại DNS chỉ an toàn khi database vẫn tương thích với code cũ.</li>
+<li><strong>Hạ TTL trước 24–48 giờ</strong>, ví dụ xuống còn 300 giây, để khi bạn đổi bản ghi thì phần lớn người dùng sẽ nhận được địa chỉ mới nhanh hơn.</li>
+<li><strong>Chuẩn bị HTTPS ở nơi mới trước khi đổi.</strong> Nếu chứng chỉ chỉ cấp được sau khi DNS đã trỏ về thì sẽ có vài phút người dùng bị lỗi chứng chỉ. Bạn có thể xin cấp trước bằng DNS-01 challenge; nếu domain đang dùng nameserver của Vercel, chuyển bản ghi hoặc nameserver và kiểm bản ghi CAA trước.</li>
+<li><strong>Giữ deployment cũ trên Vercel</strong> cho tới khi nơi mới chạy ổn định vài ngày. Để ý là quay lại DNS chỉ an toàn khi database vẫn còn tương thích với code cũ.</li>
 <li><strong>Theo dõi sau khi đổi:</strong> tỉ lệ lỗi, thời gian phản hồi của route có truy vấn, cron có chạy đúng giờ, ảnh có tải được.</li>
 </ol>
 
 <h2 id="checklist">Ghi kết quả trước ngày chuyển</h2>
-<p>Bảng dưới là mẫu để tự điền, không phải kết quả của Embra. “Chưa chạy” khác với “đạt”.</p>
+<p>Bảng dưới đây là mẫu để bạn tự điền, không phải là kết quả của Embra. Mục nào chưa chạy thì cứ ghi “chưa chạy”, đừng ghi là “đạt”.</p>
 <div class="table-scroll" tabindex="0" role="region" aria-label="Bảng checklist, có thể cuộn ngang"><table>
 <thead><tr><th>Phép kiểm</th><th>Bằng chứng cần lưu</th><th>Kết quả của bạn</th></tr></thead>
 <tbody>
@@ -104,8 +104,8 @@ pg_restore --no-owner --no-privileges --exit-on-error --single-transaction \
 <tr><td>HTTPS nơi mới</td><td>Chứng chỉ hợp lệ cho mọi domain trước khi đổi DNS</td><td>Chưa chạy</td></tr>
 <tr><td>Đường quay lại</td><td>Deployment cũ còn chạy; database cũ chỉ đọc; người quyết định quay lại</td><td>Chưa chạy</td></tr>
 </tbody></table></div>
-<p>Thời gian restore của database thử nhỏ không dự báo đúng cho database lớn hơn; đo lại với dữ liệu cỡ thật nếu được.</p>
+<p>Restore một database thử nhỏ mất bao lâu thì không đoán được cho database lớn hơn, nên nếu được thì bạn đo lại với dữ liệu cỡ thật.</p>
 
 <hr>
-<p>Đang cân nhắc nơi chạy mới cho app có người dùng tại Việt Nam? <a href="/so-sanh/">Bảng so sánh Vercel, Railway, Mắt Bão Vibe Host và VPS</a> đặt các lựa chọn cạnh nhau theo vị trí server, cách trả tiền và trách nhiệm database.</p><p>Embra là hosting app và PostgreSQL tập trung vào migration và restore, hiện ở beta trả phí (<a href="/bang-gia/">bảng giá</a>); bài này là hướng dẫn chung, không phải danh sách tính năng đã phát hành.</p>
+<p>Nếu bạn còn đang chọn chỗ chạy mới cho app có người dùng ở Việt Nam thì <a href="/so-sanh/">bảng so sánh Vercel, Railway, Mắt Bão Vibe Host và VPS</a> có để các lựa chọn cạnh nhau, so theo vị trí server, cách trả tiền và ai chịu trách nhiệm về database.</p><p>Embra là hosting app và PostgreSQL tập trung vào migration và restore, hiện ở beta trả phí (<a href="/bang-gia/">bảng giá</a>); bài này là hướng dẫn chung, không phải danh sách tính năng đã phát hành.</p>
 </article><section class="post-end" aria-label="Cuối bài"><div class="read-next"><h2>Đọc tiếp</h2><ul><li><a href="/engineering/deploy-with-postgres/">Deploy app có Postgres: kiểm gì trước khi chuyển sang bản mới?</a>: diễn tập migration và restore trước lần deploy đầu ở nơi mới.</li><li><a href="/engineering/do-tre-viet-nam/">Từ Việt Nam tới Singapore, Hong Kong, Virginia: một request có database tốn bao nhiêu mạng?</a>: đặt app và database ở đâu cho người dùng tại Việt Nam.</li></ul></div><div class="author-box"><img src="/favicon.svg" alt="" width="40" height="40"><p><strong>Hoàng Xuân</strong><br>Founder của Embra. <a href="https://www.linkedin.com/in/hxuan190">LinkedIn</a> · <a href="https://github.com/hxuan190">GitHub</a></p></div><div class="cta-box"><p><strong>Chạy app có Postgres tại Việt Nam, Embra lo diễn tập migration, backup và restore.</strong></p><p><a class="btn" href="https://console.embra.cloud/">Bắt đầu</a> <a href="/bang-gia/">Bảng giá</a> · <a href="https://docs.embra.cloud/">Tài liệu</a></p></div></section></main><footer class="sf"><div class="sx sf-in"><div><a class="sb-brand" href="/" aria-label="Embra, trang chủ"><span class="sb-logo" aria-hidden="true"><svg viewBox="13.5 8 37 40" aria-hidden="true" focusable="false"><path fill="currentColor" d="M25.5 8L30.5 8L29.5 12L50.5 12L48.5 20L30.5 20L29.5 24L42.5 24L40.5 32L27.5 32L26.5 36L44.5 36L43.5 40L38.5 44L21.5 44L20.5 48L15.5 48L16.5 44L13.5 44L20.5 16L21.5 12L24.5 12Z"/></svg></span>Embra</a><p><a href="mailto:hello@embra.cloud">hello@embra.cloud</a></p></div><div><h3>Sản phẩm</h3><ul><li><a href="https://console.embra.cloud/">Đăng nhập</a></li><li><a href="/bang-gia/">Bảng giá</a></li><li><a href="/so-sanh/">So sánh</a></li><li><a href="https://status.embra.cloud/">Trạng thái</a></li></ul></div><div><h3>Tài nguyên</h3><ul><li><a href="https://docs.embra.cloud/">Tài liệu</a></li><li><a href="/engineering/">Engineering</a></li><li><a href="https://github.com/embra-labs/.github/blob/main/docs/changelog.md">Changelog</a></li><li><a href="/hoi-dap/">Hỏi đáp</a></li><li><a href="/llms.txt">llms.txt</a></li></ul></div><div><h3>Hỗ trợ</h3><ul><li><a href="https://github.com/embra-labs/.github/blob/main/SUPPORT.md">GitHub</a></li><li><a href="https://zalo.me/0329589421">Zalo</a></li><li><a href="https://t.me/hxuan190">Telegram</a></li></ul></div></div><div class="sx sf-legal"><span>© 2026 Embra.</span><span><a href="/terms/">Điều khoản</a> · <a href="/privacy/">Quyền riêng tư</a> · <a href="/chinh-sach-du-lieu.html">Dữ liệu cá nhân</a></span></div></footer><script src="/nav.js?v=20261219" defer></script></body></html>
