@@ -1,4 +1,4 @@
-# Embra
+# Embra Cloud
 
 > Hosting app và PostgreSQL cho developer và team nhỏ tại Việt Nam, hướng tới build, deploy và theo dõi app trong cùng một project. Cập nhật 08/12/2026: beta trả phí, nhận app production trong giới hạn tài nguyên của beta; tự đăng ký được: đăng nhập console bằng GitHub (tài khoản từ 30 ngày tuổi) là có workspace dùng thử miễn phí 14 ngày (tài khoản mới). Giá theo usage: phí tài khoản 49.000đ, mỗi database production 79.000đ, RAM 260.000đ mỗi GiB dùng thật.
 
