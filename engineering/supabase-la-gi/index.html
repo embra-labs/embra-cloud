@@ -78,8 +78,8 @@ console.log(error ?? data);</code></pre>
 <h2 id="chon-vung-nao">Chọn vùng nào?</h2>
 <p>Người dùng của bạn ở Việt Nam thì bạn nên chọn <strong>Singapore</strong>. Để ý chỗ này kỹ một chút, vì <a href="https://supabase.com/docs/guides/platform/regions">tạo xong rồi thì không đổi vùng được nữa</a>, lỡ chọn nhầm thì phải tạo project mới rồi chuyển dữ liệu qua.</p>
 <p>Project đầu tiên mình tạo nhầm ở Frankfurt, nên sẵn đó có luôn số để so. Mình ngồi ở TP.HCM, cho máy đọc bảng bánh 60 lần ở mỗi vùng:</p>
-<div class="table-scroll" tabindex="0"><table><thead><tr><th scope="col">Vùng</th><th scope="col">Một nửa số lần nhanh hơn</th><th scope="col">90% số lần nhanh hơn</th></tr></thead><tbody><tr><td>Singapore</td><td>116 ms</td><td>141 ms</td></tr><tr><td>Frankfurt</td><td>286 ms</td><td>343 ms</td></tr></tbody></table></div>
-<p>Mình đo vào chiều 23/12/2026, chỉ trên một mạng, và kết nối đã mở sẵn. Nếu phải mở kết nối mới thì sẽ lâu hơn, với Singapore là khoảng 263 ms.</p>
+<div class="table-scroll" tabindex="0"><table><thead><tr><th scope="col">Vùng</th><th scope="col">Một nửa số lần nhanh hơn</th><th scope="col">90% số lần nhanh hơn</th></tr></thead><tbody><tr><td>Singapore</td><td>116 ms</td><td>141 ms</td></tr><tr><td>Singapore, qua 5G</td><td>139–151 ms</td><td>199–217 ms</td></tr><tr><td>Frankfurt</td><td>286 ms</td><td>343 ms</td></tr></tbody></table></div>
+<p>Mình đo chiều 23/12/2026, kết nối mở sẵn, 5G thì phát từ điện thoại qua laptop và đo ba lượt. Nếu mở kết nối mới thì Singapore mất khoảng 263 ms, còn qua 5G là 314–428 ms.</p>
 <h2 id="khi-nao-thi-free-khong-con-hop">Khi nào thì Free không còn hợp?</h2>
 <ul>
 <li><strong>Khi app đã có khách thật.</strong> Gói Free không có backup, mà app vắng khách chừng một tuần là có thể sẽ bị dừng.</li>
