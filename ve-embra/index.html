@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Về Embra Cloud</title>
-<meta name="description" content="Embra Cloud là hosting app và PostgreSQL tại TP.HCM. Số đo từ production, cách Embra giữ dữ liệu, những gì còn thiếu và cách liên hệ.">
+<meta name="description" content="Embra Cloud là hosting app và PostgreSQL tại TP.HCM. Cách Embra giữ dữ liệu, số đo từ production và cách liên hệ.">
 <meta name="theme-color" content="#ffffff">
 <link rel="canonical" href="https://embra.cloud/ve-embra/">
-<meta property="og:site_name" content="Embra Cloud"><meta property="og:type" content="website"><meta property="og:title" content="Về Embra Cloud"><meta property="og:description" content="Embra Cloud là hosting app và PostgreSQL tại TP.HCM. Số đo từ production, cách Embra giữ dữ liệu, những gì còn thiếu và cách liên hệ."><meta property="og:url" content="https://embra.cloud/ve-embra/"><meta property="og:image" content="https://embra.cloud/og-home.png">
+<meta property="og:site_name" content="Embra Cloud"><meta property="og:type" content="website"><meta property="og:title" content="Về Embra Cloud"><meta property="og:description" content="Embra Cloud là hosting app và PostgreSQL tại TP.HCM. Cách Embra giữ dữ liệu, số đo từ production và cách liên hệ."><meta property="og:url" content="https://embra.cloud/ve-embra/"><meta property="og:image" content="https://embra.cloud/og-home.png">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "AboutPage", "@id": "https://embra.cloud/ve-embra/", "url": "https://embra.cloud/ve-embra/", "name": "Về Embra Cloud", "inLanguage": "vi", "mainEntity": {"@type": "Organization", "@id": "https://embra.cloud/#org", "name": "Embra Cloud", "url": "https://embra.cloud/", "email": "hello@embra.cloud", "founder": {"@type": "Person", "@id": "https://embra.cloud/#founder", "name": "Hoàng Xuân", "jobTitle": "Founder", "url": "https://embra.cloud/ve-embra/", "sameAs": ["https://github.com/hxuan190", "https://www.linkedin.com/in/hxuan190"]}}}</script>
@@ -35,19 +35,24 @@ th{width:150px;padding-right:16px;font-weight:600}table th{background:none}
 <main id="main">
   <h1>Về Embra</h1>
   <p class="lead">Embra Cloud là hosting app và PostgreSQL, server đặt ở TP.HCM.</p>
-  <p>Bạn nối repo GitHub, Embra build rồi deploy. Mỗi app có database riêng. Migration được chạy thử trên bản sao trước khi đụng vào dữ liệu thật.</p>
+  <p>Ai viết code rồi cũng có lúc sai, nhất là khi giờ AI viết giùm khá nhiều. Embra được làm ra để lúc sai thì bạn còn đường quay lại.</p>
+  <h2>Embra giữ dữ liệu của bạn thế nào?</h2>
+  <table>
+    <tr><th scope="row">Trước khi chạy</th><td>Migration được chạy thử trên bản sao. Production mặc định chờ bạn duyệt.</td></tr>
+    <tr><th scope="row">Lúc đang chạy</th><td>Mỗi app một PostgreSQL riêng, backup liên tục, có thêm một bản ở Hà Nội.</td></tr>
+    <tr><th scope="row">Lỡ có sai</th><td>Restore về thời điểm bạn chọn trong 7 ngày. Database cũ được giữ lại 72 giờ để đổi ý (dùng thử: 24 giờ).</td></tr>
+  </table>
   <h2>Số đo từ production</h2>
   <table>
-    <tr><th scope="row">Restore thử</th><td>165/165 lần đạt trong 30 ngày. Tính từ đầu là 285/321, các lần lỗi đều trong 05–07/11 và đã sửa.</td></tr>
+    <tr><th scope="row">Restore thử</th><td>165/165 lần đạt trong 30 ngày gần nhất.</td></tr>
     <tr><th scope="row">Deploy</th><td>Một nửa số lần xong trong 53 giây, 90% số lần xong trong 74 giây.</td></tr>
     <tr><th scope="row">Uptime</th><td>Cam kết 99,9% mỗi tháng, ghi trong <a href="/terms/#uptime">Điều khoản</a>.</td></tr>
   </table>
-  <p style="margin-top:20px">Số lấy ngày 23/12/2026 từ <a href="https://console.embra.cloud/v1/status/metrics">API công khai</a>, bạn mở ra kiểm được.</p>
-  <h2>Embra còn thiếu gì?</h2>
-  <p>Embra đang chạy trên một server. Nếu server hỏng thì app dừng tới khi nó chạy lại. Database thì có bản backup ở Hà Nội, còn file trong bucket chưa có bản sao, nên file quan trọng thì bạn giữ thêm một bản. Embra chưa có pháp nhân nên chưa xuất được hoá đơn VAT.</p>
-  <p>Danh sách đang có và chưa có nằm ở <a href="/hoi-dap/#trang-thai">Hỏi đáp</a>.</p>
-  <h2>Ai viết các bài ở đây?</h2>
-  <p>Hoàng Xuân, founder của Embra. Số nào tự đo thì có ghi ngày và cách đo, còn số của người khác thì có link nguồn.</p>
+  <p style="margin-top:20px">Số restore và deploy lấy ngày 23/12/2026 từ <a href="https://console.embra.cloud/v1/status/metrics">API công khai</a>, bạn mở ra kiểm được. Tính năng đang có và chưa có thì xem ở <a href="/hoi-dap/#trang-thai">Hỏi đáp</a>.</p>
+  <h2>Cần hỏi thì gặp ai?</h2>
+  <p>Bạn nhắn Zalo hay Telegram là gặp thẳng người làm ra Embra, không phải qua tổng đài. App đang chạy thật mà muốn chuyển sang thì cứ nhắn trước, Embra cùng bạn thử restore trên bản sao rồi mới chuyển dữ liệu.</p>
+  <h2>Bài viết</h2>
+  <p>Hoàng Xuân, founder của Embra, viết từ những lần tự làm và tự đo.</p>
   <ul><li><a href="/engineering/deploy-la-gi/">Deploy là gì? Đưa app code bằng AI lên mạng</a></li><li><a href="/engineering/supabase-la-gi/">Supabase là gì? Gói free dùng được tới đâu</a></li><li><a href="/engineering/backup-postgresql/">Backup PostgreSQL</a></li><li><a href="/engineering/do-tre-viet-nam/">Độ trễ từ Việt Nam tới các region gần</a></li><li><a href="/engineering/">Tất cả bài</a></li></ul>
   <h2>Liên hệ</h2>
   <p><a href="https://zalo.me/0329589421">Zalo</a> · <a href="https://t.me/hxuan190">Telegram</a> · <a href="mailto:hello@embra.cloud">hello@embra.cloud</a> · <a href="https://www.linkedin.com/in/hxuan190">LinkedIn</a> · <a href="https://github.com/hxuan190">GitHub</a></p>
