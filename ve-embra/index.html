@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Về Embra Cloud</title>
+<meta name="description" content="Embra Cloud là hosting app và PostgreSQL tại TP.HCM. Vì sao có Embra, migration gate hoạt động thế nào, số đo từ production và cách liên hệ.">
+<meta name="theme-color" content="#ffffff">
+<link rel="canonical" href="https://embra.cloud/ve-embra/">
+<meta property="og:site_name" content="Embra Cloud"><meta property="og:type" content="website"><meta property="og:title" content="Về Embra Cloud"><meta property="og:description" content="Embra Cloud là hosting app và PostgreSQL tại TP.HCM. Vì sao có Embra, migration gate hoạt động thế nào, số đo từ production và cách liên hệ."><meta property="og:url" content="https://embra.cloud/ve-embra/"><meta property="og:image" content="https://embra.cloud/og-home.png">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "AboutPage", "@id": "https://embra.cloud/ve-embra/", "url": "https://embra.cloud/ve-embra/", "name": "Về Embra Cloud", "inLanguage": "vi", "mainEntity": {"@type": "Organization", "@id": "https://embra.cloud/#org", "name": "Embra Cloud", "url": "https://embra.cloud/", "email": "hello@embra.cloud", "founder": {"@type": "Person", "@id": "https://embra.cloud/#founder", "name": "Hoàng Xuân", "jobTitle": "Founder", "url": "https://embra.cloud/ve-embra/", "sameAs": ["https://github.com/hxuan190", "https://www.linkedin.com/in/hxuan190"]}}}</script>
+<style>*{box-sizing:border-box}body{margin:0;-webkit-font-smoothing:antialiased;font-size:16px;line-height:26px}
+main{max-width:760px;margin:0 auto;padding:72px 24px 96px}h1{margin:0 0 12px}h2{margin:56px 0 16px}p{margin:0 0 12px}
+.lead{color:var(--ink-3);margin-bottom:32px}
+details{border-top:1px solid var(--line)}details:last-of-type{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;padding:16px 0;font-weight:500;color:var(--ink);list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--ink-3);font-weight:400}
+details[open]>summary::after{content:"−"}details p{margin:0 0 18px}
+table{width:100%;border-collapse:collapse;font-size:15px;line-height:24px}th,td{padding:14px 0;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{width:150px;padding-right:16px;font-weight:600}table th{background:none}
+.links{display:flex;gap:20px;flex-wrap:wrap;margin-top:20px;font-size:14px}
+@media(max-width:560px){main{padding:48px 16px 72px}th{width:110px}}</style>
+<link rel="stylesheet" href="/fonts/console.css?v=20261213"><link rel="stylesheet" href="/site.css?v=20261213">
+<script async src="https://stats.embra.cloud/js/pa-cnEYUDZc_wfEDXZL7VHi4.js"></script>
+<script>
+  window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
+  plausible.init()
+</script>
+<style>#main>p{margin-bottom:22px}#main>.lead{margin-bottom:36px}
+#main>figure,#main>table{box-sizing:border-box;width:100%;max-width:720px;margin-left:auto;margin-right:auto}
+#main>figure{margin-top:28px;margin-bottom:28px}
+#main .shot{display:flex;justify-content:center;padding:32px;background:#fafafa;border:1px solid var(--line);border-radius:8px}
+#main .shot img{display:block;width:100%;max-width:472px;height:auto}
+#main figcaption{margin-top:10px;font-size:14px;line-height:22px;color:var(--ink-3)}
+#main>ul{padding-left:22px}
+@media(max-width:560px){#main .shot{padding:12px}}</style>
+</head>
+<body>
+<header class="sb"><div class="sx"><a class="sb-brand" href="/" aria-label="Embra, trang chủ"><span class="sb-logo" aria-hidden="true"><svg viewBox="13.5 8 37 40" aria-hidden="true" focusable="false"><path fill="currentColor" d="M25.5 8L30.5 8L29.5 12L50.5 12L48.5 20L30.5 20L29.5 24L42.5 24L40.5 32L27.5 32L26.5 36L44.5 36L43.5 40L38.5 44L21.5 44L20.5 48L15.5 48L16.5 44L13.5 44L20.5 16L21.5 12L24.5 12Z"/></svg></span>Embra</a><nav class="sb-links" aria-label="Chính"><a href="/bang-gia/">Bảng giá</a><a href="/so-sanh/">So sánh</a><a href="/engineering/">Engineering</a><a href="https://docs.embra.cloud/">Tài liệu</a><a href="/hoi-dap/">Hỏi đáp</a></nav><span class="sb-sp"></span><a class="sb-lang" href="/en/faq/" hreflang="en" lang="en">English</a><a class="sb-btn line sb-login" href="https://console.embra.cloud/">Đăng nhập</a><a class="sb-btn dark" href="https://console.embra.cloud/">Dùng thử</a><button class="sb-menu" type="button" aria-expanded="false" aria-controls="sb-drop" aria-label="Menu"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 5h12M2 11h12"/></svg></button></div><div class="sb-drop" id="sb-drop"><a href="/bang-gia/">Bảng giá</a><a href="/so-sanh/">So sánh</a><a href="/engineering/">Engineering</a><a href="https://docs.embra.cloud/">Tài liệu</a><a href="/hoi-dap/">Hỏi đáp</a><a href="https://console.embra.cloud/">Đăng nhập</a><a href="/en/faq/" hreflang="en" lang="en">English</a></div></header>
+<main id="main">
+  <h1>Về Embra</h1>
+  <p class="lead">Embra Cloud là hosting app và PostgreSQL, server đặt ở TP.HCM.</p>
+  <p>Nhiều hệ thống tài chính tới giờ vẫn còn chạy COBOL, một ngôn ngữ có từ khoảng năm 1960. Ngôn ngữ tốt hơn thì có lâu rồi, nhưng chuyển cả một hệ thống lớn mà lỡ sai thì không ai dám chịu, nên người ta cứ để nguyên vậy.</p>
+  <p>Còn bây giờ thì một người ngồi với AI là làm được phần mềm cho riêng mình, có khi chỉ trong một buổi tối, mà cũng không cần phải là dev. Có điều làm xong rồi thì vẫn phải có chỗ để chạy, và khi đã có người dùng thật thì dữ liệu của họ mà mất là khó lấy lại lắm.</p>
+  <p>Vậy nên mình xây dựng Embra, để builder với vibe coder có một nơi đáng tin cậy, dữ liệu được giữ an toàn, mà vẫn ship nhanh tới người dùng.</p>
+  <h2>Migration nào cũng phải qua gate</h2>
+  <p>Mọi database migration đều phải qua gate để đánh giá tác động với dữ liệu production, an toàn thì mới được cho qua. Cái nào có nguy cơ làm mất dữ liệu thì gate dừng lại, chờ xác nhận từ con người.</p>
+  <p>Ví dụ bạn nhờ AI dọn lại bảng khách hàng, và trong file nó viết có một dòng xoá cột số điện thoại. Đọc lướt qua thì dễ sót lắm. Gate sẽ chạy thử file đó trên bản sao trước, rồi báo cho bạn biết cột nào sắp bị xoá và trong đó đang có khoảng bao nhiêu dòng dữ liệu. Lúc này database thật vẫn chưa bị đụng tới, nên nếu thấy không ổn thì bạn chỉ cần đừng duyệt.</p>
+  <figure><div class="shot"><img loading="lazy" src="assets/migration-gate.webp" width="944" height="780" alt="Màn duyệt migration trên Embra: bỏ cột so_dien_thoai của bảng khach_hang, dữ liệu có thể mất khoảng 1240 dòng, production không đụng tới."></div><figcaption>Màn duyệt trên console Embra, dữ liệu mẫu.</figcaption></figure>
+  <p>Còn nếu app đang chạy mà lỡ xoá nhầm dữ liệu, thì bạn restore về một thời điểm trong 7 ngày gần nhất, miễn là sau lần migration mới nhất.</p>
+  <h2>Số đo từ production</h2>
+  <table>
+    <tr><th scope="row">Restore thử</th><td>165/165 lần đạt trong 30 ngày gần nhất.</td></tr>
+    <tr><th scope="row">Deploy</th><td>Một nửa số lần xong trong 53 giây, 90% số lần xong trong 74 giây.</td></tr>
+    <tr><th scope="row">Uptime</th><td>Cam kết 99,9% mỗi tháng, ghi trong <a href="/terms/#uptime">Điều khoản</a>.</td></tr>
+  </table>
+  <p style="margin-top:20px">Số restore và deploy lấy ngày 23/12/2026 từ <a href="https://console.embra.cloud/v1/status/metrics">API công khai</a>, bạn mở ra kiểm được. Tính năng đang có và chưa có thì xem ở <a href="/hoi-dap/#trang-thai">Hỏi đáp</a>.</p>
+  <h2>Bài viết</h2>
+  <p>Bài ở đây do founder của Embra viết, từ những lần tự làm và tự đo.</p>
+  <ul><li><a href="/engineering/deploy-la-gi/">Deploy là gì? Đưa app code bằng AI lên mạng</a></li><li><a href="/engineering/supabase-la-gi/">Supabase là gì? Gói free dùng được tới đâu</a></li><li><a href="/engineering/backup-postgresql/">Backup PostgreSQL</a></li><li><a href="/engineering/do-tre-viet-nam/">Độ trễ từ Việt Nam tới các region gần</a></li><li><a href="/engineering/">Tất cả bài</a></li></ul>
+  <h2>Liên hệ</h2>
+  <p><a href="https://zalo.me/0329589421">Zalo</a> · <a href="https://t.me/hxuan190">Telegram</a> · <a href="mailto:hello@embra.cloud">hello@embra.cloud</a> · <a href="https://www.linkedin.com/in/hxuan190">LinkedIn</a> · <a href="https://github.com/hxuan190">GitHub</a></p>
+  <p><a style="display:inline-flex;align-items:center;height:38px;padding:0 16px;margin-top:12px;border-radius:6px;background:#0a0a0a;color:#fff;font-size:14px;font-weight:500;text-decoration:none" href="https://console.embra.cloud/">Dùng thử 14 ngày</a></p>
+</main>
+<footer class="sf"><div class="sx sf-in"><div><a class="sb-brand" href="/" aria-label="Embra, trang chủ"><span class="sb-logo" aria-hidden="true"><svg viewBox="13.5 8 37 40" aria-hidden="true" focusable="false"><path fill="currentColor" d="M25.5 8L30.5 8L29.5 12L50.5 12L48.5 20L30.5 20L29.5 24L42.5 24L40.5 32L27.5 32L26.5 36L44.5 36L43.5 40L38.5 44L21.5 44L20.5 48L15.5 48L16.5 44L13.5 44L20.5 16L21.5 12L24.5 12Z"/></svg></span>Embra</a><p><a href="mailto:hello@embra.cloud">hello@embra.cloud</a></p></div><div><h3>Sản phẩm</h3><ul><li><a href="https://console.embra.cloud/">Đăng nhập</a></li><li><a href="/bang-gia/">Bảng giá</a></li><li><a href="/so-sanh/">So sánh</a></li><li><a href="https://status.embra.cloud/">Trạng thái</a></li></ul></div><div><h3>Tài nguyên</h3><ul><li><a href="https://docs.embra.cloud/">Tài liệu</a></li><li><a href="/engineering/">Engineering</a></li><li><a href="https://github.com/embra-labs/.github/blob/main/docs/changelog.md">Changelog</a></li><li><a href="/hoi-dap/">Hỏi đáp</a></li><li><a href="/llms.txt">llms.txt</a></li></ul></div><div><h3>Hỗ trợ</h3><ul><li><a href="https://github.com/embra-labs/.github/blob/main/SUPPORT.md">GitHub</a></li><li><a href="https://zalo.me/0329589421">Zalo</a></li><li><a href="https://t.me/hxuan190">Telegram</a></li><li><a href="https://www.facebook.com/embracloud">Facebook</a></li></ul></div></div><div class="sx sf-legal"><span>© 2026 Embra.</span><span><a href="/terms/">Điều khoản</a> · <a href="/privacy/">Quyền riêng tư</a> · <a href="/chinh-sach-du-lieu.html">Dữ liệu cá nhân</a></span></div></footer>
+<script>document.querySelectorAll("a[href^='https://console.embra.cloud']").forEach(a => a.addEventListener("click", () => window.plausible("Console")));</script>
+<script src="/nav.js?v=20261219" defer></script></body>
+</html>

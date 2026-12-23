@@ -8,11 +8,11 @@ Bạn đang xây website, web app hoặc API; người viết code cũng là ng�
 
 **Cập nhật 14/12/2026:** agent build và deploy qua MCP, production mặc định chờ bạn duyệt; cam kết uptime 99,9% mỗi tháng cho app và database production. Tự đăng ký được: đăng nhập console bằng GitHub (tài khoản từ 30 ngày tuổi) là có workspace dùng thử miễn phí 14 ngày. Giá theo usage: phí tài khoản 49.000đ, mỗi database production 79.000đ, RAM 260.000đ mỗi GiB dùng thật: [bảng giá](https://embra.cloud/bang-gia/).
 
-[Bắt đầu ở đây](https://docs.embra.cloud/bat-dau/bat-dau-nhanh/) · [Hỏi đáp](https://embra.cloud/hoi-dap/) · [Kết nối agent qua MCP](https://docs.embra.cloud/huong-dan/ket-noi-app/) · [Tài liệu](https://docs.embra.cloud/) · [Trạng thái hệ thống](https://status.embra.cloud/) · [Đăng nhập console](https://console.embra.cloud/) · [Engineering](https://embra.cloud/engineering/) · [Bảng giá](https://embra.cloud/bang-gia/) · [Đăng ký](https://embra.cloud/#join) · [Hỗ trợ](https://github.com/embra-labs/.github/blob/main/SUPPORT.md)
+[Bắt đầu ở đây](https://docs.embra.cloud/bat-dau/bat-dau-nhanh/) · [Hỏi đáp](https://embra.cloud/hoi-dap/) · [Kết nối agent qua MCP](https://docs.embra.cloud/huong-dan/ket-noi-app/) · [Tài liệu](https://docs.embra.cloud/) · [Trạng thái hệ thống](https://status.embra.cloud/) · [Đăng nhập console](https://console.embra.cloud/) · [Engineering](https://embra.cloud/engineering/) · [Bảng giá](https://embra.cloud/bang-gia/) · [Về Embra](https://embra.cloud/ve-embra/) · [Hỗ trợ](https://github.com/embra-labs/.github/blob/main/SUPPORT.md)
 
 ## Đang có (cập nhật 14/12/2026)
 
-Deploy từ GitHub qua dashboard, Embra tự build từ source. PostgreSQL riêng, review migration trước khi chạy, backup liên tục và restore theo thời điểm. Worker, cron và bucket lưu file. Domain riêng + HTTPS, log và metrics, CLI và MCP (`embra mcp`: agent đề xuất và đọc trạng thái, chỉ owner duyệt production; agent chạy CLI trong terminal đã `embra login` cũng không approve hay export được), tự xuất app và dữ liệu trên dashboard (Cài đặt → Export). Máy chủ tại TP.HCM.
+Deploy từ GitHub qua dashboard, Embra tự build từ source. PostgreSQL riêng, review migration trước khi chạy, backup liên tục và restore theo thời điểm. Worker, cron và bucket lưu file. Domain riêng + HTTPS, log và metrics, CLI và MCP (`embra mcp`: agent đề xuất và đọc trạng thái, production mặc định chờ owner hoặc admin duyệt; agent chạy CLI trong terminal đã `embra login` cũng không approve hay export được), tự xuất app và dữ liệu trên dashboard (Cài đặt → Export). Máy chủ tại TP.HCM.
 
 Stack: Embra tự build từ source bằng Railpack hoặc Dockerfile. Có hướng dẫn riêng cho Next.js, NestJS, Astro, Express, FastAPI (https://docs.embra.cloud/); trang chủ còn liệt kê React, Vite, Nuxt, Remix, Django, Laravel, các stack này chưa có hướng dẫn riêng. Client MCP: Claude Code và Claude.ai đã kiểm; ChatGPT, Cursor, VS Code, Codex có hướng dẫn kết nối nhưng chưa kiểm.
 
@@ -24,7 +24,7 @@ Migration được chấm theo lớp, từ nhẹ tới nặng: A an toàn, C kho
 
 | Nội dung | Phạm vi bằng chứng |
 | :--- | :--- |
-| [So sánh nơi chạy app có Postgres](https://embra.cloud/so-sanh/) | Vercel, Supabase, Neon, Railway, Render, Mắt Bão Vibe Host, VPS và Embra; đối chiếu trang chính thức 21/10/2026 (Render, Supabase, Neon 24/10/2026) |
+| [So sánh nơi chạy app có Postgres](https://embra.cloud/so-sanh/) | Vercel, Supabase, Neon, Railway, Render, Mắt Bão Vibe Host, VPS và Embra; đối chiếu trang chính thức 21/10/2026 (Render, Supabase, Neon 24/10/2026; Mắt Bão 23/12/2026) |
 | [Deploy là gì? Đưa app code bằng AI lên mạng](https://embra.cloud/engineering/deploy-la-gi/) | Đưa một app viết bằng Claude Code lên mạng, có lỗi thật và cách sửa |
 | [Supabase là gì? Gói free dùng được tới đâu](https://embra.cloud/engineering/supabase-la-gi/) | Tạm dừng rồi bật lại một project Free, giới hạn gói và độ trễ từ TP.HCM |
 | [Độ trễ từ Việt Nam tới các region gần](https://embra.cloud/engineering/do-tre-viet-nam/) | Đo 22/10/2026 từ một máy, ngoài giờ cao điểm; có giới hạn phép đo |
@@ -33,7 +33,8 @@ Migration được chấm theo lớp, từ nhẹ tới nặng: A an toàn, C kho
 | [Một lần deploy ở Embra đi qua những đâu?](https://embra.cloud/engineering/how-embra-works/) | Kiến trúc đối chiếu ngày 09/10/2026: kế hoạch, migration, chuyển traffic và giới hạn phục hồi |
 | [Backfill 8 triệu dòng](https://embra.cloud/engineering/backfill-8m/) | Lab 28–30/09/2026: toàn vẹn đạt trong fixture; mục tiêu latency chưa đạt |
 | [backfill-demo](https://github.com/embra-labs/backfill-demo) | Fixture riêng 1.000 dòng, code + CI, kill trước/sau commit và đối chứng sai; không tái lập benchmark cũ |
-| [Minh hoạ plan migration](https://embra.cloud/#stage) | Minh hoạ; chưa phải giao diện phát hành, không chạy trên app thật |
+| [Hosting Node.js có sẵn PostgreSQL](https://embra.cloud/hosting-nodejs/) | Giá tính từ RAM đo trên một app thật, độ trễ và giới hạn |
+| [Máy tính phí](https://embra.cloud/may-tinh-phi/) | Vercel, Supabase, Railway và Embra ra tiền Việt, công thức và nguồn giá 22/12/2026 |
 
 Các thử nghiệm dùng dữ liệu tổng hợp. Số thời gian và chi phí trong minh hoạ là ví dụ. Restore về mốc cũ có thể bỏ các lần ghi sau mốc đó; kết quả lab không phải SLA hoặc cam kết phục hồi không mất dữ liệu.
 
@@ -41,7 +42,7 @@ Các thử nghiệm dùng dữ liệu tổng hợp. Số thời gian và chi ph�
 
 Rollback code và restore database là hai việc khác nhau. Restore về mốc cũ có thể bỏ các lần ghi sau mốc đó.
 
-Owner tự xuất app và dữ liệu trên dashboard (Cài đặt → Export): image, manifest, pg_dump và danh sách object, không kèm giá trị secret. Mỗi lần đội Embra truy cập log, metrics hay database của bạn để hỗ trợ đều được ghi lại kèm lý do.
+Owner hoặc admin tự xuất app và dữ liệu trên dashboard (Cài đặt → Export): image, manifest, pg_dump và danh sách object, không kèm giá trị secret. Các lần đọc log, metrics, database bằng token vận hành được ghi lại kèm lý do trong lịch sử hoạt động; truy cập thẳng máy chủ khi xử lý sự cố thì không ([Quyền riêng tư](https://embra.cloud/privacy/#truy-cap-van-hanh)).
 
 Bạn chịu trách nhiệm code và logic ứng dụng. Hoàng Xuân trực tiếp support; hỗ trợ qua hello@embra.cloud; cam kết uptime 99,9% ở [Điều khoản mục 1.1](https://embra.cloud/terms/#uptime). [Hỗ trợ / báo lỗi](https://github.com/embra-labs/.github/blob/main/SUPPORT.md).
 
@@ -51,6 +52,6 @@ Bạn chịu trách nhiệm code và logic ứng dụng. Hoàng Xuân trực ti�
 2. Deploy theo [Bắt đầu nhanh](https://docs.embra.cloud/bat-dau/bat-dau-nhanh/).
 3. Nạp tiền bằng VietQR trước khi hết dùng thử nếu muốn giữ app ([bảng giá](https://embra.cloud/bang-gia/)). Chưa từng nạp thì hết dùng thử app tạm dừng, dữ liệu giữ 30 ngày rồi bị xoá.
 
-Backup PostgreSQL có bản sao ngoài máy chủ, trên object storage tại Hà Nội. Giá theo usage: phí tài khoản 49.000đ, mỗi database production 79.000đ, RAM 260.000đ mỗi GiB dùng thật, nạp trước bằng VietQR ([bảng giá](https://embra.cloud/bang-gia/)). Máy chủ đặt tại TP.HCM.
+Backup PostgreSQL có bản sao ngoài máy chủ, trên object storage tại Hà Nội. File trong bucket chưa có bản sao lưu. Giá theo usage: phí tài khoản 49.000đ, mỗi database production 79.000đ, RAM 260.000đ mỗi GiB dùng thật, nạp trước bằng VietQR ([bảng giá](https://embra.cloud/bang-gia/)). Máy chủ đặt tại TP.HCM.
 
 [Changelog](https://github.com/embra-labs/.github/blob/main/docs/changelog.md) · [Hỗ trợ / báo lỗi](https://github.com/embra-labs/.github/blob/main/SUPPORT.md) · [hello@embra.cloud](mailto:hello@embra.cloud) · [Thông báo xử lý dữ liệu](https://embra.cloud/chinh-sach-du-lieu.html) · [Thông tin cho agent](https://embra.cloud/llms.txt)

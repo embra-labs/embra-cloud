@@ -34,7 +34,7 @@
 {"@context":"https://schema.org","@graph":[
  {"@type":"WebSite","@id":"https://embra.cloud/en/#website","url":"https://embra.cloud/en/","name":"Embra Cloud","description":"App and PostgreSQL hosting in Vietnam: deploy from GitHub, each app gets its own PostgreSQL database, and migrations are rehearsed on a copy before you approve them. Servers in Ho Chi Minh City.","inLanguage":"en","publisher":{"@id":"https://embra.cloud/#org"}},
  {"@type":"Organization","@id":"https://embra.cloud/#org","name":"Embra Cloud","alternateName":["Embra","embra.cloud"],"url":"https://embra.cloud/","logo":{"@type":"ImageObject","url":"https://embra.cloud/apple-touch-icon.png"},"email":"hello@embra.cloud","areaServed":"VN","description":"App and PostgreSQL hosting in Vietnam: deploy from GitHub, each app gets its own PostgreSQL database, and migrations are rehearsed on a copy before you approve them. Servers in Ho Chi Minh City.","founder":{"@id":"https://embra.cloud/#founder"},"sameAs":["https://github.com/embra-labs","https://www.facebook.com/embracloud"]},
- {"@type":"Person","@id":"https://embra.cloud/#founder","name":"Hoàng Xuân","jobTitle":"Founder","url":"https://embra.cloud/#nguoi-lam","sameAs":["https://github.com/hxuan190","https://www.linkedin.com/in/hxuan190"]}
+ {"@type":"Person","@id":"https://embra.cloud/#founder","name":"Hoàng Xuân","jobTitle":"Founder","url":"https://embra.cloud/ve-embra/","sameAs":["https://github.com/hxuan190","https://www.linkedin.com/in/hxuan190"]}
 ]}
 </script>
 <link rel="preload" href="/fonts/Inter-latin-400.woff2" as="font" type="font/woff2" crossorigin>
@@ -665,7 +665,7 @@ schedule = <span class="s">"0 3 * * *"</span></span></pre></div>
         <div class="dl"><span>PR closed</span><span class="l">deleted</span></div>
         <div class="dl"><span>72 hours without a push</span><span class="l">deleted</span></div>
       </div></div>
-      <h3>Preview</h3><p>Every PR gets an empty database. It is deleted when the PR closes or after 72 hours without a push.</p>
+      <h3>Preview</h3><p>A PR gets its own empty database. It is deleted when the PR closes or after 72 hours without a push. One preview at a time.</p>
     </article>
     <article class="slide">
       <div class="vis"><div class="ui ui-card">
@@ -730,8 +730,8 @@ schedule = <span class="s">"0 3 * * *"</span></span></pre></div>
   <div class="pol-h">Embra commitments (policy, not measurements)</div>
   <dl class="stats">
     <div><dt>99.9<small>%</small></dt><dd><a href="/terms/#uptime">Uptime commitment<span class="vi-tag" title="Vietnamese only">VI</span></a></dd></div>
-    <div><dt>~10 <small>ms</small></dt><dd>Latency · ping to the Ho Chi Minh City server</dd></div>
-    <div><dt>72 <small>hours</small></dt><dd>Old database kept after a restore</dd></div>
+    <div><dt>7 <small>days</small></dt><dd>Point-in-time database restore</dd></div>
+    <div><dt>72 <small>hours</small></dt><dd>Old database kept after a restore (trial: 24 hours)</dd></div>
   </dl>
   <!-- Baked from gencloud 18/12/2026; refreshed from /v1/status/metrics (T284) when the call succeeds. -->
   <div class="live" id="live">
@@ -763,14 +763,14 @@ schedule = <span class="s">"0 3 * * *"</span></span></pre></div>
 <section class="row final">
   <div class="fl">
     <h2 class="h2">Start in the console.</h2>
-    <p class="sub" style="margin-top:14px">Sign in with GitHub. Your trial workspace is ready right away.</p>
+    <p class="sub" style="margin-top:14px">Sign in with GitHub (an account at least 30 days old). Your trial workspace is ready right away.</p>
     <div class="acts"><a class="btn dark lg" href="https://console.embra.cloud/">Start 14-day trial</a></div>
   </div>
   <div class="fr">
     <p class="price-big">171,000 <small>VND / month, approx.</small></p>
     <dl class="ptab">
       <div><dt>Account</dt><dd><span class="num">49,000 VND</span> / month</dd></div>
-      <div><dt>Production database</dt><dd><span class="num">79,000 VND</span> per database / month</dd></div>
+      <div><dt>Production database</dt><dd><span class="num">79,000 VND</span> per database / month (49,000 from the 4th)</dd></div>
       <div><dt>RAM actually used</dt><dd><span class="num">260,000 VND</span> per GiB</dd></div>
       <div><dt>Database disk</dt><dd><span class="num">8,000 VND</span> per GB</dd></div>
     </dl>

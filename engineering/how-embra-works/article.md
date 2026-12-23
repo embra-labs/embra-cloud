@@ -78,4 +78,4 @@ Beta đã đưa build từ mã nguồn và giao diện vào luồng này; MCP đ
 
 Nếu đang chuẩn bị deploy app của mình, [guide deploy với Postgres](https://embra.cloud/engineering/deploy-with-postgres/) có các bước diễn tập và checklist để ghi kết quả.
 
-Bạn có thể bắt đầu kiểm chứng từ [bài backfill tám triệu dòng](/engineering/backfill-8m/) và [demo checkpoint](https://github.com/embra-labs/backfill-demo). Để xem sản phẩm đang ở đâu và phạm vi dùng thử, đọc [tiến độ Embra](/#trang-thai).
+Bạn có thể bắt đầu kiểm chứng từ [bài backfill tám triệu dòng](/engineering/backfill-8m/) và [demo checkpoint](https://github.com/embra-labs/backfill-demo). Để xem sản phẩm đang ở đâu và phạm vi dùng thử, đọc [tiến độ Embra](/hoi-dap/#trang-thai).
