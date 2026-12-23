@@ -38,9 +38,6 @@ th{width:150px;padding-right:16px;font-weight:600}table th{background:none}
   <p>Nhiều hệ thống tài chính tới giờ vẫn chạy COBOL, một ngôn ngữ có từ khoảng năm 1960. Ngôn ngữ tốt hơn thì có lâu rồi, nhưng chuyển một hệ thống lớn mà lỡ sai thì không ai dám chịu, nên người ta để nguyên.</p>
   <p>App nhỏ cũng y vậy. Có một cột trong database cần sửa mà cứ để đó, vì lỡ tay là mất dữ liệu của khách.</p>
   <p>Mình xây dựng Embra để bạn dám bấm nút đó. Migration được chạy thử trên bản sao trước, còn nếu vẫn sai thì restore về thời điểm bạn chọn trong 7 ngày.</p>
-  <h2>Restore phải thử mới biết</h2>
-  <p>Đầu tháng 11/2026, backup vẫn chạy đều, file vẫn nằm đủ trong kho, mà Embra restore thử thì lại lỗi. Mỗi phút Embra ghi một dấu mốc vào database, mỗi dấu mốc đẻ thêm một file, có database dồn tới 8.600 file nên restore không kịp trong 10 phút cho phép.</p>
-  <p>Ngày 07/11 mình sửa xong và restore lại được. Nếu Embra không tự thử, thì người phát hiện ra sẽ là một khách đang cần lấy lại dữ liệu gấp. Vậy nên database production ở gói trả phí ngày nào cũng được restore thử.</p>
   <h2>Số đo từ production</h2>
   <table>
     <tr><th scope="row">Restore thử</th><td>165/165 lần đạt trong 30 ngày gần nhất.</td></tr>
