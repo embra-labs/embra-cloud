@@ -1,4 +1,4 @@
-# Embra · Hosting app và PostgreSQL tại Việt Nam
+# Embra Cloud · Hosting app và PostgreSQL tại Việt Nam
 
 Embra là hosting app và PostgreSQL cho developer và team nhỏ tại Việt Nam: build, deploy và theo dõi app trong cùng một project, với review thay đổi database và chuẩn bị phục hồi.
 
