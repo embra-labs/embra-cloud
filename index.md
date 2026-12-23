@@ -42,7 +42,7 @@ Các thử nghiệm dùng dữ liệu tổng hợp. Số thời gian và chi ph�
 
 Rollback code và restore database là hai việc khác nhau. Restore về mốc cũ có thể bỏ các lần ghi sau mốc đó.
 
-Owner hoặc admin tự xuất app và dữ liệu trên dashboard (Cài đặt → Export): image, manifest, pg_dump và danh sách object, không kèm giá trị secret. Các lần đọc log, metrics, database bằng token vận hành được ghi lại kèm lý do trong lịch sử hoạt động; lệnh quản trị và truy cập thẳng máy chủ khi xử lý sự cố thì không ([Quyền riêng tư](https://embra.cloud/privacy/#truy-cap-van-hanh)).
+Owner hoặc admin tự xuất app và dữ liệu trên dashboard (Cài đặt → Export): image, manifest, pg_dump và danh sách object, không kèm giá trị secret. Các lần đọc log, metrics, database bằng token vận hành được ghi lại kèm lý do trong lịch sử hoạt động; truy cập thẳng máy chủ khi xử lý sự cố thì không ([Quyền riêng tư](https://embra.cloud/privacy/#truy-cap-van-hanh)).
 
 Bạn chịu trách nhiệm code và logic ứng dụng. Hoàng Xuân trực tiếp support; hỗ trợ qua hello@embra.cloud; cam kết uptime 99,9% ở [Điều khoản mục 1.1](https://embra.cloud/terms/#uptime). [Hỗ trợ / báo lỗi](https://github.com/embra-labs/.github/blob/main/SUPPORT.md).
 

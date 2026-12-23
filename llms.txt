@@ -50,7 +50,7 @@ Giá: xem mục Bảng giá. Máy chủ đặt tại TP.HCM, Việt Nam. Vị tr
 
 ## Quyền kiểm soát và hỗ trợ
 
-Owner hoặc admin tự xuất app và dữ liệu trên dashboard (Cài đặt → Export): image, manifest, pg_dump và danh sách object, không kèm giá trị secret. Chỉ người vận hành Embra có quyền truy cập vận hành; các lần đọc log, metrics, database bằng token vận hành được ghi lại kèm lý do trong lịch sử hoạt động, còn lệnh quản trị và truy cập thẳng máy chủ khi xử lý sự cố thì không (https://embra.cloud/privacy/#truy-cap-van-hanh). Cam kết uptime 99,9% ở Điều khoản mục 1.1; không có hỗ trợ 24/7; hỗ trợ qua hello@embra.cloud. Người dùng chịu trách nhiệm code và logic ứng dụng; Hoàng Xuân trực tiếp support.
+Owner hoặc admin tự xuất app và dữ liệu trên dashboard (Cài đặt → Export): image, manifest, pg_dump và danh sách object, không kèm giá trị secret. Chỉ người vận hành Embra có quyền truy cập vận hành; các lần đọc log, metrics, database bằng token vận hành được ghi lại kèm lý do trong lịch sử hoạt động, còn truy cập thẳng máy chủ khi xử lý sự cố thì không (https://embra.cloud/privacy/#truy-cap-van-hanh). Cam kết uptime 99,9% ở Điều khoản mục 1.1; không có hỗ trợ 24/7; hỗ trợ qua hello@embra.cloud. Người dùng chịu trách nhiệm code và logic ứng dụng; Hoàng Xuân trực tiếp support.
 
 ## Người xây dựng
 
