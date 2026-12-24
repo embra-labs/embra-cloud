@@ -32,6 +32,7 @@ VND mỗi tháng, nạp trước bằng VietQR (tối thiểu 100.000đ), hết 
 
 - [Engineering](https://embra.cloud/engineering/)
 - [Deploy là gì? Đưa app code bằng AI lên mạng](https://embra.cloud/engineering/deploy-la-gi/): đưa một app Node.js + Postgres viết bằng Claude Code lên Embra ngày 22/12/2026, có lỗi lần deploy đầu, cách sửa và giới hạn gói miễn phí của Render, Supabase, Vercel.
+- [Vercel là gì? Gói miễn phí dùng được tới đâu](https://embra.cloud/engineering/vercel-la-gi/): Hobby và Pro theo tài liệu Vercel ngày 24/12/2026; deploy thật một app Express có PostgreSQL (lỗi 500 khi thiếu biến, nối Neon); số đo function ở Washington và Singapore, và lúc app bỏ không 15 phút.
 - [Supabase là gì? Gói free dùng được tới đâu](https://embra.cloud/engineering/supabase-la-gi/): các phần của Supabase, giới hạn Free và Pro theo trang chính thức ngày 23/12/2026; tự tạm dừng rồi bật lại một project Free để ghi lỗi và thời gian; độ trễ Singapore và Frankfurt đo từ TP.HCM.
 - [Backup PostgreSQL](https://embra.cloud/engineering/backup-postgresql/): pg_dump -Fc + globals, restore thử với --exit-on-error và đối chiếu, retention, bản sao ngoài máy bằng rclone; mọi lệnh chạy trên PostgreSQL 18.6 ngày 02/11/2026. Hướng dẫn chung, không cần tài khoản Embra.
 - [Deploy app có Postgres](https://embra.cloud/engineering/deploy-with-postgres/): hướng dẫn thực hành và checklist, dùng được khi tự host; không phải hướng dẫn cài Embra.
