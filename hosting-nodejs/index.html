@@ -49,7 +49,7 @@ code{padding:2px 5px;font-size:.88em}pre{padding:16px;margin:14px 0;font-size:14
 <h2 id="so-voi-hosting-node-js-khac">So với hosting Node.js khác</h2>
 <p>Giá và tính năng ở đây là lấy từ trang chính thức của từng bên vào ngày 23/12/2026.</p>
 <div class="table-scroll" tabindex="0"><table><thead><tr><th scope="col"></th><th scope="col">Embra</th><th scope="col"><a href="https://www.pavietnam.vn/vn/hosting/web-hosting-nodejs">P.A Vietnam NodeJS #0</a></th><th scope="col"><a href="https://www.hostinger.com/vn/nodejs-hosting">Hostinger Node.js</a></th></tr></thead><tbody><tr><td>Giá</td><td>Khoảng 171.000đ cho app nhỏ</td><td>98.000đ, còn 74.000đ nếu đăng ký 5 năm, chưa gồm VAT</td><td>69.900đ nếu trả trước 48 tháng (3.355.200đ), gia hạn 181.900đ</td></tr><tr><td>PostgreSQL</td><td>Có, mỗi app một database riêng</td><td>Có</td><td><a href="https://www.hostinger.com/support/which-databases-and-data-tools-are-supported-at-hostinger/">Không có trên gói này</a>: có MySQL, muốn PostgreSQL thì nối Supabase hoặc thuê VPS</td></tr><tr><td>RAM</td><td>Trả theo mức dùng, trần 2 GiB mỗi app</td><td>1,5 GB</td><td>3 GB</td></tr><tr><td>Backup</td><td>Liên tục, restore về một thời điểm trong 7 ngày</td><td>Hằng tuần, bản mới ghi đè bản cũ</td><td>Hằng ngày</td></tr><tr><td>Trả trước</td><td>Từ 100.000đ</td><td>Theo kỳ hạn</td><td>48 tháng để có giá trên</td></tr></tbody></table></div>
-<p>Nếu bạn cần rẻ nhất thì P.A Vietnam rẻ hơn Embra, mà cũng có PostgreSQL. Phần tiền chênh của Embra là để có backup liên tục, có chạy thử migration trên bản sao dữ liệu, và lúc deploy bản mới thì bản cũ vẫn phục vụ khách trong khi chờ.</p>
+<p>Nếu bạn cần rẻ nhất thì P.A Vietnam rẻ hơn Embra, mà cũng có PostgreSQL. Phần tiền chênh của Embra là để có backup liên tục, có rehearsal migration trên snapshot, và lúc deploy bản mới thì bản cũ vẫn phục vụ khách trong khi chờ.</p>
 <p>Còn nếu bạn biết quản trị Linux thì thuê VPS cũng là một lựa chọn tốt. Đổi lại thì mấy việc như HTTPS, cập nhật máy, backup rồi restore là bạn phải tự lo.</p>
 <h2 id="deploy-the-nao">Deploy thế nào?</h2>
 <ol class="st"><li>
@@ -92,9 +92,9 @@ app.listen(process.env.PORT || 3000, '0.0.0.0');</code></pre>
 <h2 id="embra-chua-lam-duoc-gi">Embra chưa làm được gì?</h2>
 <ul>
 <li><strong>Chạy trên một server, chưa có máy dự phòng.</strong> Server mà hỏng thì app sẽ dừng cho tới khi server chạy lại. Embra có <a href="/terms/#uptime">cam kết uptime 99,9%</a> cho app production đang trả phí.</li>
-<li><strong>Có thể mất tối đa 1–2 phút dữ liệu</strong> nếu ổ chứa database bị hỏng, vì backup được đẩy đi mỗi phút một lần. Bản sao backup thì nằm ở Hà Nội.</li>
+<li><strong>Có thể mất tối đa 1–2 phút dữ liệu</strong> nếu ổ chứa database bị hỏng, vì backup được đẩy đi mỗi phút một lần. Backup offsite thì nằm ở Hà Nội.</li>
 <li><strong>Restore không lùi qua được một migration đã chạy.</strong> Nên trước khi chạy một migration có xoá cột hay xoá bảng thì bạn nhớ export ra một bản.</li>
-<li><strong>File trong bucket chưa có bản sao ngoài server.</strong> File nào quan trọng thì bạn nên giữ thêm một bản ở chỗ khác.</li>
+<li><strong>File trong bucket chưa có backup offsite.</strong> File nào quan trọng thì bạn nên giữ thêm một bản ở chỗ khác.</li>
 <li><strong>App không ghi file nằm cạnh code được</strong>, trừ thư mục <code>/tmp</code>. Ảnh mà người dùng tải lên thì phải lưu vào bucket.</li>
 <li><strong>Không nối thẳng từ máy bạn vào database được.</strong> Database chỉ mở cho app nằm trong cùng môi trường thôi.</li>
 </ul>

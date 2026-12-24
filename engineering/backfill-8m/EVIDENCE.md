@@ -22,7 +22,7 @@ Raw request log và các báo cáo vận hành gốc chưa được công bố. 
 | Toàn vẹn lượt cuối | Verifier của `20260929T155607Z` | Trích số liệu; không chạy lại workload |
 | I/O, sampler TXG và sự cố archive trước vòng cuối | Báo cáo thử nghiệm và ghi chép vận hành 29–30/9 | Tóm tắt quan sát; chưa tái phân tích tương quan hay xác lập nhân quả |
 
-Phân loại I/O cao trong báo cáo gốc dùng mẫu cùng giây có `io_ms > 700` hoặc `write_ms > 500`; request chậm là trên 200 ms. Đây là ngưỡng của phân tích đó, không phải ngưỡng sức khỏe chung cho mọi thiết bị. Chưa có snapshot mã thực thi đầy đủ của từng lượt trong gói công khai.
+Phân loại I/O cao trong báo cáo gốc dùng mẫu cùng giây có `io_ms > 700` hoặc `write_ms > 500`; request chậm là trên 200 ms. Đây là ngưỡng của phân tích đó, không phải ngưỡng health chung cho mọi thiết bị. Chưa có snapshot mã thực thi đầy đủ của từng lượt trong gói công khai.
 
 ## Cách chọn request và tính percentile
 
@@ -58,7 +58,7 @@ Summary lượt 4 ngày 29/9 báo `schedule_metrics_valid=false` do thiếu bả
 ## Giới hạn kết luận
 
 - Verifier kiểm các invariant cụ thể của fixture, không chứng minh mọi migration, crash phần cứng hoặc failover đều an toàn.
-- Dữ liệu kiểm cuối vòng 7 đã được seed lại sau sự cố trước đó. Không dùng kết quả này để khẳng định đã khôi phục nguyên vẹn dataset trước sự cố.
+- Dữ liệu kiểm cuối vòng 7 đã được seed lại sau sự cố trước đó. Không dùng kết quả này để khẳng định đã restore nguyên vẹn dataset trước sự cố.
 - Quan sát I/O cùng giây với request chậm là tương quan theo ngưỡng phân loại của báo cáo. Không diễn giải thành phần trăm latency do đĩa gây ra.
 - Topology và commit/resume là sơ đồ giải thích. Hai biểu đồ latency dùng số liệu thật; cover là hình chữ biên tập.
 - Gói này chỉ xuất scalar và aggregate được chọn. Không sao chép request thô, địa chỉ máy, payload hoặc credential vào bài.

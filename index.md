@@ -12,7 +12,7 @@ Bạn đang xây website, web app hoặc API; người viết code cũng là ng�
 
 ## Đang có (cập nhật 14/12/2026)
 
-Deploy từ GitHub qua dashboard, Embra tự build từ source. PostgreSQL riêng, review migration trước khi chạy, backup liên tục và restore theo thời điểm. Worker, cron và bucket lưu file. Domain riêng + HTTPS, log và metrics, CLI và MCP (`embra mcp`: agent đề xuất và đọc trạng thái, production mặc định chờ owner hoặc admin duyệt; agent chạy CLI trong terminal đã `embra login` cũng không approve hay export được), tự xuất app và dữ liệu trên dashboard (Cài đặt → Export). Máy chủ tại TP.HCM.
+Deploy từ GitHub qua dashboard, Embra tự build từ source. PostgreSQL riêng, review migration trước khi chạy, backup liên tục và restore theo thời điểm. Worker, cron và bucket. Domain riêng + HTTPS, log và metrics, CLI và MCP (`embra mcp`: agent đề xuất và đọc trạng thái, production mặc định chờ owner hoặc admin duyệt; agent chạy CLI trong terminal đã `embra login` cũng không approve hay export được), tự xuất app và dữ liệu trên dashboard (Cài đặt → Export). Máy chủ tại TP.HCM.
 
 Stack: Embra tự build từ source bằng Railpack hoặc Dockerfile. Có hướng dẫn riêng cho Next.js, NestJS, Astro, Express, FastAPI (https://docs.embra.cloud/); trang chủ còn liệt kê React, Vite, Nuxt, Remix, Django, Laravel, các stack này chưa có hướng dẫn riêng. Client MCP: Claude Code và Claude.ai đã kiểm; ChatGPT, Cursor, VS Code, Codex có hướng dẫn kết nối nhưng chưa kiểm.
 
@@ -29,7 +29,7 @@ Migration được chấm theo lớp, từ nhẹ tới nặng: A an toàn, C kho
 | [Vercel là gì? Gói miễn phí dùng được tới đâu](https://embra.cloud/engineering/vercel-la-gi/) | Deploy thật một app có PostgreSQL, lỗi 500 lần đầu, số đo trước và sau khi đổi region |
 | [Supabase là gì? Gói free dùng được tới đâu](https://embra.cloud/engineering/supabase-la-gi/) | Tạm dừng rồi bật lại một project Free, giới hạn gói và độ trễ từ TP.HCM |
 | [Độ trễ từ Việt Nam tới các region gần](https://embra.cloud/engineering/do-tre-viet-nam/) | Đo 22/10/2026 từ một máy, ngoài giờ cao điểm; có giới hạn phép đo |
-| [Chuyển app Next.js có Postgres khỏi Vercel](https://embra.cloud/engineering/chuyen-khoi-vercel/) | Hướng dẫn thực hành: kiểm kê, build, chuyển database có diễn tập, đổi DNS; dùng được khi tự host |
+| [Chuyển app Next.js có Postgres khỏi Vercel](https://embra.cloud/engineering/chuyen-khoi-vercel/) | Hướng dẫn thực hành: kiểm kê, build, chuyển database có rehearsal, đổi DNS; dùng được khi tự host |
 | [Deploy app có Postgres](https://embra.cloud/engineering/deploy-with-postgres/) | Hướng dẫn thực hành: migration, rollback, restore và checklist tải về; dùng được khi tự host |
 | [Một lần deploy ở Embra đi qua những đâu?](https://embra.cloud/engineering/how-embra-works/) | Kiến trúc đối chiếu ngày 09/10/2026: kế hoạch, migration, chuyển traffic và giới hạn phục hồi |
 | [Backfill 8 triệu dòng](https://embra.cloud/engineering/backfill-8m/) | Lab 28–30/09/2026: toàn vẹn đạt trong fixture; mục tiêu latency chưa đạt |
@@ -53,6 +53,6 @@ Bạn chịu trách nhiệm code và logic ứng dụng. Hoàng Xuân trực ti�
 2. Deploy theo [Bắt đầu nhanh](https://docs.embra.cloud/bat-dau/bat-dau-nhanh/).
 3. Nạp tiền bằng VietQR trước khi hết dùng thử nếu muốn giữ app ([bảng giá](https://embra.cloud/bang-gia/)). Chưa từng nạp thì hết dùng thử app tạm dừng, dữ liệu giữ 30 ngày rồi bị xoá.
 
-Backup PostgreSQL có bản sao ngoài máy chủ, trên object storage tại Hà Nội. File trong bucket chưa có bản sao lưu. Giá theo usage: phí tài khoản 49.000đ, mỗi database production 79.000đ, RAM 260.000đ mỗi GiB dùng thật, nạp trước bằng VietQR ([bảng giá](https://embra.cloud/bang-gia/)). Máy chủ đặt tại TP.HCM.
+PostgreSQL có backup offsite, trên object storage tại Hà Nội. File trong bucket chưa có backup. Giá theo usage: phí tài khoản 49.000đ, mỗi database production 79.000đ, RAM 260.000đ mỗi GiB dùng thật, nạp trước bằng VietQR ([bảng giá](https://embra.cloud/bang-gia/)). Máy chủ đặt tại TP.HCM.
 
 [Changelog](https://github.com/embra-labs/.github/blob/main/docs/changelog.md) · [Hỗ trợ / báo lỗi](https://github.com/embra-labs/.github/blob/main/SUPPORT.md) · [hello@embra.cloud](mailto:hello@embra.cloud) · [Thông báo xử lý dữ liệu](https://embra.cloud/chinh-sach-du-lieu.html) · [Thông tin cho agent](https://embra.cloud/llms.txt)

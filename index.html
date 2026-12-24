@@ -7,14 +7,14 @@
 <link rel="preload" as="image" href="/img/home/ov-deploy.webp" fetchpriority="high">
 
 
-<meta name="description" content="Hosting app và PostgreSQL tại Việt Nam cho code do AI agent viết: agent deploy qua MCP, lệnh có thể mất data chạy thử trên snapshot rồi chờ bạn duyệt. Server tại TP.HCM.">
+<meta name="description" content="Hosting app và PostgreSQL tại Việt Nam cho code do AI agent viết: agent deploy qua MCP, lệnh có thể mất data được rehearsal trên snapshot rồi chờ bạn duyệt. Server tại TP.HCM.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Embra Cloud: hosting app và PostgreSQL tại Việt Nam">
-<meta property="og:description" content="Hosting app và PostgreSQL tại Việt Nam cho code do AI agent viết: agent deploy qua MCP, lệnh có thể mất data chạy thử trên snapshot rồi chờ bạn duyệt. Server tại TP.HCM.">
+<meta property="og:description" content="Hosting app và PostgreSQL tại Việt Nam cho code do AI agent viết: agent deploy qua MCP, lệnh có thể mất data được rehearsal trên snapshot rồi chờ bạn duyệt. Server tại TP.HCM.">
 <meta property="og:image" content="https://embra.cloud/og-home.png?v=20261221">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Embra Cloud: hosting app và PostgreSQL tại Việt Nam">
-<meta name="twitter:description" content="Hosting app và PostgreSQL tại Việt Nam cho code do AI agent viết: agent deploy qua MCP, lệnh có thể mất data chạy thử trên snapshot rồi chờ bạn duyệt. Server tại TP.HCM.">
+<meta name="twitter:description" content="Hosting app và PostgreSQL tại Việt Nam cho code do AI agent viết: agent deploy qua MCP, lệnh có thể mất data được rehearsal trên snapshot rồi chờ bạn duyệt. Server tại TP.HCM.">
 <meta name="twitter:image" content="https://embra.cloud/og-home.png?v=20261221">
 <link rel="canonical" href="https://embra.cloud/">
 <link rel="alternate" hreflang="vi" href="https://embra.cloud/">
@@ -32,8 +32,8 @@
 <link rel="alternate" type="text/markdown" href="/index.md" title="Embra (markdown)">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
- {"@type":"WebSite","@id":"https://embra.cloud/#website","url":"https://embra.cloud/","name":"Embra Cloud","description":"Hosting app và PostgreSQL tại Việt Nam: deploy từ GitHub, app có database PostgreSQL riêng, migration được chạy thử trên bản sao rồi chờ bạn duyệt. Server tại TP.HCM.","inLanguage":"vi","publisher":{"@id":"https://embra.cloud/#org"}},
- {"@type":"Organization","@id":"https://embra.cloud/#org","name":"Embra Cloud","alternateName":["Embra","embra.cloud"],"url":"https://embra.cloud/","logo":{"@type":"ImageObject","url":"https://embra.cloud/apple-touch-icon.png"},"email":"hello@embra.cloud","areaServed":"VN","description":"Hosting app và PostgreSQL tại Việt Nam: deploy từ GitHub, app có database PostgreSQL riêng, migration được chạy thử trên bản sao rồi chờ bạn duyệt. Server tại TP.HCM.","founder":{"@id":"https://embra.cloud/#founder"},"sameAs":["https://github.com/embra-labs","https://www.facebook.com/embracloud"]},
+ {"@type":"WebSite","@id":"https://embra.cloud/#website","url":"https://embra.cloud/","name":"Embra Cloud","description":"Hosting app và PostgreSQL tại Việt Nam: deploy từ GitHub, app có database PostgreSQL riêng, migration được rehearsal trên snapshot rồi chờ bạn duyệt. Server tại TP.HCM.","inLanguage":"vi","publisher":{"@id":"https://embra.cloud/#org"}},
+ {"@type":"Organization","@id":"https://embra.cloud/#org","name":"Embra Cloud","alternateName":["Embra","embra.cloud"],"url":"https://embra.cloud/","logo":{"@type":"ImageObject","url":"https://embra.cloud/apple-touch-icon.png"},"email":"hello@embra.cloud","areaServed":"VN","description":"Hosting app và PostgreSQL tại Việt Nam: deploy từ GitHub, app có database PostgreSQL riêng, migration được rehearsal trên snapshot rồi chờ bạn duyệt. Server tại TP.HCM.","founder":{"@id":"https://embra.cloud/#founder"},"sameAs":["https://github.com/embra-labs","https://www.facebook.com/embracloud"]},
  {"@type":"Person","@id":"https://embra.cloud/#founder","name":"Hoàng Xuân","jobTitle":"Founder","url":"https://embra.cloud/ve-embra/","sameAs":["https://github.com/hxuan190","https://www.linkedin.com/in/hxuan190"]}
 ]}
 </script>
@@ -731,7 +731,7 @@ schedule = <span class="s">"0 3 * * *"</span></span></pre></div>
       <h3>Create</h3><p>PostgreSQL 18 private, không mở ra internet. DATABASE_URL gắn sẵn vào app.</p>
     </article>
     <article class="slide">
-      <div class="vis" style="justify-content:flex-end;padding-right:0"><figure class="ui-card rail" style="max-width:none;width:215%;flex:none;border-radius:10px 0 0 10px;border-right:0"><img src="/img/home/rail.webp" alt="Console Embra: dải Lịch sử và khôi phục 48 giờ" width="1056" height="170" loading="lazy" style="width:100%;height:auto"></figure></div>
+      <div class="vis" style="justify-content:flex-end;padding-right:0"><figure class="ui-card rail" style="max-width:none;width:215%;flex:none;border-radius:10px 0 0 10px;border-right:0"><img src="/img/home/rail.webp" alt="Console Embra: dải Lịch sử và restore 48 giờ" width="1056" height="170" loading="lazy" style="width:100%;height:auto"></figure></div>
       <h3>Backup</h3><p>Backup liên tục, có bản offsite tại Hà Nội.</p>
     </article>
     <article class="slide">
@@ -819,7 +819,7 @@ schedule = <span class="s">"0 3 * * *"</span></span></pre></div>
     <dl>
       <div><dt id="m-build">31<small>s</small></dt><dd>Build, p50. p90: <span id="m-build90">64 s</span>.</dd></div>
       <div><dt id="m-deploy">55<small>s</small></dt><dd>Deploy tới khi app healthy, p50. p90: <span id="m-deploy90">84 s</span>.</dd></div>
-      <div><dt id="m-rv">171<small>/171</small></dt><dd>Lần restore verify backup tự động đạt. Từ đầu: <span id="m-rv-all">261/297</span>.</dd><dd class="live-fix" id="m-rv-note"><span id="m-rv-fail">36</span> lần lỗi đều trong 05–07/11, đã sửa.</dd></div>
+      <div><dt id="m-rv">171<small>/171</small></dt><dd>Lần restore thử backup tự động đạt. Từ đầu: <span id="m-rv-all">261/297</span>.</dd><dd class="live-fix" id="m-rv-note"><span id="m-rv-fail">36</span> lần lỗi đều trong 05–07/11, đã sửa.</dd></div>
       <div><dt id="m-mig">86</dt><dd>File migration đã phân loại. Rehearsal đạt: <span id="m-reh">28/28</span>.</dd></div>
     </dl>
   </div>
