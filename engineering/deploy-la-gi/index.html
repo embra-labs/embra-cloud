@@ -78,7 +78,7 @@ table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.6}th,td{p
 <h2 id="duoc-gi">Sửa app như vậy để được gì</h2>
 <p>App này mà đem lên VPS bằng Docker Compose thì gần như không phải sửa gì. Còn lên Embra thì phải sửa, đổi lại có mấy việc bạn khỏi phải tự làm.</p>
 <p>Database được <a href="https://docs.embra.cloud/huong-dan/database/#backup">backup liên tục</a>, có cả bản chép ra ngoài máy chủ, bạn không cần phải bật gì. Lỡ có xoá nhầm đơn thì bạn restore về lại một lúc nào đó trong 7 ngày gần nhất được, trừ khi từ lúc đó tới giờ bạn đã đổi cấu trúc database.</p>
-<p>Mỗi lần bạn đổi cấu trúc database thì Embra sẽ rehearsal trên một snapshot trước, rồi mới đụng vào bản thật. Mình thấy code bằng AI thì rất cần chỗ này, vì AI nó sửa database tự tin lắm, còn mình thì không phải lúc nào cũng đọc kỹ.</p>
+<p>Mỗi lần bạn đổi cấu trúc database thì Embra sẽ chạy rehearsal trên một snapshot trước, rồi mới đụng vào bản thật. Mình thấy code bằng AI thì rất cần chỗ này, vì AI nó sửa database tự tin lắm, còn mình thì không phải lúc nào cũng đọc kỹ.</p>
 <p>Còn nếu bạn không cần hai thứ đó thì VPS sẽ hợp với bạn hơn.</p>
 
 <h2 id="truoc-khi-gui">Trước khi gửi link cho người lạ</h2>

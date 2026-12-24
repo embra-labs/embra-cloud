@@ -38,7 +38,7 @@ Bộ kiểm soát migration phân loại các file được hỗ trợ và chạ
 
 Rehearsal ghi nhận thay đổi schema, lỗi và thời gian chạy. Nó có thể phát hiện một câu SQL không chạy được trên snapshot hiện tại. Nó chưa chứng minh mọi nhánh code của app tương thích với schema mới, cũng chưa bảo đảm latency khi production có truy vấn đồng thời. Clone cùng host vẫn chia sẻ tài nguyên vật lý.
 
-Ngay trước khi áp migration, worker đối chiếu dấu vân tay schema hiện tại với schema đã rehearsal. Nếu lệch, kế hoạch bị huỷ để rehearsal lại. Qua bước đó, worker tạo snapshot trước migration rồi mới gọi executor.
+Ngay trước khi áp migration, worker đối chiếu dấu vân tay schema hiện tại với schema lúc rehearsal. Nếu lệch, kế hoạch bị huỷ để chạy rehearsal lại. Qua bước đó, worker tạo snapshot trước migration rồi mới gọi executor.
 
 ![Thứ tự deploy có migration: rehearsal, quyết định theo policy, kiểm lại schema, snapshot, áp migration, chạy app mới, readiness và chuyển lưu lượng truy cập.](assets/deploy.svg)
 
@@ -72,7 +72,7 @@ Snapshot trước migration giúp chuẩn bị một mốc quay lại trên stor
 
 Code hiện có đã nối các bước: nhận lệnh CLI, theo dõi deploy, rehearsal, áp dụng migration và chuyển yêu cầu sang bản mới. Báo cáo kiểm thử nội bộ có các kịch bản tích hợp trong VM dùng ZFS, containerd và gVisor. Đó là bằng chứng cho các kịch bản đã chạy, chưa phải kết quả vận hành trên workload khách hàng.
 
-Một vướng mắc gần đây cho thấy khoảng cách ấy khá cụ thể. Trong bài thử nội bộ với bảng năm triệu dòng, rehearsal qua nhưng backfill thật gặp timeout ở từng lô với cấu hình mặc định. Tăng timeout trong một thí nghiệm giúp lượt đó hoàn tất; điều này chưa quyết định được quy tắc phù hợp cho sản phẩm. Nhận định này dựa trên báo cáo nội bộ ngày 09/10, chưa có bộ số liệu công khai để người đọc tái lập.
+Một vướng mắc gần đây cho thấy khoảng cách ấy khá cụ thể. Trong bài thử nội bộ với bảng năm triệu dòng, rehearsal pass nhưng backfill thật gặp timeout ở từng lô với cấu hình mặc định. Tăng timeout trong một thí nghiệm giúp lượt đó hoàn tất; điều này chưa quyết định được quy tắc phù hợp cho sản phẩm. Nhận định này dựa trên báo cáo nội bộ ngày 09/10, chưa có bộ số liệu công khai để người đọc tái lập.
 
 Beta đã đưa build từ mã nguồn và giao diện vào luồng này; MCP đã phát hành công khai ngày 04/11/2026. Các câu hỏi về timeout, ảnh hưởng lên app đang chạy và phục hồi vẫn phải được giải quyết ở nền tảng. Một giao diện dễ hiểu cần phản ánh đúng những trạng thái đó, nhất là khi code và database không cùng quay lại được một mốc.
 
