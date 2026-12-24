@@ -65,9 +65,9 @@ Thay đổi này có thể chia thành ba giai đoạn. Đây là cách tổ ch�
 | Chuyển dữ liệu và nơi đọc | Điền dữ liệu cũ theo lô, rồi chuyển phần đọc sang trường mới. | Dữ liệu đã chuyển đúng; không bỏ sót các dòng tạo hoặc sửa trong lúc backfill; mọi app và worker đang chạy đều tương thích. |
 | Bỏ cấu trúc cũ | Dừng dùng `legacy_ref`, sau đó mới xoá khi đã xác nhận không còn nơi đọc hoặc ghi vào nó. | Không còn phiên bản cũ, tác vụ nền hay công cụ báo cáo phụ thuộc cột này. Mốc rollback cho phép đã được cập nhật. |
 
-Phần ghi đồng thời phải được thiết kế theo app. Không thể chỉ chép hết dữ liệu cũ rồi coi các dòng được tạo trong lúc đó sẽ tự đúng. Nếu hai cột cùng nằm trong một database, có thể cập nhật chúng trong cùng transaction; nếu có hệ thống bên ngoài, cần cách xử lý riêng khi một bên thành công còn bên kia thất bại.
+Phần ghi đồng thời phải được thiết kế theo app. Không thể chỉ chép hết dữ liệu cũ rồi coi các dòng được tạo trong lúc đó sẽ tự đúng. Nếu hai cột cùng nằm trong một database, có thể cập nhật chúng trong cùng transaction; nếu có hệ thống bên ngoài, cần cách xử lý riêng khi một bên thành công còn bên kia fail.
 
-Cách chia giai đoạn này thường được gọi là *expand–contract*. Nó giúp giữ một khoảng tương thích giữa các phiên bản. Nó không loại bỏ lock hay chi phí chạy migration: PostgreSQL vẫn lấy các loại lock khác nhau tuỳ câu lệnh. Hãy xem [cơ chế locking của PostgreSQL](https://www.postgresql.org/docs/18/explicit-locking.html) và diễn tập với kích thước dữ liệu, truy vấn đồng thời phù hợp.
+Cách chia giai đoạn này thường được gọi là *expand–contract*. Nó giúp giữ một khoảng tương thích giữa các phiên bản. Nó không loại bỏ lock hay chi phí chạy migration: PostgreSQL vẫn lấy các loại lock khác nhau tuỳ câu lệnh. Hãy xem [cơ chế locking của PostgreSQL](https://www.postgresql.org/docs/18/explicit-locking.html) và rehearsal với kích thước dữ liệu, truy vấn đồng thời phù hợp.
 
 ## Bài thực hành nhỏ
 
@@ -91,18 +91,18 @@ Dừng để kiểm tra khi gặp một trong những tình huống sau:
 
 - **Không chắc app đang trỏ vào đâu.** Chưa xác nhận database, nơi lưu file hoặc cấu hình môi trường thì chưa chạy migration.
 - **Migration chờ lock quá lâu hoặc làm app chậm rõ rệt.** Kiểm tra truy vấn đang giữ lock và ảnh hưởng đến người dùng trước khi thử lại. Đừng chỉ tăng timeout để bỏ qua triệu chứng.
-- **Mất kết nối quanh commit, chưa biết migration đã áp hay chưa.** Đối chiếu trạng thái database và lịch sử thực thi trước khi chạy lại. Một lỗi phía client chưa đủ để kết luận transaction thất bại.
+- **Mất kết nối quanh commit, chưa biết migration đã áp hay chưa.** Đối chiếu trạng thái database và lịch sử thực thi trước khi chạy lại. Một lỗi phía client chưa đủ để kết luận transaction đã fail.
 - **Readiness không đạt, dữ liệu đối chiếu sai hoặc lỗi tăng sau khi đổi bản.** Giữ hoặc chuyển request về bản đã kiểm chứng nếu schema còn tương thích. Nếu chưa biết có tương thích không, dừng các thay đổi tiếp theo và làm theo phương án xử lý sự cố đã chuẩn bị.
 
 Ghi riêng trạng thái code và database. “App mới chưa chạy” khác với “migration chưa áp”. Nếu migration đã commit, việc chuyển request về app cũ không hoàn tác phần dữ liệu đó. [Bài kiến trúc Embra](https://embra.cloud/engineering/how-embra-works/) giải thích một cách biểu diễn hai trạng thái này trong luồng deploy.
 
-## Diễn tập phục hồi riêng
+## Restore thử riêng
 
 Có storage bền vững chưa chứng minh bạn phục hồi được khi mất dữ liệu. Với một bản backup, hãy thử restore vào database riêng, kết nối bản app thử vào đó và đọc lại mã đơn đã ghi nhận. Nếu app lưu ảnh bên ngoài Postgres, kiểm cả file tương ứng: backup database không tự chứa những file đó.
 
 Với SQL dump, cần chuẩn bị các role/quyền phù hợp và kiểm lỗi restore, không chỉ nhìn thấy file backup. Xem [backup và restore bằng SQL dump của PostgreSQL](https://www.postgresql.org/docs/18/backup-dump.html).
 
-Nếu dùng phục hồi theo thời điểm (PITR), cần base backup và chuỗi WAL cần thiết để tới được mốc phục hồi. Chọn rõ mốc thời gian, kiểm dữ liệu trước/sau mốc và ghi lại phần ghi mới không có trong database đã phục hồi. Đọc [hướng dẫn PITR của PostgreSQL](https://www.postgresql.org/docs/18/continuous-archiving.html) cho cách cấu hình và thực hiện; bài này không thay runbook của hệ thống bạn.
+Nếu dùng restore theo thời điểm (PITR), cần base backup và chuỗi WAL cần thiết để tới được mốc restore. Chọn rõ mốc thời gian, kiểm dữ liệu trước/sau mốc và ghi lại phần ghi mới không có trong database đã phục hồi. Đọc [hướng dẫn PITR của PostgreSQL](https://www.postgresql.org/docs/18/continuous-archiving.html) cho cách cấu hình và thực hiện; bài này không thay runbook của hệ thống bạn.
 
 ## Ghi kết quả trước khi gọi là sẵn sàng
 
@@ -117,7 +117,7 @@ Bảng dưới là mẫu để tự điền, không phải kết quả thử ngh
 | Phiên bản chưa sẵn sàng | Request không được chuyển sang bản chưa qua readiness | Chưa chạy |
 | Quay lại code cũ | Bản cũ chạy được với schema hiện tại trong phạm vi đã thử | Chưa chạy |
 | Restore backup | App đọc được đơn thử từ DB phục hồi riêng; file tham chiếu tồn tại nếu có | Chưa chạy |
-| Mốc và thời gian phục hồi | Ghi mốc dữ liệu, thời gian thực hiện và phần dữ liệu không được khôi phục | Chưa chạy |
+| Mốc và thời gian restore | Ghi mốc dữ liệu, thời gian thực hiện và phần dữ liệu không được restore | Chưa chạy |
 
 Bộ kiểm này giúp tìm các lỗ hổng thường gặp, chưa chứng minh hệ thống chịu được mọi sự cố hoặc mọi mức tải. Thời gian restore của database thử nhỏ không phải cam kết thời gian cho database production.
 

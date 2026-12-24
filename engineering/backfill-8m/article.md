@@ -16,11 +16,11 @@ Một bảng `orders` có tám triệu dòng cần thêm dữ liệu cho phiên 
 
 Backfill ở đây là điền giá trị vào cột mới cho những dòng đã tồn tại. Trong bộ dữ liệu thử này, phép biến đổi dựa trên `id`, không phụ thuộc trường `amount` mà workload đang cập nhật. Điều đó làm phép đối chiếu rõ ràng hơn, đồng thời giới hạn kết luận: bài thử chưa kiểm mọi phép biến đổi có phụ thuộc dữ liệu đang đổi.
 
-Bài thử bắt đầu bằng việc chạy migration trên clone lấy từ replica. Sau diễn tập, kế hoạch cụ thể được ký duyệt; trình thực thi (executor) kiểm tra các điều kiện rồi mới áp dụng lên primary. Bài thử còn có các ca thêm cột, transaction dài giữ khoá bảng và tạo index. Phần được phân tích sâu ở đây là backfill M3 và backfill có ngắt M4.
+Bài thử bắt đầu bằng việc chạy migration trên clone lấy từ replica. Sau rehearsal, kế hoạch cụ thể được ký duyệt; trình thực thi (executor) kiểm tra các điều kiện rồi mới áp dụng lên primary. Bài thử còn có các ca thêm cột, transaction dài giữ khoá bảng và tạo index. Phần được phân tích sâu ở đây là backfill M3 và backfill có ngắt M4.
 
 ## Cấu hình nhỏ, tải chạm đúng bảng đang đổi
 
-![Sơ đồ lab ngày 28/9: generator chạy cùng primary 4 vCPU, replica 2 vCPU cung cấp clone diễn tập.](assets/topology.svg)
+![Sơ đồ lab ngày 28/9: generator chạy cùng primary 4 vCPU, replica 2 vCPU cung cấp clone rehearsal.](assets/topology.svg)
 
 *Hình 1. Cấu hình của lượt 28/9. Generator dùng chung CPU với primary; replica nhỏ hơn primary. Đây là hai giới hạn của phép đo, cần giữ khi diễn giải kết quả.*
 
@@ -87,7 +87,7 @@ Trong ba lượt ghi nhận của ngày 28/9, workload có 1.269.965 request SQL
 
 p99 là mốc mà khoảng 99% mẫu không vượt quá. Nó cho thấy phần đuôi phân bố mà một con số trung bình có thể che mất. Ở đây, p99 của request đã tăng lên hàng giây dù tất cả cuối cùng đều trả về thành công.
 
-Replica cũng tồn đọng nhiều WAL chưa áp dụng: đỉnh được lấy mẫu khoảng 6,32 GiB ở M3 và 6,79 GiB ở M4. Đây là lượng WAL đang chờ áp dụng, không phải phép đo mất dữ liệu hay RPO. Một lần diễn tập thành công trên clone cũng chưa trả lời được ảnh hưởng khi áp dụng migration lên primary đang có tải.
+Replica cũng tồn đọng nhiều WAL chưa áp dụng: đỉnh được lấy mẫu khoảng 6,32 GiB ở M3 và 6,79 GiB ở M4. Đây là lượng WAL đang chờ áp dụng, không phải phép đo mất dữ liệu hay RPO. Một lần rehearsal thành công trên clone cũng chưa trả lời được ảnh hưởng khi áp dụng migration lên primary đang có tải.
 
 ## Đổi điểm bắt đầu đồng hồ thì kết luận đổi theo
 
@@ -111,7 +111,7 @@ Vòng cuối bổ sung mẫu I/O để đối chiếu với request chậm. Báo
 
 Một phần đuôi vẫn chưa giải thích được. Bộ lấy mẫu ZFS TXG — nhóm transaction ZFS ghi xuống đĩa — cũng gặp lỗi khi đọc dữ liệu: đọc dòng cuối rỗng làm tín hiệu mới không được ghi nhận. Vì vậy dữ liệu vòng này không đủ để xác nhận giả thuyết TXG là nguyên nhân còn lại.
 
-Bối cảnh trước vòng cuối cũng không sạch như một benchmark kiểm soát: việc lưu trữ WAL từng bị gián đoạn vì chạm hạn mức dung lượng, primary đầy đĩa, rồi phải xử lý hạ tầng và tạo lại schema và nạp lại dữ liệu trước khi chạy. Kết quả toàn vẹn của bộ dữ liệu được nạp lại không chứng minh dữ liệu của lượt gặp sự cố trước đó đã được khôi phục nguyên vẹn. Baseline và tình trạng máy trước lượt chạy phải được giữ cùng kết quả, thay vì chỉ công bố con số đẹp nhất.
+Bối cảnh trước vòng cuối cũng không sạch như một benchmark kiểm soát: việc lưu trữ WAL từng bị gián đoạn vì chạm hạn mức dung lượng, primary đầy đĩa, rồi phải xử lý hạ tầng và tạo lại schema và nạp lại dữ liệu trước khi chạy. Kết quả toàn vẹn của bộ dữ liệu được nạp lại không chứng minh dữ liệu của lượt gặp sự cố trước đó đã được restore nguyên vẹn. Baseline và tình trạng máy trước lượt chạy phải được giữ cùng kết quả, thay vì chỉ công bố con số đẹp nhất.
 
 ## Điều bài thử thay đổi trong cách đánh giá migration
 

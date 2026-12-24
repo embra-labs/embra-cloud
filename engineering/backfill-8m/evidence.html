@@ -73,7 +73,7 @@ table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.6}th,td{p
 </tr>
 </tbody>
 </table></div>
-<p>Phân loại I/O cao trong báo cáo gốc dùng mẫu cùng giây có <code>io_ms &gt; 700</code> hoặc <code>write_ms &gt; 500</code>; request chậm là trên 200 ms. Đây là ngưỡng của phân tích đó, không phải ngưỡng sức khỏe chung cho mọi thiết bị. Chưa có snapshot mã thực thi đầy đủ của từng lượt trong gói công khai.</p>
+<p>Phân loại I/O cao trong báo cáo gốc dùng mẫu cùng giây có <code>io_ms &gt; 700</code> hoặc <code>write_ms &gt; 500</code>; request chậm là trên 200 ms. Đây là ngưỡng của phân tích đó, không phải ngưỡng health chung cho mọi thiết bị. Chưa có snapshot mã thực thi đầy đủ của từng lượt trong gói công khai.</p>
 <h2 id="cach-chon-request-va-tinh-percentile">Cách chọn request và tính percentile</h2>
 <p>Ngày 28/9 giữ nguyên số liệu do <code>summarize.py</code> tạo: request giao với cửa sổ apply (<code>overlap_apply_window</code>). Tổng 1.269.965 request là tổng toàn bộ ba lượt, không phải tổng ba hàng trong biểu đồ. Ba hàng biểu đồ chỉ gồm request trong pha backfill tương ứng.</p>
 <p>Hai lượt sau được tính lại theo cùng quy tắc rõ ràng: <code>apply_start &lt;= request.start &lt; apply_end</code>. Với mỗi mẫu:</p>
@@ -126,7 +126,7 @@ p99 = sorted(samples)[ceil(len(samples) * 0.99) - 1]
 <h2 id="gioi-han-ket-luan">Giới hạn kết luận</h2>
 <ul>
 <li>Verifier kiểm các invariant cụ thể của fixture, không chứng minh mọi migration, crash phần cứng hoặc failover đều an toàn.</li>
-<li>Dữ liệu kiểm cuối vòng 7 đã được seed lại sau sự cố trước đó. Không dùng kết quả này để khẳng định đã khôi phục nguyên vẹn dataset trước sự cố.</li>
+<li>Dữ liệu kiểm cuối vòng 7 đã được seed lại sau sự cố trước đó. Không dùng kết quả này để khẳng định đã restore nguyên vẹn dataset trước sự cố.</li>
 <li>Quan sát I/O cùng giây với request chậm là tương quan theo ngưỡng phân loại của báo cáo. Không diễn giải thành phần trăm latency do đĩa gây ra.</li>
 <li>Topology và commit/resume là sơ đồ giải thích. Hai biểu đồ latency dùng số liệu thật; cover là hình chữ biên tập.</li>
 <li>Gói này chỉ xuất scalar và aggregate được chọn. Không sao chép request thô, địa chỉ máy, payload hoặc credential vào bài.</li>

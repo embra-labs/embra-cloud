@@ -1,6 +1,6 @@
 # Checklist deploy app có Postgres
 
-Mẫu để điền khi diễn tập, không phải kết quả kiểm thử của Embra.
+Mẫu để điền khi rehearsal, không phải kết quả kiểm thử của Embra.
 Hướng dẫn: https://embra.cloud/engineering/deploy-with-postgres/
 
 - Ngày / người thực hiện:
@@ -21,7 +21,7 @@ Hướng dẫn: https://embra.cloud/engineering/deploy-with-postgres/
 | Phiên bản chưa sẵn sàng | Request không được chuyển sang bản chưa qua readiness | Chưa chạy |
 | Quay lại code cũ | Bản cũ chạy được với schema hiện tại trong phạm vi đã thử | Chưa chạy |
 | Restore backup | App đọc được đơn thử từ DB phục hồi riêng; file tham chiếu tồn tại nếu có | Chưa chạy |
-| Mốc và thời gian phục hồi | Ghi mốc dữ liệu, thời gian thực hiện và phần dữ liệu không được khôi phục | Chưa chạy |
+| Mốc và thời gian restore | Ghi mốc dữ liệu, thời gian thực hiện và phần dữ liệu không được restore | Chưa chạy |
 
 ## Quyết định
 
