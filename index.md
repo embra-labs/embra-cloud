@@ -26,6 +26,7 @@ Migration được chấm theo lớp, từ nhẹ tới nặng: A an toàn, C kho
 | :--- | :--- |
 | [So sánh nơi chạy app có Postgres](https://embra.cloud/so-sanh/) | Vercel, Supabase, Neon, Railway, Render, Mắt Bão Vibe Host, VPS và Embra; chỗ thuê PostgreSQL trong nước và lựa chọn thay Vercel; đối chiếu trang chính thức 21/10/2026 (Render, Supabase, Neon 24/10/2026; Mắt Bão 23/12/2026) |
 | [Deploy là gì? Đưa app code bằng AI lên mạng](https://embra.cloud/engineering/deploy-la-gi/) | Đưa một app viết bằng Claude Code lên mạng, có lỗi thật và cách sửa |
+| [AI SRE là gì? Agent trực sự cố làm được gì, và lần nó đoán sai ở Embra](https://embra.cloud/engineering/ai-sre-la-gi/) | Cách agent điều tra alert, benchmark độc lập, ca thật 17/12 agent đoán sai 3 lần |
 | [Vercel là gì? Gói miễn phí dùng được tới đâu](https://embra.cloud/engineering/vercel-la-gi/) | Deploy thật một app có PostgreSQL, lỗi 500 lần đầu, số đo trước và sau khi đổi region |
 | [Supabase là gì? Gói free dùng được tới đâu](https://embra.cloud/engineering/supabase-la-gi/) | Tạm dừng rồi bật lại một project Free, giới hạn gói và độ trễ từ TP.HCM |
 | [Độ trễ từ Việt Nam tới các region gần](https://embra.cloud/engineering/do-tre-viet-nam/) | Đo 22/10/2026 từ một máy, ngoài giờ cao điểm; có giới hạn phép đo |
