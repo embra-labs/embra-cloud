@@ -218,3 +218,5 @@ body.pg-post:not(.pg-price)>main>article>:not(table):not(figure):not(.tblwrap):n
 body.pg-post:not(.pg-price) main article>p,body.pg-post:not(.pg-price) main article>:is(ul,ol)>li,body.pg-post:not(.pg-price) main article>blockquote p{font-size:17px;line-height:1.7}
 body.pg-post pre,body.pg-post pre code{font-size:14px;line-height:1.65}
 @media (max-width:600px){body.pg-post:not(.pg-price) main article>p,body.pg-post:not(.pg-price) main article>:is(ul,ol)>li,body.pg-post:not(.pg-price) main article>blockquote p{font-size:16px}}
+/* Tiêu đề bài engineering 44px (30px trên điện thoại): bài đọc dài, founder chốt 25/12. Trang chủ và trang con khác giữ cỡ lớn. */
+body.pg-post h1{font-size:clamp(30px,4.4vw,44px)}
