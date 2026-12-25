@@ -207,3 +207,14 @@ body:not(.pg-price)>main>dl.meta{max-width:720px!important;margin-left:auto!impo
 }
 /* Ảnh chụp bấm vào mở cỡ gốc */
 a.zoom,a.zoom:hover{display:block;border:0;text-decoration:none;background:none;cursor:zoom-in}
+
+/* Tiêu đề: dấu chồng tiếng Việt (Ẫ, Ỗ) chạm dòng trên khi line-height dưới ~1.25 với Inter (đo 25/12, ảnh trong vps/research-tech-writing-20261225/shots/vn-h1-linegap.png) */
+h1{line-height:1.25;text-wrap:balance}
+
+/* Bài engineering: cột 640px + chữ 17px cho khoảng 75 ký tự/dòng (trước 720px/16px là 89–94, quá trần 80 của WCAG 1.4.8);
+   code 14px để không to hơn chữ thân bài (bài cũ kế thừa 18px từ style riêng). Bài mới nhớ để body class="pg-post". */
+body.pg-post:not(.pg-price)>main>:not(article):not(table):not(figure):not(.tblwrap):not(.table-wrap):not(.table-scroll),
+body.pg-post:not(.pg-price)>main>article>:not(table):not(figure):not(.tblwrap):not(.table-wrap):not(.table-scroll){max-width:640px}
+body.pg-post:not(.pg-price) main article>p,body.pg-post:not(.pg-price) main article>:is(ul,ol)>li,body.pg-post:not(.pg-price) main article>blockquote p{font-size:17px;line-height:1.7}
+body.pg-post pre,body.pg-post pre code{font-size:14px;line-height:1.65}
+@media (max-width:600px){body.pg-post:not(.pg-price) main article>p,body.pg-post:not(.pg-price) main article>:is(ul,ol)>li,body.pg-post:not(.pg-price) main article>blockquote p{font-size:16px}}
