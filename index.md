@@ -26,6 +26,7 @@ Migration được chấm theo lớp, từ nhẹ tới nặng: A an toàn, C kho
 | :--- | :--- |
 | [So sánh nơi chạy app có Postgres](https://embra.cloud/so-sanh/) | Vercel, Supabase, Neon, Railway, Render, Mắt Bão Vibe Host, VPS và Embra; chỗ thuê PostgreSQL trong nước và lựa chọn thay Vercel; đối chiếu trang chính thức 21/10/2026 (Render, Supabase, Neon 24/10/2026; Mắt Bão 23/12/2026) |
 | [Deploy là gì? Đưa app code bằng AI lên mạng](https://embra.cloud/engineering/deploy-la-gi/) | Đưa một app viết bằng Claude Code lên mạng, có lỗi thật và cách sửa |
+| [Coolify hay Dokploy cho VPS 2 GB (2026): cài cả hai rồi restore thử](https://embra.cloud/engineering/coolify-hay-dokploy/) | Cài Coolify 4.7.13 và Dokploy 0.32.0 lên hai máy 2 GB RAM: thời gian cài, RAM, deploy, request rớt, backup và restore; bảng chọn theo tình huống |
 | [MCP là gì? Đọc từng message giữa Claude và một MCP server 29 dòng](https://embra.cloud/engineering/mcp-la-gi/) | Server 29 dòng chạy thật với Claude Code, message JSON-RPC nguyên văn, spec 2026-07-28, token của danh sách tool, thử prompt injection |
 | [Postmortem là gì? Cách viết postmortem cho sự cố phần mềm, kèm một bản thật](https://embra.cloud/engineering/postmortem-la-gi/) | Mẫu postmortem tiếng Việt, blameless, bản thật của Embra: giới hạn IOPS nằm nhầm ổ suốt 22 ngày |
 | [AI SRE là gì? Agent trực sự cố làm được gì, và lần nó đoán sai ở Embra](https://embra.cloud/engineering/ai-sre-la-gi/) | Cách agent điều tra alert, benchmark độc lập, ca thật 17/12 agent đoán sai 3 lần |

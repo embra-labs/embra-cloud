@@ -35,7 +35,7 @@ table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.6}th,td{p
 <tr><td>App cần worker, cron và Postgres có point-in-time recovery, trả USD bằng thẻ</td><td>Render</td><td>Region gần nhất là Singapore; phí workspace cộng compute theo từng instance</td></tr>
 <tr><td>Chỉ cần Postgres có quản lý, app chạy ở Vercel hay nơi khác</td><td>Supabase hoặc Neon</td><td>Chỉ là database: phải đặt app cùng region (Singapore) để truy vấn không đi vòng; trả USD bằng thẻ</td></tr>
 <tr><td>Muốn deploy từ GitHub, có sẵn database, trả VND</td><td>Mắt Bão Vibe Host</td><td>Server tại Việt Nam. CPU, RAM, dung lượng tính theo gói và chia cho các site trong gói; gói rẻ nhất không kèm database</td></tr>
-<tr><td>Bạn tự vận hành được Linux, Postgres, backup và muốn rẻ nhất</td><td>VPS tại Việt Nam (tuỳ chọn thêm Coolify, Dokploy)</td><td>Bạn tự chịu cập nhật bảo mật, backup, restore và migration</td></tr>
+<tr><td>Bạn tự vận hành được Linux, Postgres, backup và muốn rẻ nhất</td><td>VPS tại Việt Nam (tuỳ chọn thêm <a href="/engineering/coolify-hay-dokploy/">Coolify hoặc Dokploy</a>)</td><td>Bạn tự chịu cập nhật bảo mật, backup, restore và migration</td></tr>
 <tr><td>App có dữ liệu người dùng thật, sợ nhất là migration hỏng hoặc không restore được</td><td>Nền tảng nào có quy trình review migration và đã restore thử; xem <a href="#cau-hoi">câu hỏi</a></td><td>Embra: review migration trên snapshot trước khi chạy, backup liên tục và restore theo thời điểm (xem <a href="#embra">mức sẵn sàng</a>)</td></tr>
 </tbody></table></div>
 
