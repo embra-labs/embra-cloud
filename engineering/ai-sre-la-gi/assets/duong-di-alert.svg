@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400" font-family="Inter, system-ui, sans-serif" font-size="13" fill="#262623">
+  <title>Đường đi của một alert ở Embra: alert đi thẳng vào Telegram, còn embra-oncall ở Amsterdam đọc log và metrics đã lọc rồi trả lời bên dưới</title>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#262623"/></marker>
+    <marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#ac6a30"/></marker>
+  </defs>
+  <rect x="0" y="0" width="720" height="400" fill="#ffffff"/>
+  <!-- VN zone -->
+  <rect x="16" y="16" width="220" height="368" rx="6" fill="none" stroke="#cfc8ba" stroke-dasharray="4 4"/>
+  <text x="30" y="40" font-size="12" fill="#62635b">Máy chủ chính · Việt Nam</text>
+  <rect x="36" y="58" width="180" height="54" rx="4" fill="#f4f1ea" stroke="#262623"/>
+  <text x="126" y="81" text-anchor="middle" font-weight="600">embrad</text>
+  <text x="126" y="99" text-anchor="middle" font-size="12" fill="#62635b">phát hiện sự cố, bắn alert</text>
+  <rect x="36" y="150" width="180" height="54" rx="4" fill="#f4f1ea" stroke="#262623"/>
+  <text x="126" y="173" text-anchor="middle" font-weight="600">App và Postgres của khách</text>
+  <text x="126" y="191" text-anchor="middle" font-size="12" fill="#62635b">log app nằm lại đây</text>
+  <rect x="36" y="242" width="180" height="54" rx="4" fill="#f4f1ea" stroke="#262623"/>
+  <text x="126" y="265" text-anchor="middle" font-weight="600">Bộ thu log, metrics</text>
+  <text x="126" y="283" text-anchor="middle" font-size="12" fill="#62635b">lọc chỉ còn mã, số, ID</text>
+  <!-- EU zone -->
+  <rect x="300" y="16" width="200" height="368" rx="6" fill="none" stroke="#cfc8ba" stroke-dasharray="4 4"/>
+  <text x="314" y="40" font-size="12" fill="#62635b">Máy riêng · Amsterdam</text>
+  <rect x="318" y="242" width="164" height="54" rx="4" fill="#f4f1ea" stroke="#262623"/>
+  <text x="400" y="265" text-anchor="middle" font-weight="600">VictoriaMetrics, Logs</text>
+  <text x="400" y="283" text-anchor="middle" font-size="12" fill="#62635b">chỉ dữ liệu platform</text>
+  <rect x="318" y="122" width="164" height="86" rx="4" fill="#f0e7d5" stroke="#ac6a30"/>
+  <text x="400" y="144" text-anchor="middle" font-weight="600">embra-oncall</text>
+  <text x="400" y="162" text-anchor="middle" font-size="12" fill="#62635b">1. chạy truy vấn runbook</text>
+  <text x="400" y="179" text-anchor="middle" font-size="12" fill="#62635b">2. gọi model 1 lần</text><text x="400" y="196" text-anchor="middle" font-size="12" fill="#62635b">không tool, chỉ đọc</text>
+  <!-- Telegram -->
+  <rect x="560" y="58" width="144" height="146" rx="4" fill="#f4f1ea" stroke="#262623"/>
+  <text x="632" y="81" text-anchor="middle" font-weight="600">Nhóm Telegram</text>
+  <text x="632" y="99" text-anchor="middle" font-size="12" fill="#62635b">trực sự cố</text>
+  <text x="632" y="136" text-anchor="middle" font-size="12" fill="#62635b">alert gốc</text>
+  <text x="632" y="180" text-anchor="middle" font-size="12" fill="#ac6a30">phân tích reply</text>
+  <text x="632" y="196" text-anchor="middle" font-size="12" fill="#ac6a30">ngay bên dưới</text>
+  <!-- arrows -->
+  <path d="M216 85 H556" stroke="#262623" stroke-width="1.5" fill="none" marker-end="url(#a)"/>
+  <text x="386" y="78" text-anchor="middle" font-size="12">alert đi thẳng, không qua AI</text>
+  <path d="M126 204 V238" stroke="#262623" stroke-width="1.5" fill="none" marker-end="url(#a)"/>
+  <path d="M216 269 H314" stroke="#262623" stroke-width="1.5" fill="none" marker-end="url(#a)"/>
+  <text x="265" y="320" text-anchor="middle" font-size="12">HTTPS</text>
+  <text x="265" y="336" text-anchor="middle" font-size="12">một chiều</text>
+  <path d="M400 242 V212" stroke="#262623" stroke-width="1.5" fill="none" marker-end="url(#a)"/>
+  <path d="M556 128 C520 128 520 150 486 152" stroke="#ac6a30" stroke-width="1.5" fill="none" stroke-dasharray="3 3" marker-end="url(#b)"/>
+  <path d="M482 178 C520 178 520 184 556 184" stroke="#ac6a30" stroke-width="1.5" fill="none" marker-end="url(#b)"/>
+  <text x="400" y="330" text-anchor="middle" font-size="12" fill="#62635b">không có đường</text><text x="400" y="346" text-anchor="middle" font-size="12" fill="#62635b">gọi ngược về VN</text>
+</svg>
