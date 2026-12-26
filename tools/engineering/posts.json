@@ -1,0 +1,16 @@
+[
+ {"slug":"coolify-hay-dokploy","kind":"So sánh","date":"2026-12-26","short":"Coolify hay Dokploy cho VPS 2 GB: cài cả hai rồi restore thử","desc":"Cùng một app, hai máy giống nhau: RAM, thời gian deploy, request rớt và lần restore bị chặn."},
+ {"slug":"mcp-la-gi","kind":"Khái niệm","date":"2026-12-26","short":"MCP là gì? Đọc từng message giữa Claude và một MCP server","desc":"Viết một MCP server 29 dòng, nối vào Claude Code rồi đọc từng message hai bên gửi nhau."},
+ {"slug":"postmortem-la-gi","kind":"Khái niệm","date":"2026-12-26","short":"Postmortem là gì? Kèm một bản thật và mẫu chép về dùng","desc":"Bản postmortem thật của Embra: đặt nhầm giới hạn ổ đĩa suốt 22 ngày."},
+ {"slug":"ai-sre-la-gi","kind":"Khái niệm","date":"2026-12-25","short":"AI SRE là gì? Agent trực sự cố, và lần nó đoán sai","desc":"Agent trực của Embra phân tích một sự cố thật ba lần, cả ba lần đoán sai nguyên nhân."},
+ {"slug":"vercel-la-gi","kind":"Khái niệm","date":"2026-12-24","short":"Vercel là gì? Gói miễn phí dùng được tới đâu","desc":"Hạn mức, chuyện thương mại, và thử gọi AI mất hơn 5 phút trên gói Hobby."},
+ {"slug":"supabase-la-gi","kind":"Khái niệm","date":"2026-12-23","short":"Supabase là gì? Gói free dùng được tới đâu","desc":"Cho một project Free tạm dừng rồi bật lại, xem app thấy gì và mất bao lâu."},
+ {"slug":"deploy-la-gi","kind":"Khái niệm","date":"2026-12-23","short":"Deploy là gì? Đưa app code bằng AI lên mạng","desc":"Từ localhost tới một link gửi được cho khách, qua một app đặt bánh thật."},
+ {"slug":"backup-postgresql","kind":"Hướng dẫn","date":"2026-11-02","short":"Backup PostgreSQL: chưa restore thử thì chưa phải backup","desc":"Bốn bước từ pg_dump tới một file backup dùng được lúc mất dữ liệu."},
+ {"slug":"do-tre-viet-nam","kind":"Đo đạc","date":"2026-10-22","short":"Từ Việt Nam tới Singapore, Hong Kong, Virginia: mạng tốn bao nhiêu?","desc":"Đo TCP và TLS từ Việt Nam tới bốn region, rồi tính cho một request có database."},
+ {"slug":"chuyen-khoi-vercel","kind":"Hướng dẫn","date":"2026-10-21","short":"Chuyển app Next.js có Postgres khỏi Vercel","desc":"Kiểm kê, dọn database, thử bản mới, rồi mới đổi DNS."},
+ {"slug":"so-sanh","url":"/so-sanh/","kind":"So sánh","date":"2026-10-21","minutes":0,"short":"Vercel, Supabase, Neon, Railway, Render hay VPS?","desc":"Chạy app có Postgres cho người dùng Việt Nam thì đặt ở đâu."},
+ {"slug":"deploy-with-postgres","kind":"Hướng dẫn","date":"2026-10-09","short":"Deploy app có Postgres: kiểm gì trước khi đổi bản?","desc":"Checklist cho dữ liệu, migration, rollback và restore."},
+ {"slug":"how-embra-works","kind":"Kiến trúc","date":"2026-10-09","short":"Một lần deploy ở Embra đi qua những đâu?","desc":"Từ plan, rehearsal migration tới lúc traffic sang bản mới."},
+ {"slug":"backfill-8m","kind":"Đo đạc","date":"2026-10-08","short":"Backfill 8 triệu dòng: dữ liệu đúng, latency không đạt","desc":"Một bài thử không đạt, kèm số đo và chỗ nghẽn."}
+]
