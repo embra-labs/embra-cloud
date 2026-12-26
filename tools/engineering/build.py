@@ -4,7 +4,7 @@ New post: write engineering/<slug>/index.html, add a scene to art.py, add the en
 import html, json, os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(os.path.dirname(HERE)); sys.path.insert(0, HERE); sys.dont_write_bytecode = True
 import art
-V = '20261226'
+V = '20261229'
 E = f'{ROOT}/engineering'
 KINDS = ['Khái niệm', 'Hướng dẫn', 'So sánh', 'Đo đạc', 'Kiến trúc']
 posts = json.load(open(f'{HERE}/posts.json')); by = {}

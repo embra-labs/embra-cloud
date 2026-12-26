@@ -99,3 +99,6 @@ body:not(.pg-price) main .read-next li{margin:0;font-size:14px;line-height:1.5;c
 .rn-art{display:block;width:calc(100% + 32px);max-width:none;height:auto;margin:0 -16px 14px;border:0;border-bottom:1px solid var(--line);border-radius:0}
 @media (prefers-reduced-motion:reduce){.fl{animation:none}.up{transition:none}.e-card:hover .up{transform:none}}
 @media (max-width:640px){body:not(.pg-price)>main.eng,body.pg-post:not(.pg-price)>main{width:auto}}
+
+/* JetBrains Mono joins >= and ->> into one glyph; readers type these by hand */
+pre,code{font-variant-ligatures:none}
