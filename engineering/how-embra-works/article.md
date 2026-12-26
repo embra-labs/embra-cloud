@@ -1,6 +1,6 @@
 # Một lần deploy ở Embra đi qua những đâu?
 
-*Embra Engineering · Xuất bản 09/10/2026 · Đối chiếu mã nguồn cùng ngày · Cập nhật trạng thái beta 25/10/2026.*
+*Embra Engineering · Xuất bản 09/10/2026 · Đối chiếu mã nguồn cùng ngày · Cập nhật 26/12/2026.*
 
 Lấy một app quản lý đơn hàng làm ví dụ. Bản mới thêm cột `note` vào bảng `orders`, rồi đọc cột đó khi trả kết quả. File SQL chạy thành công. Container mới khởi động, nhưng không qua health check.
 
@@ -8,7 +8,7 @@ Lúc này, database đã đổi còn code cũ vẫn phục vụ. Chạy lại im
 
 Đó là tình huống kiến trúc deploy của Embra phải biểu diễn được. Một nhãn “deploy failed” chưa nói đủ chuyện gì đã xảy ra với app và dữ liệu.
 
-Embra là hosting app và PostgreSQL cho developer và team nhỏ tại Việt Nam, đang ở beta trả phí từ 25/10/2026. Bài này đi qua nền tảng trong code tại ngày 09/10/2026, từ yêu cầu deploy đến lúc chuyển lưu lượng truy cập. Sau ngày đó, beta đã thêm giao diện web và build từ mã nguồn trên GitHub ở phía trước luồng này, còn MCP đã phát hành công khai ngày 04/11/2026; bài chưa mô tả chi tiết các phần đó.
+Embra là hosting app và PostgreSQL cho developer và team nhỏ tại Việt Nam, nhận khách trả phí từ 25/10/2026. Bài này đi qua nền tảng trong code tại ngày 09/10/2026, từ yêu cầu deploy đến lúc chuyển lưu lượng truy cập. Sau ngày đó, Embra đã thêm giao diện web và build từ mã nguồn trên GitHub ở phía trước luồng này, còn MCP đã phát hành công khai ngày 04/11/2026; bài chưa mô tả chi tiết các phần đó.
 
 ## Request của người dùng đi một đường, lệnh deploy đi một đường
 
@@ -24,7 +24,7 @@ Edge lưu bảng route trên đĩa để đường phục vụ app không phải
 
 ## Chốt thứ sẽ chạy trước khi chạy nó
 
-Đầu vào của nền tảng là container image đã build, ghim bằng digest — mã định danh nội dung image. Trong beta, Embra build image này từ repository GitHub của bạn trước khi tới bước này. Dùng digest ở nền tảng giúp kế hoạch deploy trỏ vào đúng bản image đã chọn, tránh việc tag như `latest` đổi nội dung sau khi người dùng đã xem kế hoạch.
+Đầu vào của nền tảng là container image đã build, ghim bằng digest — mã định danh nội dung image. Embra build image này từ repository GitHub của bạn trước khi tới bước này. Dùng digest ở nền tảng giúp kế hoạch deploy trỏ vào đúng bản image đã chọn, tránh việc tag như `latest` đổi nội dung sau khi người dùng đã xem kế hoạch.
 
 Manifest mô tả image, cấu hình và các tham chiếu secret theo phiên bản. Khi có migration, nội dung các file cũng tham gia vào mã ràng buộc của kế hoạch, gọi là *binding*. Sau rehearsal, binding còn gắn với kết quả rehearsal được chọn.
 
@@ -74,7 +74,7 @@ Code hiện có đã nối các bước: nhận lệnh CLI, theo dõi deploy, re
 
 Một vướng mắc gần đây cho thấy khoảng cách ấy khá cụ thể. Trong bài thử nội bộ với bảng năm triệu dòng, rehearsal pass nhưng backfill thật gặp timeout ở từng lô với cấu hình mặc định. Tăng timeout trong một thí nghiệm giúp lượt đó hoàn tất; điều này chưa quyết định được quy tắc phù hợp cho sản phẩm. Nhận định này dựa trên báo cáo nội bộ ngày 09/10, chưa có bộ số liệu công khai để người đọc tái lập.
 
-Beta đã đưa build từ mã nguồn và giao diện vào luồng này; MCP đã phát hành công khai ngày 04/11/2026. Các câu hỏi về timeout, ảnh hưởng lên app đang chạy và phục hồi vẫn phải được giải quyết ở nền tảng. Một giao diện dễ hiểu cần phản ánh đúng những trạng thái đó, nhất là khi code và database không cùng quay lại được một mốc.
+Embra đã đưa build từ mã nguồn và giao diện vào luồng này; MCP đã phát hành công khai ngày 04/11/2026. Các câu hỏi về timeout, ảnh hưởng lên app đang chạy và phục hồi vẫn phải được giải quyết ở nền tảng. Một giao diện dễ hiểu cần phản ánh đúng những trạng thái đó, nhất là khi code và database không cùng quay lại được một mốc.
 
 Nếu đang chuẩn bị deploy app của mình, [guide deploy với Postgres](https://embra.cloud/engineering/deploy-with-postgres/) có các bước rehearsal và checklist để ghi kết quả.
 
