@@ -34,3 +34,14 @@ Rules:
 | plan on its own (Vietnamese pages) | gói / plan deploy |
 
 Legal pages (`terms/`, `privacy/`, `chinh-sach-du-lieu.html`) keep their legal wording and are not checked. The full glossary is kept in the founder's private workspace.
+
+## Engineering blog
+
+The index and the header, table of contents and "Đọc tiếp" cards of every post are generated. To add a post:
+
+1. Write `engineering/<slug>/index.html` with `<body class="pg-post">` and a byline containing "Khoảng N phút đọc".
+2. Draw its scene in `tools/engineering/art.py` (`SCENES`), no text inside the drawing.
+3. Add the entry at the top of `tools/engineering/posts.json`: the first entry is the featured one. Kinds: Khái niệm, Hướng dẫn, So sánh, Đo đạc, Kiến trúc.
+4. Run `python3 -I tools/engineering/build.py` from the repo root. It is safe to run again. Do not edit `engineering/index.html` or `engineering/art/` by hand.
+
+Styles and behaviour live in `engineering/ui.css` and `engineering/ui.js`; bump `V` in `build.py` after changing them.
