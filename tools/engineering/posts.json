@@ -1,4 +1,5 @@
 [
+ {"slug":"postgresql-la-gi","kind":"Khái niệm","date":"2026-12-29","short":"PostgreSQL là gì? Ngắt điện giữa lúc ghi, xem còn lại gì","desc":"Một app tiệm bánh lưu đơn vào file JSON, làm nó mất đơn, rồi làm lại y hệt với PostgreSQL 19."},
  {"slug":"coolify-hay-dokploy","kind":"So sánh","date":"2026-12-26","short":"Coolify hay Dokploy cho VPS 2 GB: cài cả hai rồi restore thử","desc":"Cùng một app, hai máy giống nhau: RAM, thời gian deploy, request rớt và lần restore bị chặn."},
  {"slug":"mcp-la-gi","kind":"Khái niệm","date":"2026-12-26","short":"MCP là gì? Đọc từng message giữa Claude và một MCP server","desc":"Viết một MCP server 29 dòng, nối vào Claude Code rồi đọc từng message hai bên gửi nhau."},
  {"slug":"postmortem-la-gi","kind":"Khái niệm","date":"2026-12-26","short":"Postmortem là gì? Kèm một bản thật và mẫu chép về dùng","desc":"Bản postmortem thật của Embra: đặt nhầm giới hạn ổ đĩa suốt 22 ngày."},
