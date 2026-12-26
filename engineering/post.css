@@ -39,6 +39,8 @@ article img[src$=".svg"]{width:auto;max-width:100%;max-height:900px;margin:0 aut
 @media(max-width:600px){
   /* Tables with at most 3 columns fit on a phone; only wider ones keep horizontal scroll */
   .table-scroll table:not(:has(tr > :nth-child(4))){min-width:0}
+  /* Two-column tables fit on a phone: no sticky, squeezed first column */
+  .table-scroll.two-col tr>:first-child{position:static;max-width:none}
   .post-end h2{font-size:20px}
 }
 
