@@ -32,7 +32,7 @@ Migration được chấm theo lớp, từ nhẹ tới nặng: A an toàn, C kho
 | [Postmortem là gì? Cách viết postmortem cho sự cố phần mềm, kèm một bản thật](https://embra.cloud/engineering/postmortem-la-gi/) | Mẫu postmortem tiếng Việt, blameless, bản thật của Embra: giới hạn IOPS nằm nhầm ổ suốt 22 ngày |
 | [AI SRE là gì? Agent trực sự cố làm được gì, và lần nó đoán sai ở Embra](https://embra.cloud/engineering/ai-sre-la-gi/) | Cách agent điều tra alert, benchmark độc lập, ca thật 17/12 agent đoán sai 3 lần |
 | [Vercel là gì? Gói miễn phí dùng được tới đâu](https://embra.cloud/engineering/vercel-la-gi/) | Deploy thật một app có PostgreSQL, lỗi 500 lần đầu, số đo trước và sau khi đổi region |
-| [Supabase là gì? Gói free dùng được tới đâu](https://embra.cloud/engineering/supabase-la-gi/) | Tạm dừng rồi bật lại một project Free, giới hạn gói và độ trễ từ TP.HCM |
+| [Supabase là gì? Gói free dùng được tới đâu](https://embra.cloud/engineering/supabase-la-gi/) | Tạm dừng rồi bật lại một project Free, giới hạn gói, độ trễ từ TP.HCM, so với Firebase, tự cài bằng Docker |
 | [Độ trễ từ Việt Nam tới các region gần](https://embra.cloud/engineering/do-tre-viet-nam/) | Đo 22/10/2026 từ một máy, ngoài giờ cao điểm; có giới hạn phép đo |
 | [Chuyển app Next.js có Postgres khỏi Vercel](https://embra.cloud/engineering/chuyen-khoi-vercel/) | Hướng dẫn thực hành: kiểm kê, build, chuyển database có rehearsal, đổi DNS; dùng được khi tự host |
 | [Deploy app có Postgres](https://embra.cloud/engineering/deploy-with-postgres/) | Hướng dẫn thực hành: migration, rollback, restore và checklist tải về; dùng được khi tự host |
