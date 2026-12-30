@@ -587,3 +587,6 @@ html[lang="en"] .t-leg li{white-space:normal;line-height:1.2}
 /* The first column starts at the page gutter, so it needs more room than the others for its name. */
 .pipe{--first:44px}
 html[lang="en"] .pipe{--first:58px}
+/* The command never scrolls: one line when it fits, wrapped when it does not (Firefox draws a full scrollbar here). */
+.fin .mcp-c{max-width:680px}
+.fin .mcp-c code{display:block;align-self:center;white-space:pre-wrap;word-break:normal;overflow-wrap:anywhere;overflow:visible;scrollbar-width:none}
