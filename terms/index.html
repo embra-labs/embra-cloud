@@ -49,7 +49,7 @@
 <main>
   <h1>Điều khoản sử dụng Embra</h1>
   <p>Đây là thoả thuận giữa bạn và Embra khi bạn dùng console, CLI, API hoặc chạy app trên Embra. Khi tạo workspace, chọn gói hoặc tiếp tục dùng dịch vụ, bạn đồng ý với các điều khoản này. Cách Embra xử lý dữ liệu nằm ở <a href="/privacy/">Chính sách quyền riêng tư</a>.</p>
-  <p class="meta">Phiên bản 2026-12-14 · Áp dụng pháp luật Việt Nam · <a href="#lich-su">Lịch sử thay đổi</a></p>
+  <p class="meta">Phiên bản 2026-12-31 · Áp dụng pháp luật Việt Nam · <a href="#lich-su">Lịch sử thay đổi</a></p>
 
   <ol class="toc">
     <li><a href="#dich-vu">Embra là gì, giai đoạn beta</a></li>
@@ -129,7 +129,7 @@
   <h3 id="theo-usage">4.1. Giá theo usage (từ 08/12/2026)</h3>
   <p>Tài khoản mới trả phí tài khoản, phí mỗi database production và phần tài nguyên dùng thật. Các quy định về kỳ trả trước, nâng gói, hạ gói và gói pool ở 4.5 không áp dụng cho tài khoản này.</p>
   <ul>
-    <li><strong>Tính sau.</strong> Hết mỗi chu kỳ tháng, Embra lập hoá đơn từ usage đo trong chu kỳ đó và trừ vào số dư. Phí database tính theo giờ database tồn tại. RAM tính theo mức dùng thật (p95 mỗi ngày), không theo mức đặt trước. Bảng giá có phiên bản; giá mới chỉ áp dụng từ chu kỳ sau ngày báo, mỗi hoá đơn ghi phiên bản giá đã dùng.</li>
+    <li><strong>Tính sau.</strong> Hết mỗi chu kỳ tháng, Embra lập hoá đơn từ usage đo trong chu kỳ đó và trừ vào số dư. Phí database tính theo giờ database tồn tại. RAM tính theo mức dùng thật (trung bình cả ngày), không theo mức đặt trước; chu kỳ bắt đầu trước 01/01/2027 tính theo p95 mỗi ngày. Bảng giá có phiên bản; giá mới chỉ áp dụng từ chu kỳ sau ngày báo, mỗi hoá đơn ghi phiên bản giá đã dùng.</li>
     <li><strong>Nạp tiền.</strong> Bạn nạp trước qua VietQR kèm mã thanh toán, tối thiểu 100.000đ mỗi lần. Tiền nạp vào số dư của tài khoản thanh toán. Console hiện mục "Dự kiến tháng này" tính từ usage đã đo. Đây là ước tính; hoá đơn thật theo usage cuối chu kỳ.</li>
     <li><strong>Hết số dư.</strong> Embra không dừng gì giữa chu kỳ, chỉ gửi email nhắc. Hoá đơn không đủ số dư để trừ thành hoá đơn cần chuyển khoản và theo quy định chậm thanh toán (4.4). Trong thời gian quá hạn, bạn chưa tạo thêm database production hay tăng cỡ app, database được; giảm thì vẫn được. Database và backup không bao giờ bị dừng hoặc xoá vì tiền.</li>
     <li><strong>Staging, preview, fork database.</strong> Không tính phí database nếu environment không gắn tên miền riêng đã xác minh. Gắn tên miền thì tính như production, theo giờ từ lúc xác minh. RAM của các environment này vẫn tính theo dùng thật. CPU không tính tiền.</li>
@@ -257,6 +257,7 @@
 
   <h2 id="lich-su">Lịch sử thay đổi</h2>
   <ul>
+    <li><strong>31/12/2026:</strong> RAM tính theo mức trung bình cả ngày thay cho p95 mỗi ngày, đơn giá không đổi, áp dụng cho chu kỳ bắt đầu từ 01/01/2027 (mục 4).</li>
     <li><strong>14/12/2026:</strong> cam kết uptime 99,9% cho app và database production, kèm mức bù bằng credit (mục 1.1, 9).</li>
     <li><strong>09/12/2026:</strong> egress vượt 1 TB giảm từ 2.000đ xuống 200đ mỗi GB, áp dụng cho chu kỳ bắt đầu từ 10/12/2026; traffic do tấn công không tính phí (mục 4, 5).</li>
     <li><strong>09/12/2026:</strong> giá không cộng VAT, chưa xuất hoá đơn VAT vì Embra chưa có pháp nhân (mục 4).</li>
