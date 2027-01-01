@@ -33,6 +33,11 @@ if not LIVE:
 head = re.sub(r'<link rel="preload" as="image" href="/img/home/(en/)?ov-deploy\.webp" fetchpriority="high">\n', "", head)
 nav = cut('<a class="skip"', "</header>")
 footer = cut("<footer>", "</footer>")
+# The page view counter sits after </style> in the source, outside `head`. Without it / and /en/ count no visits.
+counter = cut("</style>", "</head>")[len("</style>"):-len("</head>")].strip() + "\n"
+assert "stats.embra.cloud" in counter and "plausible.init()" in counter
+if not LIVE:
+    counter = ""
 if not LIVE:
     nav, footer = nav.replace('href="en/"', 'href="/v/home/en/"'), footer.replace('href="en/"', 'href="/en/"')
     nav = nav.replace('class="lang" href="../"', 'class="lang" href="/v/home/"')
@@ -85,10 +90,10 @@ if EN:
 from prune import prune
 cut_at = head.index("<style>") + len("<style>")
 css, dropped = prune(head[cut_at:] + css_own, nav + body + js)
-out = (head[:cut_at] + css + "</style>\n</head>\n<body class=\"no-js\">\n\n" + nav + "\n" + body
+out = (head[:cut_at] + css + "</style>\n" + counter + "</head>\n<body class=\"no-js\">\n\n" + nav + "\n" + body
        + "\n<script>\n" + js + "\n</script>\n</body>\n</html>\n")
 if "--no-prune" in sys.argv:
-    out = (head + css_own + "</style>\n</head>\n<body class=\"no-js\">\n\n" + nav + "\n" + body
+    out = (head + css_own + "</style>\n" + counter + "</head>\n<body class=\"no-js\">\n\n" + nav + "\n" + body
            + "\n<script>\n" + js + "\n</script>\n</body>\n</html>\n")
 assert "{{" not in body
 dest = root if LIVE else root / "v" / "home"  # v/ is ignored by git: drafts are never published
