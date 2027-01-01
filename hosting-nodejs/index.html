@@ -5,7 +5,7 @@
 <link rel="canonical" href="https://embra.cloud/hosting-nodejs/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"><meta name="theme-color" content="#ffffff">
 <meta property="og:type" content="website"><meta property="og:locale" content="vi_VN"><meta property="og:site_name" content="Embra Cloud"><meta property="og:title" content="Hosting Node.js có sẵn PostgreSQL tại Việt Nam"><meta property="og:description" content="Chạy app Node.js kèm PostgreSQL riêng, server tại TP.HCM. Deploy từ GitHub, trả VND bằng VietQR, app nhỏ khoảng 171.000đ mỗi tháng. Có giá, số đo và những gì Embra chưa làm được."><meta property="og:url" content="https://embra.cloud/hosting-nodejs/"><meta property="og:image" content="https://embra.cloud/og-home.png?v=20261213"><meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://embra.cloud/hosting-nodejs/", "url": "https://embra.cloud/hosting-nodejs/", "name": "Hosting Node.js có sẵn PostgreSQL tại Việt Nam", "description": "Chạy app Node.js kèm PostgreSQL riêng, server tại TP.HCM. Deploy từ GitHub, trả VND bằng VietQR, app nhỏ khoảng 171.000đ mỗi tháng. Có giá, số đo và những gì Embra chưa làm được.", "inLanguage": "vi", "dateModified": "2026-12-23", "publisher": {"@type": "Organization", "@id": "https://embra.cloud/#org", "name": "Embra Cloud", "url": "https://embra.cloud/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Trang chủ", "item": "https://embra.cloud/"}, {"@type": "ListItem", "position": 2, "name": "Hosting Node.js", "item": "https://embra.cloud/hosting-nodejs/"}]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://embra.cloud/hosting-nodejs/", "url": "https://embra.cloud/hosting-nodejs/", "name": "Hosting Node.js có sẵn PostgreSQL tại Việt Nam", "description": "Chạy app Node.js kèm PostgreSQL riêng, server tại TP.HCM. Deploy từ GitHub, trả VND bằng VietQR, app nhỏ khoảng 171.000đ mỗi tháng. Có giá, số đo và những gì Embra chưa làm được.", "inLanguage": "vi", "dateModified": "2027-01-02", "publisher": {"@type": "Organization", "@id": "https://embra.cloud/#org", "name": "Embra Cloud", "url": "https://embra.cloud/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Trang chủ", "item": "https://embra.cloud/"}, {"@type": "ListItem", "position": 2, "name": "Hosting Node.js", "item": "https://embra.cloud/hosting-nodejs/"}]}]}</script>
 <!-- Privacy-friendly analytics by Plausible -->
 <script async src="https://stats.embra.cloud/js/pa-cnEYUDZc_wfEDXZL7VHi4.js"></script>
 <script>
@@ -38,7 +38,7 @@ code{padding:2px 5px;font-size:.88em}pre{padding:16px;margin:14px 0;font-size:14
 <ul>
 <li>App dùng MySQL hoặc MongoDB, vì Embra chỉ có PostgreSQL thôi.</li>
 <li>App cần Redis, ví dụ như để chạy hàng đợi BullMQ. Cái này Embra chưa có.</li>
-<li>App cần extension như pgvector hay PostGIS, vì Embra chưa hỗ trợ <code>CREATE EXTENSION</code>.</li>
+<li>App cần pgvector hay PostGIS, vì Embra chưa có hai extension này. Mấy cái hay dùng như <code>pg_trgm</code>, <code>citext</code>, <code>pgcrypto</code> thì <a href="https://docs.embra.cloud/huong-dan/database-va-migration/#extension">đã có</a>.</li>
 <li>Web tĩnh, không lưu gì cả. Bạn đưa lên <a href="https://developers.cloudflare.com/pages/">Cloudflare Pages</a> thì vừa miễn phí vừa hợp hơn.</li>
 </ul>
 <h2 id="gia-bao-nhieu">Giá bao nhiêu?</h2>
