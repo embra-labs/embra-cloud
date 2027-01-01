@@ -1,0 +1,163 @@
+<main id="main" class="frame">
+
+<!-- HERO -->
+<section class="hero2">
+  <h1 class="h1">Ship with agents<br><span class="acc">Scale on Postgres</span></h1>
+  <div>
+    <p class="lede">Hosting app và PostgreSQL tại Việt Nam. AI agent deploy qua MCP, lệnh mất data chờ bạn duyệt.</p>
+    <div class="acts"><a class="btn dark lg" href="https://console.embra.cloud/">Dùng thử 14 ngày</a><a class="btn line lg" href="https://docs.embra.cloud/">Đọc tài liệu</a></div>
+  </div>
+</section>
+
+<!-- THE TOOL -->
+<section class="row tool" id="gate" aria-label="Thử migration gate của Embra">
+  <div class="t-bar">
+    <span class="t-env">PRODUCTION</span>
+    <span class="t-crumb"><span class="cr">shop-vn</span><i class="cr">/</i><b id="t-name">0013_orders.sql</b><em id="t-mod" hidden>đã sửa</em></span>
+    <span class="t-hint">Gõ hoặc dán SQL của bạn</span>
+    <button type="button" class="t-run" id="run">Phân loại<kbd>Ctrl ↵</kbd></button>
+  </div>
+  <div class="t-body">
+    <nav class="t-files" aria-label="File migration mẫu"><p>migrations/</p><ul id="files"></ul></nav>
+    <div class="t-ed">
+      <div class="t-code" id="code"><span class="ln" id="ln" aria-hidden="true">1</span><span class="gt" id="gt" aria-hidden="true"></span><div class="t-in"><pre id="hl" aria-hidden="true"></pre><textarea id="sql" spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off" aria-label="SQL migration để Embra phân loại"></textarea></div></div>
+      <div class="t-st"><span id="pos">line 1, column 1</span><span class="why" id="why"></span><span id="g-n" role="status"></span></div>
+    </div>
+    <div class="vd" id="vd" aria-live="polite"><b id="vd-name"></b><p id="vd-next"></p><i id="vd-l" aria-hidden="true"></i></div>
+  </div>
+  <ol class="t-leg" id="leg" aria-label="Các loại rủi ro, nặng dần từ trái sang phải">
+    <li class="cap" aria-hidden="true">Nặng dần<svg viewBox="0 0 16 16"><path d="M3 8h10M9.5 4.5 13 8l-3.5 3.5"/></svg></li>
+    <li data-c="A"><span class="gr A">A</span>Rủi ro thấp</li>
+    <li data-c="C"><span class="gr C">C</span>Lock bảng lâu</li>
+    <li data-c="D"><span class="gr D">D</span>Ngoài transaction</li>
+    <li data-c="B"><span class="gr B">B</span>Đổi hoặc xoá data</li>
+    <li data-c="P"><span class="gr P">P</span>Code của bạn</li>
+    <li data-c="E"><span class="gr E">E</span>Không hiểu</li>
+    <li data-c="F"><span class="gr F">F</span>Bị cấm</li>
+  </ol>
+</section>
+
+<!-- THE PIPELINE -->
+<section class="row" id="trip">
+  <div class="pipe-h"><h2>Từ file này <span class="mut">tới production.</span></h2></div>
+  <div class="pipe" id="pipe">
+
+    <section class="stg" id="g1">
+      <button type="button" class="stg-h" aria-controls="b1"><i>1</i><b>Agent đề xuất</b><small></small></button>
+      <dl class="fact"><div><dt>21</dt><dd>tool MCP</dd></div></dl>
+      <div class="stg-b" id="b1">
+        <div class="stg-t"><p>MCP không có tool nào để approve, xoá, restore, export hay billing.</p><a class="more" href="https://docs.embra.cloud/huong-dan/ai-agent/">Quyền của agent</a></div>
+        <div class="stg-v"><div class="panel sess">
+          <div class="panel-h"><span>claude code · shop-vn</span><span class="mono">MCP</span></div>
+          <div class="sess-l user"><span>&gt;</span><span>deploy nhánh feat/orders-note lên production</span></div>
+          <div class="sess-l" id="sess-plan"><span>→</span><span>embra_plan<small></small></span></div>
+          <div class="sess-l" id="sess-api"><span>→</span><span>gọi thẳng API để approve<small class="no">403 FORBIDDEN_SCOPE</small></span></div>
+        </div></div>
+      </div>
+    </section>
+
+    <section class="stg" id="g2">
+      <button type="button" class="stg-h" aria-controls="b2"><i>2</i><b>Rehearsal</b><small></small></button>
+      <dl class="fact"><div><dt id="m-reh">31/31</dt><dd>rehearsal đạt</dd></div></dl>
+      <div class="stg-b" id="b2">
+        <div class="stg-t"><p>Chạy trên snapshot trước. Production không bị đụng tới.</p><a class="more" href="https://docs.embra.cloud/huong-dan/migration-an-toan/">Cách phân loại</a></div>
+        <div class="stg-v"><div class="panel">
+          <div class="panel-h"><span class="pf"><span class="gr B" id="reh-cls">B</span><span id="reh-name">0013_orders.sql</span></span><span class="badge warn" id="reh-badge">rehearsing</span></div>
+          <ol class="sq" id="reh"><li>clone<span>tạo snapshot</span></li><li>before<span>chụp schema</span></li><li>run<span>chạy file</span></li><li>save<span>so schema</span></li><li>destroy<span>xoá snapshot</span></li></ol>
+        </div></div>
+      </div>
+    </section>
+
+    <section class="stg" id="g3">
+      <button type="button" class="stg-h" aria-controls="b3"><i>3</i><b>Bạn duyệt</b><small></small></button>
+      <dl class="fact"><div><dt>24<small>giờ</small></dt><dd>hạn duyệt</dd></div></dl>
+      <div class="stg-b" id="b3">
+        <div class="stg-t"><p>Chỉ duyệt được trên web console. Token không duyệt được, kể cả token của bạn.</p></div>
+        <div class="stg-v"><div class="panel">
+          <div class="panel-h"><span>Quyết định của bạn</span><span class="badge warn" id="dec-badge">Chờ duyệt</span></div>
+          <form class="dec" id="dec" autocomplete="off">
+            <label class="dec-risk" id="dec-risk"><input type="checkbox" id="dec-chk"><span>Tôi chấp nhận có thể mất dữ liệu</span></label>
+            <label for="dec-in">Gõ <code>production</code> để xác nhận</label>
+            <input id="dec-in" type="text" spellcheck="false" autocapitalize="off" placeholder="production">
+            <div class="dec-b"><button type="submit" class="dec-ok" id="dec-ok" disabled>Duyệt và deploy</button><button type="button" class="dec-no" id="dec-no">Từ chối</button></div>
+            <p class="dec-m" id="dec-m" role="status"></p>
+          </form>
+        </div></div>
+      </div>
+    </section>
+
+    <section class="stg" id="g4">
+      <button type="button" class="stg-h" aria-controls="b4"><i>4</i><b>Deploy</b><small></small></button>
+      <dl class="fact"><div><dt id="m-build">28<small>s</small></dt><dd>build</dd></div><div><dt id="m-deploy">53<small>s</small></dt><dd>deploy</dd></div></dl>
+      <div class="stg-b" id="b4">
+        <div class="stg-t"><p>Bản mới qua health check rồi mới nhận traffic. Fail thì revert.</p></div>
+        <div class="stg-v"><div class="panel">
+          <div class="panel-h"><span>shop-vn / production</span><span class="badge" id="dep-badge">Chờ duyệt</span></div>
+          <ol class="sq" id="dep"><li>migrating<span>chạy migration</span></li><li>starting<span>khởi động bản mới</span></li><li>switching<span>chuyển traffic</span></li><li>observing<span>theo dõi 30 giây</span></li><li>healthy<span>xong</span></li></ol>
+          <p class="panel-f" id="dep-m" role="status"></p>
+        </div></div>
+      </div>
+    </section>
+
+    <section class="stg" id="g5">
+      <button type="button" class="stg-h" aria-controls="b5"><i>5</i><b>Restore</b><small></small></button>
+      <dl class="fact"><div><dt id="m-rv">164<small>/166</small></dt><dd>restore thử đạt</dd></div></dl>
+      <div class="stg-b" id="b5">
+        <div class="stg-t"><p>Vẫn sai thì quay về một mốc. Ra database mới, database cũ giữ 72 giờ.</p></div>
+        <div class="stg-v"><div class="panel">
+          <div class="panel-h"><span>Restore dữ liệu</span><span class="badge warn" id="rs-badge">Bước 1/2</span></div>
+          <div class="rst">
+            <p class="rst-top"><span>Mốc restore</span><b id="rs-at"></b></p>
+            <input type="range" id="rs-r" min="0" max="1000" value="820" aria-label="Mốc restore">
+            <p class="rst-ax"><span id="rs-a"></span><span>bây giờ</span></p>
+            <div class="dec-b one"><button type="button" class="dec-ok" id="rs-go">Tạo bản restore</button></div>
+            <p class="dec-m" id="rs-m" role="status"></p>
+          </div>
+        </div></div>
+      </div>
+    </section>
+  </div>
+  <p class="src"><span class="dot"></span>Các bước chạy với file mẫu. Số đo lấy từ production, 30 ngày gần nhất: <span id="m-mig">91</span> file migration đã phân loại<span>·</span><span id="live-at">cập nhật 30/12/2026</span><span>·</span><a href="https://console.embra.cloud/v1/status/metrics">JSON</a><span hidden><span id="m-build90"></span><span id="m-deploy90"></span><span id="m-rv-all"></span><span id="m-rv-note"><span id="m-rv-fail"></span></span></span></p>
+</section>
+
+<!-- THE PROJECT -->
+<section class="row" id="project">
+  <div class="sec-h">
+    <h2>App, PostgreSQL, worker, bucket <span class="mut">chung một project.</span></h2>
+    <a class="more" href="https://docs.embra.cloud/bat-dau/bat-dau-nhanh/">Bắt đầu nhanh</a>
+  </div>
+  <div class="proj">
+    <div class="pj-cv" id="pj">
+      <div class="pj-top"><div class="pjs" id="pj-steps" role="group" aria-label="Project lớn dần"></div><span class="pj-side"><span class="pj-n" id="pj-n"></span><span class="pj-sim"><i></i>request<i class="q"></i>SQL</span></span></div>
+      <div class="pj-st" id="pj-st" role="group" aria-label="Sơ đồ project shop-vn"><svg id="pj-e" aria-hidden="true"></svg></div>
+      <button type="button" class="pj-obs" id="pj-obs"><b>logs</b><span class="pj-log" id="pj-log" aria-hidden="true"></span></button>
+    </div>
+    <div class="pj-cap" aria-live="polite"><div id="pj-body"><p class="kind" id="pj-kind"></p><h3 id="pj-title"></h3></div><p id="pj-desc"></p><pre id="pj-code"></pre></div>
+  </div>
+  <ul class="logos one" aria-label="Stack Embra build được">{{LOGOS}}</ul>
+</section>
+
+<!-- PRICE -->
+<section class="row cost" id="gia">
+  <div class="cost-h">
+    <p class="big"><span id="pr-total">171.000đ</span><small>khoảng mỗi tháng</small></p>
+    <div class="cost-r">
+      <div class="seg" role="group" aria-label="Ví dụ tính giá"><button type="button" aria-pressed="true" data-p="0">1 app</button><button type="button" aria-pressed="false" data-p="1">Agency 10 dự án</button></div>
+      <p class="pls"><a class="more" href="/bang-gia/">Bảng giá</a><a class="more" href="/may-tinh-phi/">Máy tính phí</a></p>
+    </div>
+  </div>
+  <div class="cost-bar" aria-hidden="true"><div id="pr-bar"><i></i><i></i><i></i><i></i></div></div>
+  <dl class="cost-rows" id="pr-rows"></dl>
+</section>
+
+<!-- THE CLOSE -->
+<section class="fin">
+  <h2 class="fin-h">Production chờ bạn<span class="fin-c" aria-hidden="true"></span></h2>
+  <div class="fin-b">
+    <div><a class="btn lg" href="https://console.embra.cloud/">Dùng thử 14 ngày</a><p>Đăng nhập bằng GitHub, workspace dùng thử tạo ngay.</p></div>
+    <div><div class="mcp-c"><code id="mcpcmd"><b>claude</b> mcp add --transport http embra https://mcp.embra.cloud/mcp</code><button type="button" id="mcpcopy">Chép</button></div><span class="sr" id="mcpstat" role="status" aria-live="polite"></span><p>Hoặc để agent làm. Phần duyệt vẫn chờ bạn.</p></div>
+  </div>
+</section>
+
+{{FOOTER}}
+</main>

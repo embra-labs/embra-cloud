@@ -1,0 +1,26 @@
+[
+ {
+  "name": "0009_coupons.sql",
+  "sql": "CREATE TABLE coupons (\n  id bigserial PRIMARY KEY,\n  code text NOT NULL UNIQUE,\n  percent int NOT NULL\n);\nALTER TABLE orders ADD COLUMN coupon_id bigint;"
+ },
+ {
+  "name": "0010_note_idx.sql",
+  "sql": "CREATE INDEX CONCURRENTLY orders_note_idx\n  ON orders (note);"
+ },
+ {
+  "name": "0011_order_total.sql",
+  "sql": "CREATE FUNCTION order_total(o orders) RETURNS numeric\n  LANGUAGE sql STABLE\n  AS $$ SELECT sum(qty * price) FROM order_items WHERE order_id = o.id $$;"
+ },
+ {
+  "name": "0012_reindex.sql",
+  "sql": "REINDEX TABLE orders;"
+ },
+ {
+  "name": "0013_orders.sql",
+  "sql": "ALTER TABLE orders ADD COLUMN note text;\nALTER TABLE orders ALTER COLUMN status SET NOT NULL;\nALTER TABLE orders DROP COLUMN legacy_ref;"
+ },
+ {
+  "name": "0014_tuning.sql",
+  "sql": "ALTER SYSTEM SET work_mem = '256MB';"
+ }
+]

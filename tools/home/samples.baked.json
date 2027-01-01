@@ -1,0 +1,110 @@
+[
+ {
+  "name": "0009_coupons.sql",
+  "sql": "CREATE TABLE coupons (\n  id bigserial PRIMARY KEY,\n  code text NOT NULL UNIQUE,\n  percent int NOT NULL\n);\nALTER TABLE orders ADD COLUMN coupon_id bigint;",
+  "result": {
+   "class": "A",
+   "statements": [
+    {
+     "class": "A",
+     "kind": "CreateStmt",
+     "line": 1,
+     "reason": "create table"
+    },
+    {
+     "class": "A",
+     "kind": "AlterTableStmt",
+     "line": 6,
+     "reason": "add column"
+    }
+   ]
+  }
+ },
+ {
+  "name": "0010_note_idx.sql",
+  "sql": "CREATE INDEX CONCURRENTLY orders_note_idx\n  ON orders (note);",
+  "result": {
+   "class": "D",
+   "statements": [
+    {
+     "class": "D",
+     "kind": "IndexStmt",
+     "line": 1,
+     "reason": "create index concurrently"
+    }
+   ]
+  }
+ },
+ {
+  "name": "0011_order_total.sql",
+  "sql": "CREATE FUNCTION order_total(o orders) RETURNS numeric\n  LANGUAGE sql STABLE\n  AS $$ SELECT sum(qty * price) FROM order_items WHERE order_id = o.id $$;",
+  "result": {
+   "class": "P",
+   "statements": [
+    {
+     "class": "P",
+     "kind": "CreateFunctionStmt",
+     "line": 1,
+     "reason": "create function"
+    }
+   ]
+  }
+ },
+ {
+  "name": "0012_reindex.sql",
+  "sql": "REINDEX TABLE orders;",
+  "result": {
+   "class": "E",
+   "statements": [
+    {
+     "class": "E",
+     "kind": "ReindexStmt",
+     "line": 1,
+     "reason": "không nhận diện: ReindexStmt"
+    }
+   ]
+  }
+ },
+ {
+  "name": "0013_orders.sql",
+  "sql": "ALTER TABLE orders ADD COLUMN note text;\nALTER TABLE orders ALTER COLUMN status SET NOT NULL;\nALTER TABLE orders DROP COLUMN legacy_ref;",
+  "result": {
+   "class": "B",
+   "statements": [
+    {
+     "class": "A",
+     "kind": "AlterTableStmt",
+     "line": 1,
+     "reason": "add column"
+    },
+    {
+     "class": "C",
+     "kind": "AlterTableStmt",
+     "line": 2,
+     "reason": "set not null (quét cả bảng dưới AccessExclusive)"
+    },
+    {
+     "class": "B",
+     "kind": "AlterTableStmt",
+     "line": 3,
+     "reason": "drop column"
+    }
+   ]
+  }
+ },
+ {
+  "name": "0014_tuning.sql",
+  "sql": "ALTER SYSTEM SET work_mem = '256MB';",
+  "result": {
+   "class": "F",
+   "statements": [
+    {
+     "class": "F",
+     "kind": "AlterSystemStmt",
+     "line": 1,
+     "reason": "ALTER SYSTEM bị cấm"
+    }
+   ]
+  }
+ }
+]
