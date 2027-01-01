@@ -46,3 +46,5 @@ article img[src$=".svg"]{width:auto;max-width:100%;max-height:900px;margin:0 aut
 
 /* Contextual CTA inside a guide body (standard §3: one per type-B post) */
 .context-cta{margin:28px 0;padding:14px 18px;background:#f0e7d5;border-left:3px solid #ac6a30;border-radius:4px;font-size:16px;line-height:1.7}
+.logos td:first-child a{display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+.logos td:first-child img{width:20px;height:20px;margin:0;flex:none}

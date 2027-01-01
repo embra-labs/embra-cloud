@@ -84,6 +84,9 @@ def plate(w=8.2, d=6):
     return s + f'<path d="{g}" stroke="#ececef" fill="none"/>'
 
 def bolt(x, y, z, k=1): X, Y = P(x, y, z); return f'<g class="up"><path transform="translate({f(X)} {f(Y)}) scale({k:g})" d="M6 -26L-13 4H-1L-6 26L14 -6H2z" fill="{RED}" stroke="{INK}" stroke-width="1.6" stroke-linejoin="round"/></g>'
+def s_webhook():
+    col = lambda x, h, n: box(x, .4, 0, 1.5, 1.5, h, 'w') + mark(mY(x, 1.9, h), n, .75, .8, .98)
+    return [col(.3, 3.2, 'github'), col(2.15, 2.85, 'stripe'), col(4, 2.5, 'sepay'), flow((5, 4.6), (6.6, 4.6), (6.6, 4)), up(cube(2.6, 3.3, 2.2, 'k', 'webhook', '#fff', k=.72)), cyl(6.9, 2.9, 0, .95, 1.9, 'w') + check(6.9, 2.9, 1.9)]
 def s_postgresql():
     return [flow((1.2, 4.6), (4.4, 4.6), (4.4, 3.8)), slab(.7, 2.9, 2.5, 2.9, [('h', .6), ('x', .95), ('x', .7), ('x', .85), ('x', .55)]), bolt(.8, 4.15, 4.1),
             up(cube(3.2, 1.1, 2.4, 'k', 'postgresql', '#fff', k=.7)), cyl(7, 1.4, 0, 1, 2, 'w') + check(7, 1.4, 2)]
@@ -137,7 +140,7 @@ def s_backfill():
     ch = f'<path d="M0 1.7H2.6" stroke="#a1a1aa" stroke-width=".05"/><path d="M0 1.5L.4 1.42L.75 1.5L1.05 1.35L1.3 .25L1.6 1.3L1.9 .7L2.15 1.4L2.6 1.32" fill="none" stroke="{RED}" stroke-width=".11" stroke-linejoin="round"/>'
     return o + [up(slab(6.3, 1.7, 3.1, 3, [('h', .45), ('raw', ch)]))]
 
-SCENES = {'postgresql-la-gi': s_postgresql, 'coolify-hay-dokploy': s_coolify, 'mcp-la-gi': s_mcp, 'postmortem-la-gi': s_postmortem, 'ai-sre-la-gi': s_aisre, 'vercel-la-gi': s_vercel, 'supabase-la-gi': s_supabase, 'deploy-la-gi': s_deploy,
+SCENES = {'webhook-la-gi': s_webhook, 'postgresql-la-gi': s_postgresql, 'coolify-hay-dokploy': s_coolify, 'mcp-la-gi': s_mcp, 'postmortem-la-gi': s_postmortem, 'ai-sre-la-gi': s_aisre, 'vercel-la-gi': s_vercel, 'supabase-la-gi': s_supabase, 'deploy-la-gi': s_deploy,
           'backup-postgresql': s_backup, 'do-tre-viet-nam': s_latency, 'chuyen-khoi-vercel': s_leave, 'so-sanh': s_compare, 'deploy-with-postgres': s_gate, 'how-embra-works': s_path, 'backfill-8m': s_backfill}
 def svg(slug, attrs=''):
     b = plate() + ''.join(SCENES[slug]()); b = re.sub(r'id="[^"]*"', '', b) if slug not in ('supabase-la-gi', 'so-sanh') else b.replace('paint', f'{slug}-paint')
