@@ -7,7 +7,7 @@ PAIRS = [
     # hero
     ("Hosting app và PostgreSQL tại Việt Nam. AI agent deploy qua MCP, lệnh mất data chờ bạn duyệt.",
      "App and PostgreSQL hosting in Vietnam. AI agents deploy over MCP; anything that can lose data waits for your approval."),
-    ("Dùng thử 14 ngày", "Start 14-day trial"),
+    ("Bắt đầu miễn phí", "Start free"),
     ("Đọc tài liệu", "Read the docs"),
     ("Thử migration gate của Embra", "Try Embra's migration gate"),
     ("đã sửa", "edited"),
@@ -162,7 +162,7 @@ PAIRS = [
     ("0,5 GB × 8.000đ", "0.5 GB × 8,000 VND"),
     ("10 GB × 8.000đ", "10 GB × 8,000 VND"),
     ("Production chờ bạn", "Production waits for you"),
-    ("Đăng nhập bằng GitHub, workspace dùng thử tạo ngay.", "Sign in with GitHub. Your trial workspace is ready right away."),
+    ("Đăng nhập bằng GitHub, workspace miễn phí tạo ngay.", "Sign in with GitHub. Your free workspace is ready right away."),
     ("Hoặc để agent làm. Phần duyệt vẫn chờ bạn.", "Or let your agent do it. Approval still waits for you."),
     ("Đã chép", "Copied"),
     ("Chép", "Copy"),
