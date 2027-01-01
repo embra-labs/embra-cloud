@@ -122,17 +122,17 @@
         <tr><td data-k="Dữ liệu">Lịch sử hoạt động và nhật ký thao tác: thao tác nào, khi nào, bởi thành viên hay token nào; nội dung có thể chứa email người được mời, tên đăng nhập GitHub và tên người dùng hệ điều hành của người vận hành</td><td data-k="Nguồn">Hệ thống</td><td data-k="Mục đích">Cho workspace xem lại thao tác, kiểm tra khi có sự cố, minh bạch truy cập của người vận hành</td><td data-k="Cơ sở xử lý">Thực hiện hợp đồng; bảo vệ quyền, lợi ích hợp pháp</td></tr>
         <tr><td data-k="Dữ liệu">Kết nối GitHub App: mã installation, tên tài khoản hoặc tổ chức GitHub cài app, ID GitHub của người cài, danh sách repo được cấp quyền; mã các webhook GitHub đã nhận</td><td data-k="Nguồn">GitHub</td><td data-k="Mục đích">Liên kết repo để build</td><td data-k="Cơ sở xử lý">Thực hiện hợp đồng</td></tr>
         <tr><td data-k="Dữ liệu">Báo cáo lạm dụng: loại vi phạm, tên miền bị báo cáo, mô tả người báo tự viết, email người báo (không bắt buộc), HMAC một chiều của IP người báo, ghi chú xử lý</td><td data-k="Nguồn">Form báo cáo công khai, email, người vận hành</td><td data-k="Mục đích">Xử lý nội dung và hành vi vi phạm, liên hệ lại người báo</td><td data-k="Cơ sở xử lý">Bảo vệ quyền, lợi ích hợp pháp</td></tr>
-        <tr><td data-k="Dữ liệu">Miễn điều kiện dùng thử: tên đăng nhập và ID GitHub, lý do, người cấp</td><td data-k="Nguồn">Người vận hành, theo yêu cầu của bạn</td><td data-k="Mục đích">Xét lại thủ công quyết định dùng thử (<a href="#tu-dong">mục 14</a>)</td><td data-k="Cơ sở xử lý">Thực hiện hợp đồng</td></tr>
+        <tr><td data-k="Dữ liệu">Miễn điều kiện mở gói miễn phí hoặc dùng thử: tên đăng nhập và ID GitHub, lý do, người cấp</td><td data-k="Nguồn">Người vận hành, theo yêu cầu của bạn</td><td data-k="Mục đích">Xét lại thủ công quyết định ở <a href="#tu-dong">mục 14</a></td><td data-k="Cơ sở xử lý">Thực hiện hợp đồng</td></tr>
         <tr><td data-k="Dữ liệu">Thư Embra gửi cho bạn: địa chỉ người nhận, tiêu đề, nội dung (<a href="#email">mục 9</a>)</td><td data-k="Nguồn">Hệ thống</td><td data-k="Mục đích">Báo về bảo mật, quyền truy cập, mất dữ liệu và thanh toán</td><td data-k="Cơ sở xử lý">Thực hiện hợp đồng</td></tr>
       </tbody>
     </table>
     <h3 id="tai-khoan-chi-tiet">Chi tiết cần biết</h3>
     <ul>
       <li>Nếu GitHub không trả về email vừa là email chính vừa đã xác minh, hoặc email đó đã thuộc một tài khoản Embra khác, Embra dùng địa chỉ noreply của GitHub (dạng <code>id+login@users.noreply.github.com</code>).</li>
-      <li>Ngày tạo tài khoản GitHub chỉ được đọc một lần để xét điều kiện dùng thử, không được lưu lại.</li>
+      <li>Ngày tạo tài khoản GitHub chỉ được đọc một lần để xét điều kiện mở gói miễn phí hoặc dùng thử, không được lưu lại.</li>
       <li>Token GitHub hoặc Google nhận được lúc đăng nhập, và token của người dùng trong bước cài GitHub App, chỉ dùng trong lần đó để đọc thông tin cần thiết rồi bỏ, không được lưu.</li>
       <li>Đăng nhập CLI có ô "quốc gia" trong database nhưng Embra hiện không có nguồn định vị IP, nên ô này luôn để trống.</li>
-      <li>Workspace dùng thử được đặt tên theo tên đăng nhập GitHub của bạn.</li>
+      <li>Workspace gói miễn phí và dùng thử được đặt tên theo tên đăng nhập GitHub của bạn.</li>
       <li>Embra cần email và danh tính đăng nhập để cung cấp dịch vụ. Nếu bạn không cung cấp, Embra không tạo được tài khoản cho bạn.</li>
     </ul>
   </section>
@@ -198,7 +198,7 @@
     <ul>
       <li>Postgres của mỗi environment được sao lưu liên tục (WAL) và có bản đầy đủ mỗi tuần. Embra giữ 2 bản đầy đủ gần nhất cùng WAL giữa chúng, nên bạn khôi phục được về một thời điểm trong khoảng 1 đến 2 tuần gần nhất. Bản sao lưu nằm trên máy chủ Embra tại Việt Nam và được chép khoảng mỗi phút sang object storage của Cloudfly tại Hà Nội.</li>
       <li>Sau khi khôi phục về một thời điểm, bản database cũ được giữ thêm 72 giờ để có thể quay lại.</li>
-      <li>Với gói trả phí, từ 2026-11-15 bản sao lưu ở Cloudfly bị khoá 3 tới 4 ngày và được gia hạn liên tục: trong thời gian khoá không ai xoá hay sửa được, kể cả Embra. Gói dùng thử không khoá.</li>
+      <li>Với gói trả phí, từ 2026-11-15 bản sao lưu ở Cloudfly bị khoá 3 tới 4 ngày và được gia hạn liên tục: trong thời gian khoá không ai xoá hay sửa được, kể cả Embra. Gói miễn phí và dùng thử không khoá.</li>
       <li>Ở Cloudfly, file sao lưu đã hết hạn hoặc bị thay thế không còn được dùng để khôi phục; file đó thôi được gia hạn khoá, rồi tự xoá sau khi hết khoá, chậm nhất 7 ngày.</li>
       <li>Khi bạn xoá environment, bản sao lưu bị xoá cả trên máy chủ lẫn ở Cloudfly. Bản ở Cloudfly bị xoá chậm nhất 7 ngày (<a href="#xoa-env">mục 11</a>); với gói trả phí, phần đang khoá chỉ xoá được khi hết khoá, kể cả khi bạn yêu cầu xoá sớm.</li>
     </ul>
@@ -306,7 +306,7 @@
       <thead><tr><th scope="col">Nhóm</th><th scope="col">Email</th><th scope="col">Người nhận</th></tr></thead>
       <tbody>
         <tr><td data-k="Nhóm">Bảo mật và quyền truy cập</td><td data-k="Email">Token mới do bạn tạo; token do người vận hành tạo; lời mời vào workspace; thay đổi vai trò hoặc bị gỡ khỏi workspace; lời mời vào tài khoản thanh toán</td><td data-k="Người nhận">Người liên quan, kể cả người được mời chưa có tài khoản Embra</td></tr>
-        <tr><td data-k="Nhóm">Dùng thử và tạm ngưng</td><td data-k="Email">Dùng thử sắp hết hạn (khoảng 3 ngày và 24 giờ trước); workspace dùng thử đã bị xoá; environment bị tạm ngưng</td><td data-k="Người nhận">Owner của workspace</td></tr>
+        <tr><td data-k="Nhóm">Gói miễn phí, dùng thử và tạm ngưng</td><td data-k="Email">Gói miễn phí dùng tới 80% hạn mức tháng, hoặc app tạm dừng vì hết hạn mức; dùng thử sắp hết hạn (khoảng 3 ngày và 24 giờ trước); workspace dùng thử đã bị xoá; environment bị tạm ngưng</td><td data-k="Người nhận">Owner của workspace</td></tr>
         <tr><td data-k="Nhóm">Thanh toán</td><td data-k="Email">Hoá đơn mới; hoá đơn quá hạn; thông báo sắp tạm ngưng vì chưa thanh toán; đã nhận tiền; hoàn tiền; kỳ gói sắp kết thúc</td><td data-k="Người nhận">Owner của workspace, hoặc owner và thành viên billing của tài khoản thanh toán đối tác</td></tr>
       </tbody>
     </table>
@@ -359,7 +359,8 @@
         <tr><td data-k="Dữ liệu">Bản dump import</td><td data-k="Thời hạn">Tới khi import xong (24 giờ nếu chưa dùng); tóm tắt bảng và số dòng chưa có lịch tự xoá</td></tr>
         <tr><td data-k="Dữ liệu">Hồ sơ thanh toán: tài khoản thanh toán, đơn, hoá đơn, giao dịch (cả chuyển đi), webhook bị từ chối, hoàn tiền</td><td data-k="Thời hạn">Giữ theo thời hạn pháp luật kế toán và thuế yêu cầu, hết hạn thì xoá (hiện chưa có lịch tự xoá)</td></tr>
         <tr><td data-k="Dữ liệu">Email đã gửi</td><td data-k="Thời hạn">Người nhận, tiêu đề và nội dung: 90 ngày kể từ khi thư ở trạng thái cuối (đã gửi, gửi lỗi hoặc bị bỏ qua). Thư không gửi được trong 48 giờ thì bị bỏ qua. Sau đó Embra chỉ giữ loại thư, thời điểm, mã workspace, mã sự kiện, mã Resend và lỗi gửi (nếu có); phần này chưa có lịch tự xoá.</td></tr>
-        <tr><td data-k="Dữ liệu">Báo cáo lạm dụng, hồ sơ tạm ngưng, miễn điều kiện dùng thử</td><td data-k="Thời hạn">Chưa có lịch tự xoá</td></tr>
+        <tr><td data-k="Dữ liệu">Gói miễn phí: giờ chạy và băng thông đã dùng của mỗi tháng</td><td data-k="Thời hạn">Chưa có lịch tự xoá; vẫn giữ sau khi xoá workspace, để workspace mở lại trong cùng tháng không có thêm hạn mức</td></tr>
+        <tr><td data-k="Dữ liệu">Báo cáo lạm dụng, hồ sơ tạm ngưng, miễn điều kiện mở gói miễn phí hoặc dùng thử</td><td data-k="Thời hạn">Chưa có lịch tự xoá</td></tr>
         <tr><td data-k="Dữ liệu">Bản ghi chống gửi trùng request (có thể chứa nội dung phản hồi API)</td><td data-k="Thời hạn">24 giờ</td></tr>
         <tr><td data-k="Dữ liệu">Hàng đợi tác vụ nội bộ (mã đối tượng)</td><td data-k="Thời hạn">24 giờ sau khi xong; 7 ngày nếu bị huỷ</td></tr>
         <tr><td data-k="Dữ liệu">Cảnh báo Telegram</td><td data-k="Thời hạn">Theo chính sách của Telegram</td></tr>
@@ -377,8 +378,10 @@
     <p>Nếu bạn cần xác nhận đã xoá, gửi yêu cầu theo <a href="#thuc-hien">mục 13</a>. Embra kiểm tra và trả lời bằng email: dữ liệu nào đã xoá, xoá lúc nào, và phần nào còn giữ cùng lý do.</p>
     <h3 id="xoa-workspace">Khi owner xoá workspace</h3>
     <p>Mọi token và phiên đăng nhập của workspace bị thu hồi ngay, và mọi environment bị xoá như trên, kể cả bản sao lưu ở Cloudfly (chậm nhất 7 ngày). Những gì vẫn được giữ: tài khoản của các thành viên, tên workspace, danh sách thành viên, lời mời (email được mời), kết nối GitHub App (tên tài khoản GitHub), lịch sử hoạt động, nhật ký thao tác, bản ghi build và hồ sơ thanh toán (giữ theo thời hạn pháp luật kế toán và thuế yêu cầu). Muốn xoá thêm, gửi yêu cầu theo <a href="#thuc-hien">mục 13</a>.</p>
+    <h3 id="goi-mien-phi">Khi gói miễn phí hết hạn mức</h3>
+    <p>App dừng và bị gỡ khỏi Internet tới đầu tháng sau. Database, backup và dữ liệu được giữ, bạn vẫn export được. Embra không xoá dữ liệu vì hết hạn mức tháng.</p>
     <h3 id="xoa-trial">Khi hết hạn dùng thử</h3>
-    <p>Gói dùng thử kéo dài 14 ngày với tài khoản mới (7 ngày với workspace tạo trước 08/12/2026). Nếu bạn đã nạp tiền ít nhất một lần trong lúc dùng thử, hết dùng thử workspace chạy tiếp và được tính theo usage; app và dữ liệu giữ nguyên.</p>
+    <p>Dùng thử chỉ còn ở tài khoản tạo trước [NGÀY MỞ], kéo dài 14 ngày (7 ngày với workspace tạo trước 08/12/2026). Nếu bạn đã nạp tiền ít nhất một lần trong lúc dùng thử, hết dùng thử workspace chạy tiếp và được tính theo usage; app và dữ liệu giữ nguyên.</p>
     <p>Nếu bạn chưa từng nạp tiền, hết dùng thử workspace bị tạm dừng sau khi Embra báo trước ít nhất 7 ngày bằng email. Khi tạm dừng, app dừng và bị gỡ khỏi Internet; database và backup vẫn chạy; <strong>dữ liệu được giữ 30 ngày</strong>. Trong thời gian này bạn chỉ nạp tiền, export dữ liệu hoặc xoá workspace được. Nạp tiền trong 30 ngày đó thì app chạy lại; hết 30 ngày mà chưa nạp tiền thì <strong>workspace và toàn bộ dữ liệu bị xoá</strong> như trên. Việc xoá bản sao lưu ở Cloudfly có thể xong sau đó, chậm nhất 7 ngày như trên. Hãy export dữ liệu cần giữ trước khi hết 30 ngày.</p>
     <p>Ngoại lệ: workspace không bị tự xoá nếu bạn đã chuyển tiền (kể cả chuyển thiếu) cho một gói chưa được kích hoạt, hoặc nếu workspace có environment đang bị tạm ngưng.</p>
     <h3 id="xoa-tam-ngung">Khi bị tạm ngưng vì lạm dụng</h3>
@@ -427,7 +430,7 @@
 
   <section class="s" id="tu-dong" aria-labelledby="h-tu-dong">
     <h2 id="h-tu-dong"><span class="num">14.</span> Quyết định tự động <a class="anchor" href="#tu-dong" aria-label="Liên kết tới mục 14">#</a></h2>
-    <p>Khi bạn đăng nhập bằng GitHub lần đầu, hệ thống tự quyết định có cấp gói dùng thử hay không: chỉ cấp nếu tài khoản GitHub của bạn đã tạo được từ 30 ngày trở lên. Mục đích là hạn chế tài khoản mới tạo hàng loạt để lạm dụng tài nguyên miễn phí. Hệ thống chỉ đọc ngày tạo tài khoản GitHub, không dùng dữ liệu nào khác và không lưu ngày này.</p>
+    <p>Khi bạn đăng nhập bằng GitHub lần đầu, hệ thống tự quyết định có mở workspace gói miễn phí hay không: chỉ cấp nếu tài khoản GitHub của bạn đã tạo được từ 30 ngày trở lên. Mục đích là hạn chế tài khoản mới tạo hàng loạt để lạm dụng tài nguyên miễn phí. Hệ thống chỉ đọc ngày tạo tài khoản GitHub, không dùng dữ liệu nào khác và không lưu ngày này.</p>
     <p>Nếu bị từ chối, bạn có thể yêu cầu người vận hành xét lại bằng email tới <a href="mailto:hello@embra.cloud">hello@embra.cloud</a>. Nếu được chấp thuận, Embra ghi một miễn trừ gồm tên đăng nhập và ID GitHub của bạn, lý do và người cấp.</p>
   </section>
 
@@ -473,6 +476,7 @@
     <p>Khi đổi nội dung, Embra cập nhật dòng "Phiên bản" ở đầu trang, thêm một dòng vào lịch sử dưới đây và sửa bản tiếng Anh cho khớp. Thay đổi bất lợi cho bạn (thu thêm dữ liệu, thêm bên nhận, giữ lâu hơn, dùng cho mục đích mới) được báo qua email cho owner các workspace trước khi áp dụng.</p>
     <h3 id="lich-su">Lịch sử phiên bản</h3>
     <ol class="history">
+      <li><span class="v">[NGÀY MỞ]</span>Thêm gói miễn phí cho tài khoản mới, thay cho dùng thử: dữ liệu khi hết hạn mức tháng, số giờ chạy và băng thông được giữ sau khi xoá workspace, email báo hạn mức, điều kiện mở gói (mục 14).</li>
       <li><span class="v">2026-12-14</span>Sửa mục "Khi hết hạn dùng thử" cho khớp Điều khoản mục 3: dùng thử 14 ngày; chưa nạp tiền thì tạm dừng và giữ dữ liệu 30 ngày rồi mới xoá, thay vì tự xoá trong 10 phút.</li>
       <li><span class="v">2026-12-09</span>Thêm mục Thống kê sử dụng console: lượt xem màn và một số thao tác, đường dẫn đã che mã, gửi qua máy chủ Embra tới Plausible tự chạy, không cookie, không lưu IP. Bỏ API waitlist khỏi bảng bên nhận (đã ngừng).</li>
       <li><span class="v">2026-11-16</span>Bản sao lưu database của app ở Cloudfly (gói trả phí) được khoá 3 tới 4 ngày, gia hạn liên tục, từ 2026-11-15: trong thời gian khoá không ai xoá hay sửa được, kể cả Embra, và không xoá sớm được theo yêu cầu. Bỏ "vùng riêng" cho file hết hạn hoặc bị thay thế (không còn dùng); thời hạn xoá không đổi: chậm nhất 7 ngày, cả khi xoá environment. Sửa mục 6, mục 11 và bảng thời hạn lưu cho khớp.</li>
