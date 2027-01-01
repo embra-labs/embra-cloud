@@ -35,12 +35,12 @@
       <button type="button" class="print" onclick="window.print()">In / Lưu PDF</button>
     </div>
     <dl class="meta">
-      <div><dt>Phiên bản</dt><dd>2026-12-14</dd></div>
-      <div><dt>Hiệu lực</dt><dd>Từ ngày công bố phiên bản này (2026-12-14)</dd></div>
+      <div><dt>Phiên bản</dt><dd>2027-01-02</dd></div>
+      <div><dt>Hiệu lực</dt><dd>Từ ngày công bố phiên bản này (2027-01-02)</dd></div>
       <div><dt>Áp dụng cho</dt><dd>Dịch vụ Embra: console, CLI, API, MCP và app chạy trên Embra</dd></div>
       <div><dt>Căn cứ pháp lý</dt><dd>Luật Bảo vệ dữ liệu cá nhân 91/2025/QH15; Nghị định 356/2025/NĐ-CP (sửa đổi bởi Nghị định 392/2026/NĐ-CP); Luật Bảo vệ quyền lợi người tiêu dùng 19/2023/QH15</dd></div>
       <div><dt>Ngôn ngữ</dt><dd>Tiếng Việt (bản gốc). <a href="/privacy/en/" hreflang="en">Bản tiếng Anh</a> là bản dịch.</dd></div>
-      <div><dt>Bản trước</dt><dd>2026-12-09 (xem <a href="#lich-su">lịch sử phiên bản</a>)</dd></div>
+      <div><dt>Bản trước</dt><dd>2026-12-14 (xem <a href="#lich-su">lịch sử phiên bản</a>)</dd></div>
     </dl>
 
     <aside class="summary" aria-labelledby="tom-tat-h">
@@ -114,6 +114,7 @@
       <thead><tr><th scope="col">Dữ liệu</th><th scope="col">Nguồn</th><th scope="col">Mục đích</th><th scope="col">Cơ sở xử lý</th></tr></thead>
       <tbody>
         <tr><td data-k="Dữ liệu">ID và tên đăng nhập GitHub (dùng làm tên hiển thị), email chính đã xác minh</td><td data-k="Nguồn">Đăng nhập bằng GitHub</td><td data-k="Mục đích">Đăng nhập, nhận diện bạn trong workspace, liên lạc</td><td data-k="Cơ sở xử lý">Thực hiện hợp đồng</td></tr>
+        <tr><td data-k="Dữ liệu">Tên nguồn đưa bạn tới Embra (ví dụ <code>badge</code>), ghi một lần khi tạo tài khoản</td><td data-k="Nguồn">Phần <code>utm_source</code> trong link bạn đã bấm</td><td data-k="Mục đích">Biết kênh nào có người đăng ký</td><td data-k="Cơ sở xử lý">Bảo vệ quyền, lợi ích hợp pháp</td></tr>
         <tr><td data-k="Dữ liệu">Mã tài khoản Google (<code>sub</code>), email đã xác minh, tên</td><td data-k="Nguồn">Đăng nhập bằng Google (chỉ cho người được mời)</td><td data-k="Mục đích">Đăng nhập vào workspace đã mời đúng email đó</td><td data-k="Cơ sở xử lý">Thực hiện hợp đồng</td></tr>
         <tr><td data-k="Dữ liệu">Tên workspace, thành viên và vai trò, email được mời, người mời, thời điểm mời, hết hạn và nhận lời mời</td><td data-k="Nguồn">Owner/admin, người vận hành</td><td data-k="Mục đích">Phân quyền trong workspace</td><td data-k="Cơ sở xử lý">Thực hiện hợp đồng</td></tr>
         <tr><td data-k="Dữ liệu">Thành viên tài khoản thanh toán (đối tác, agency): người dùng, vai trò, email được mời, người mời, hạn lời mời</td><td data-k="Nguồn">Owner tài khoản thanh toán, người vận hành</td><td data-k="Mục đích">Cho một tài khoản thanh toán quản lý và trả tiền cho nhiều workspace</td><td data-k="Cơ sở xử lý">Thực hiện hợp đồng</td></tr>
@@ -214,13 +215,14 @@
   <section class="s" id="ip-cookie" aria-labelledby="h-ip-cookie">
     <h2 id="h-ip-cookie"><span class="num">7.</span> Cookie, bộ nhớ trình duyệt và địa chỉ IP <a class="anchor" href="#ip-cookie" aria-label="Liên kết tới mục 7">#</a></h2>
     <h3 id="cookie-console">Cookie của console</h3>
-    <p>Các cookie này cần để console hoạt động, đều đặt với thuộc tính Secure, SameSite=Lax và tiền tố <code>__Host-</code>.</p>
+    <p>Ba cookie đầu cần để console hoạt động. Cookie thứ tư chỉ có khi bạn mở console từ một link ghi nguồn. Cả bốn đều đặt với thuộc tính Secure, SameSite=Lax và tiền tố <code>__Host-</code>.</p>
     <table class="stack">
       <thead><tr><th scope="col">Cookie</th><th scope="col">Để làm gì</th><th scope="col">Thời hạn</th></tr></thead>
       <tbody>
         <tr><td data-k="Cookie"><code>__Host-embra_session</code></td><td data-k="Để làm gì">Giữ phiên đăng nhập</td><td data-k="Thời hạn">7 ngày, hoặc tới khi đăng xuất</td></tr>
         <tr><td data-k="Cookie"><code>__Host-embra_csrf</code></td><td data-k="Để làm gì">Chống giả mạo request (CSRF)</td><td data-k="Thời hạn">7 ngày, hoặc tới khi đăng xuất</td></tr>
         <tr><td data-k="Cookie"><code>__Host-embra_oauth_state</code></td><td data-k="Để làm gì">Kiểm tra bước đăng nhập GitHub/Google</td><td data-k="Thời hạn">10 phút</td></tr>
+        <tr><td data-k="Cookie"><code>__Host-embra_source</code></td><td data-k="Để làm gì">Giữ tên nguồn để ghi vào tài khoản mới</td><td data-k="Thời hạn">24 giờ, hoặc tới khi đăng nhập</td></tr>
       </tbody>
     </table>
     <h3 id="cookie-app">Cookie trên tên miền app của bạn</h3>
@@ -234,7 +236,7 @@
     </table>
     <h3 id="bo-nho">Bộ nhớ trình duyệt và tài nguyên bên ngoài</h3>
     <ul>
-      <li>Console không dùng cookie quảng cáo hay theo dõi và không tải công cụ phân tích của bên thứ ba.</li>
+      <li>Ngoài tên nguồn ở trên, console không dùng cookie quảng cáo hay theo dõi và không tải công cụ phân tích của bên thứ ba.</li>
       <li>Console lưu vài tuỳ chọn trong bộ nhớ trình duyệt (localStorage): bố cục sơ đồ và ngôn ngữ. Đường dẫn để quay lại sau khi đăng nhập nằm trong sessionStorage và mất khi đóng tab. Dữ liệu này không gửi về Embra.</li>
       <li>Console hiện ảnh đại diện tải trực tiếp từ <code>avatars.githubusercontent.com</code>, nên GitHub nhận địa chỉ IP của trình duyệt bạn khi tải ảnh.</li>
     </ul>
@@ -248,7 +250,7 @@
     <h3 id="thong-ke-console">Thống kê sử dụng console</h3>
     <p>Để biết màn nào khó dùng, console gửi về Embra lượt xem từng màn và một số thao tác cố định (ví dụ mở hộp khôi phục, bấm "Cách sửa", mở ⌘K) kèm vai trò của bạn trong workspace. Đường dẫn được che mã trước khi gửi, ví dụ <code>/p/:project/e/:env</code>; không gửi mã workspace, project, environment, tên, email, nội dung lỗi hay số tiền. Console gửi tới chính máy chủ Embra, máy chủ chuyển tiếp sang Plausible do Embra tự chạy tại stats.embra.cloud. Plausible không đặt cookie, không lưu IP và không nhận diện từng người; số liệu chỉ ở dạng tổng. Trình duyệt bật Do Not Track thì console không gửi gì.</p>
     <h3 id="website">Website embra.cloud</h3>
-    <p>Website này được phục vụ qua GitHub Pages, nên GitHub nhận địa chỉ IP của người xem theo chính sách của GitHub. Để đếm lượt xem, Embra tự chạy Plausible tại stats.embra.cloud, không đặt cookie và không lưu IP, Trang chủ hiển thị badge của Unikorn.vn, ảnh được tải từ server của Unikorn nên Unikorn cũng nhận địa chỉ IP của người xem.</p>
+    <p>Website này được phục vụ qua GitHub Pages, nên GitHub nhận địa chỉ IP của người xem theo chính sách của GitHub. Để đếm lượt xem, Embra tự chạy Plausible tại stats.embra.cloud, không đặt cookie và không lưu IP. Nếu bạn vào từ một link có <code>utm_source</code>, trang giữ tên nguồn đó trong sessionStorage tới khi đóng tab và gắn vào link sang console. Trang chủ hiển thị badge của Unikorn.vn, ảnh được tải từ server của Unikorn nên Unikorn cũng nhận địa chỉ IP của người xem.</p>
   </section>
 
   <section class="s" id="truy-cap" aria-labelledby="h-truy-cap">
@@ -473,6 +475,7 @@
     <p>Khi đổi nội dung, Embra cập nhật dòng "Phiên bản" ở đầu trang, thêm một dòng vào lịch sử dưới đây và sửa bản tiếng Anh cho khớp. Thay đổi bất lợi cho bạn (thu thêm dữ liệu, thêm bên nhận, giữ lâu hơn, dùng cho mục đích mới) được báo qua email cho owner các workspace trước khi áp dụng.</p>
     <h3 id="lich-su">Lịch sử phiên bản</h3>
     <ol class="history">
+      <li><span class="v">2027-01-02</span>Thêm tên nguồn đăng ký: lấy từ <code>utm_source</code> trong link, giữ trong một cookie 24 giờ, ghi vào tài khoản mới. Sửa mục 3 và mục 7.</li>
       <li><span class="v">2026-12-14</span>Sửa mục "Khi hết hạn dùng thử" cho khớp Điều khoản mục 3: dùng thử 14 ngày; chưa nạp tiền thì tạm dừng và giữ dữ liệu 30 ngày rồi mới xoá, thay vì tự xoá trong 10 phút.</li>
       <li><span class="v">2026-12-09</span>Thêm mục Thống kê sử dụng console: lượt xem màn và một số thao tác, đường dẫn đã che mã, gửi qua máy chủ Embra tới Plausible tự chạy, không cookie, không lưu IP. Bỏ API waitlist khỏi bảng bên nhận (đã ngừng).</li>
       <li><span class="v">2026-11-16</span>Bản sao lưu database của app ở Cloudfly (gói trả phí) được khoá 3 tới 4 ngày, gia hạn liên tục, từ 2026-11-15: trong thời gian khoá không ai xoá hay sửa được, kể cả Embra, và không xoá sớm được theo yêu cầu. Bỏ "vùng riêng" cho file hết hạn hoặc bị thay thế (không còn dùng); thời hạn xoá không đổi: chậm nhất 7 ngày, cả khi xoá environment. Sửa mục 6, mục 11 và bảng thời hạn lưu cho khớp.</li>
@@ -489,5 +492,5 @@
 </div>
 
 <footer class="sf"><div class="sx sf-in"><div><a class="sb-brand" href="/" aria-label="Embra, trang chủ"><span class="sb-logo" aria-hidden="true"><svg viewBox="13.5 8 37 40" aria-hidden="true" focusable="false"><path fill="currentColor" d="M25.5 8L30.5 8L29.5 12L50.5 12L48.5 20L30.5 20L29.5 24L42.5 24L40.5 32L27.5 32L26.5 36L44.5 36L43.5 40L38.5 44L21.5 44L20.5 48L15.5 48L16.5 44L13.5 44L20.5 16L21.5 12L24.5 12Z"/></svg></span>Embra</a><p><a href="mailto:hello@embra.cloud">hello@embra.cloud</a></p></div><div><h3>Sản phẩm</h3><ul><li><a href="https://console.embra.cloud/">Đăng nhập</a></li><li><a href="/bang-gia/">Bảng giá</a></li><li><a href="/so-sanh/">So sánh</a></li><li><a href="https://status.embra.cloud/">Trạng thái</a></li></ul></div><div><h3>Tài nguyên</h3><ul><li><a href="https://docs.embra.cloud/">Tài liệu</a></li><li><a href="/engineering/">Engineering</a></li><li><a href="https://github.com/embra-labs/.github/blob/main/docs/changelog.md">Changelog</a></li><li><a href="/hoi-dap/">Hỏi đáp</a></li><li><a href="/llms.txt">llms.txt</a></li></ul></div><div><h3>Hỗ trợ</h3><ul><li><a href="https://github.com/embra-labs/.github/blob/main/SUPPORT.md">GitHub</a></li><li><a href="https://t.me/hxuan190">Telegram</a></li><li><a href="https://www.facebook.com/embracloud">Facebook</a></li></ul></div></div><div class="sx sf-legal"><span>© 2026 Embra.</span><span><a href="/terms/">Điều khoản</a> · <a href="/privacy/">Quyền riêng tư</a> · <a href="/chinh-sach-du-lieu.html">Dữ liệu cá nhân</a></span></div></footer>
-<script src="/nav.js?v=20261219" defer></script></body>
+<script src="/nav.js?v=20270102" defer></script></body>
 </html>

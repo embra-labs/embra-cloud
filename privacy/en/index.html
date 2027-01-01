@@ -34,12 +34,12 @@
       <button type="button" class="print" onclick="window.print()">Print / Save as PDF</button>
     </div>
     <dl class="meta">
-      <div><dt>Version</dt><dd>2026-12-14</dd></div>
-      <div><dt>Effective</dt><dd>From the publication date of this version (2026-12-14)</dd></div>
+      <div><dt>Version</dt><dd>2027-01-02</dd></div>
+      <div><dt>Effective</dt><dd>From the publication date of this version (2027-01-02)</dd></div>
       <div><dt>Applies to</dt><dd>The Embra service: console, CLI, API, MCP and apps running on Embra</dd></div>
       <div><dt>Legal framework</dt><dd>Vietnam Personal Data Protection Law 91/2025/QH15; Decree 356/2025/ND-CP (as amended by Decree 392/2026/ND-CP); Consumer Protection Law 19/2023/QH15</dd></div>
       <div><dt>Language</dt><dd>English translation. The <a href="/privacy/" hreflang="vi">Vietnamese version</a> is the original and prevails if the two differ.</dd></div>
-      <div><dt>Previous version</dt><dd>2026-12-09 (see <a href="#lich-su">version history</a>)</dd></div>
+      <div><dt>Previous version</dt><dd>2026-12-14 (see <a href="#lich-su">version history</a>)</dd></div>
     </dl>
 
     <aside class="summary" aria-labelledby="tom-tat-h">
@@ -113,6 +113,7 @@
       <thead><tr><th scope="col">Data</th><th scope="col">Source</th><th scope="col">Purpose</th><th scope="col">Legal basis</th></tr></thead>
       <tbody>
         <tr><td data-k="Data">GitHub ID and login (used as display name), verified primary email</td><td data-k="Source">Sign in with GitHub</td><td data-k="Purpose">Sign-in, identifying you in workspaces, contacting you</td><td data-k="Legal basis">Contract</td></tr>
+        <tr><td data-k="Data">Name of the source that brought you to Embra (for example <code>badge</code>), recorded once when the account is created</td><td data-k="Source">The <code>utm_source</code> part of the link you followed</td><td data-k="Purpose">Knowing which channels lead to sign-ups</td><td data-k="Legal basis">Protection of lawful interests</td></tr>
         <tr><td data-k="Data">Google account ID (<code>sub</code>), verified email, name</td><td data-k="Source">Sign in with Google (invitees only)</td><td data-k="Purpose">Sign-in to the workspace that invited that email</td><td data-k="Legal basis">Contract</td></tr>
         <tr><td data-k="Data">Workspace name, members and roles, invited emails, inviter, invitation, expiry and acceptance times</td><td data-k="Source">Owner/admin, operator</td><td data-k="Purpose">Access control within the workspace</td><td data-k="Legal basis">Contract</td></tr>
         <tr><td data-k="Data">Billing account members (partners, agencies): user, role, invited email, inviter, invitation expiry</td><td data-k="Source">Billing account owner, operator</td><td data-k="Purpose">Letting one billing account manage and pay for several workspaces</td><td data-k="Legal basis">Contract</td></tr>
@@ -213,13 +214,14 @@
   <section class="s" id="ip-cookie" aria-labelledby="h-ip-cookie">
     <h2 id="h-ip-cookie"><span class="num">7.</span> Cookies, browser storage and IP addresses <a class="anchor" href="#ip-cookie" aria-label="Link to section 7">#</a></h2>
     <h3 id="cookie-console">Console cookies</h3>
-    <p>These cookies are strictly necessary for the console and are all set with Secure, SameSite=Lax and the <code>__Host-</code> prefix.</p>
+    <p>The first three cookies are strictly necessary for the console. The fourth exists only if you opened the console from a link that names its source. All four are set with Secure, SameSite=Lax and the <code>__Host-</code> prefix.</p>
     <table class="stack">
       <thead><tr><th scope="col">Cookie</th><th scope="col">Purpose</th><th scope="col">Lifetime</th></tr></thead>
       <tbody>
         <tr><td data-k="Cookie"><code>__Host-embra_session</code></td><td data-k="Purpose">Keeps you signed in</td><td data-k="Lifetime">7 days, or until you sign out</td></tr>
         <tr><td data-k="Cookie"><code>__Host-embra_csrf</code></td><td data-k="Purpose">Protects against cross-site request forgery (CSRF)</td><td data-k="Lifetime">7 days, or until you sign out</td></tr>
         <tr><td data-k="Cookie"><code>__Host-embra_oauth_state</code></td><td data-k="Purpose">Verifies the GitHub/Google sign-in step</td><td data-k="Lifetime">10 minutes</td></tr>
+        <tr><td data-k="Cookie"><code>__Host-embra_source</code></td><td data-k="Purpose">Holds the source name so it can be recorded on a new account</td><td data-k="Lifetime">24 hours, or until you sign in</td></tr>
       </tbody>
     </table>
     <h3 id="cookie-app">Cookies on your app's domain</h3>
@@ -233,7 +235,7 @@
     </table>
     <h3 id="bo-nho">Browser storage and external resources</h3>
     <ul>
-      <li>The console uses no advertising or tracking cookies and loads no third-party analytics.</li>
+      <li>Apart from the source name above, the console uses no advertising or tracking cookies and loads no third-party analytics.</li>
       <li>The console keeps a few preferences in your browser's localStorage: diagram layout and language. The path to return to after sign-in is kept in sessionStorage and is lost when the tab closes. None of this is sent to Embra.</li>
       <li>The console shows avatars loaded directly from <code>avatars.githubusercontent.com</code>, so GitHub receives your browser's IP address when the image loads.</li>
     </ul>
@@ -247,7 +249,7 @@
     <h3 id="thong-ke-console">Console usage statistics</h3>
     <p>To learn which screens are hard to use, the console sends Embra a view of each screen and a fixed set of actions (for example opening the restore dialog, clicking "How to fix", opening ⌘K) with your role in the workspace. Paths are stripped of IDs before sending, for example <code>/p/:project/e/:env</code>; no workspace, project or environment IDs, names, emails, error text or amounts are sent. The console sends to Embra's own server, which forwards to the Plausible instance Embra self-hosts at stats.embra.cloud. Plausible sets no cookies, stores no IPs and does not identify individuals; figures exist only as totals. If your browser has Do Not Track on, the console sends nothing.</p>
     <h3 id="website">The embra.cloud website</h3>
-    <p>This website is served through GitHub Pages, so GitHub receives visitors' IP addresses under GitHub's own policy. To count page views, Embra self-hosts Plausible at stats.embra.cloud, which sets no cookies and stores no IPs.</p>
+    <p>This website is served through GitHub Pages, so GitHub receives visitors' IP addresses under GitHub's own policy. To count page views, Embra self-hosts Plausible at stats.embra.cloud, which sets no cookies and stores no IPs. If you arrive from a link with <code>utm_source</code>, the page keeps that source name in sessionStorage until the tab closes and adds it to links to the console.</p>
   </section>
 
   <section class="s" id="truy-cap" aria-labelledby="h-truy-cap">
@@ -471,6 +473,7 @@
     <p>When the content changes, Embra updates the "Version" line at the top of the page, adds an entry to the history below and updates this translation. Changes that are less favourable to you (collecting more data, adding recipients, keeping data longer, using it for a new purpose) are announced by email to workspace owners before they take effect.</p>
     <h3 id="lich-su">Version history</h3>
     <ol class="history">
+      <li><span class="v">2027-01-02</span>Added the sign-up source: taken from <code>utm_source</code> in the link, held in a 24-hour cookie, recorded on the new account. Sections 3 and 7 updated.</li>
       <li><span class="v">2026-12-14</span>Corrected "When a trial expires" to match Terms section 3: 14-day trial; if never topped up, the workspace is suspended and data kept 30 days before deletion, instead of automatic deletion within 10 minutes.</li>
       <li><span class="v">2026-12-09</span>Added Console usage statistics: screen views and a fixed set of actions, paths stripped of IDs, sent through Embra's server to self-hosted Plausible, no cookies, no stored IPs. Removed the waitlist API from the recipients table (discontinued).</li>
       <li><span class="v">2026-11-16</span>App database backup copies at Cloudfly (paid plans) are locked for 3 to 4 days, extended continuously, since 2026-11-15: while locked nobody can delete or change them, Embra included, and they cannot be deleted early on request. Removed the "separate area" for expired or replaced files (no longer used); deletion limits unchanged: within 7 days at most, including when an environment is deleted. Section 6, section 11 and the retention table updated to match.</li>
@@ -487,5 +490,5 @@
 </div>
 
 <footer class="sf"><div class="sx sf-in"><div><a class="sb-brand" href="/" aria-label="Embra, trang chủ"><span class="sb-logo" aria-hidden="true"><svg viewBox="13.5 8 37 40" aria-hidden="true" focusable="false"><path fill="currentColor" d="M25.5 8L30.5 8L29.5 12L50.5 12L48.5 20L30.5 20L29.5 24L42.5 24L40.5 32L27.5 32L26.5 36L44.5 36L43.5 40L38.5 44L21.5 44L20.5 48L15.5 48L16.5 44L13.5 44L20.5 16L21.5 12L24.5 12Z"/></svg></span>Embra</a><p><a href="mailto:hello@embra.cloud">hello@embra.cloud</a></p></div><div><h3>Sản phẩm</h3><ul><li><a href="https://console.embra.cloud/">Đăng nhập</a></li><li><a href="/bang-gia/">Bảng giá</a></li><li><a href="/so-sanh/">So sánh</a></li><li><a href="https://status.embra.cloud/">Trạng thái</a></li></ul></div><div><h3>Tài nguyên</h3><ul><li><a href="https://docs.embra.cloud/">Tài liệu</a></li><li><a href="/engineering/">Engineering</a></li><li><a href="https://github.com/embra-labs/.github/blob/main/docs/changelog.md">Changelog</a></li><li><a href="/hoi-dap/">Hỏi đáp</a></li><li><a href="/llms.txt">llms.txt</a></li></ul></div><div><h3>Hỗ trợ</h3><ul><li><a href="https://github.com/embra-labs/.github/blob/main/SUPPORT.md">GitHub</a></li><li><a href="https://t.me/hxuan190">Telegram</a></li><li><a href="https://www.facebook.com/embracloud">Facebook</a></li></ul></div></div><div class="sx sf-legal"><span>© 2026 Embra.</span><span><a href="/terms/">Điều khoản</a> · <a href="/privacy/">Quyền riêng tư</a> · <a href="/chinh-sach-du-lieu.html">Dữ liệu cá nhân</a></span></div></footer>
-<script src="/nav.js?v=20261219" defer></script></body>
+<script src="/nav.js?v=20270102" defer></script></body>
 </html>
