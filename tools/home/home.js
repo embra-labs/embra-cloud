@@ -1,3 +1,7 @@
+// Carries utm_source over to sign-up.
+;(function(){var s=new URLSearchParams(location.search).get('utm_source')||'',ok=/^[a-z0-9-]{1,32}$/;
+try{if(ok.test(s))sessionStorage.setItem('src',s);else s=sessionStorage.getItem('src')||''}catch(e){}
+if(ok.test(s))document.querySelectorAll('a[href="https://console.embra.cloud/"]').forEach(function(a){a.href+='?utm_source='+s})})();
 (() => {
   document.body.classList.remove('no-js');
   const $ = id => document.getElementById(id);
