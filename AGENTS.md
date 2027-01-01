@@ -45,3 +45,12 @@ The index and the header, table of contents and "Đọc tiếp" cards of every p
 4. Run `python3 -I tools/engineering/build.py` from the repo root. It is safe to run again. Do not edit `engineering/index.html` or `engineering/art/` by hand.
 
 Styles and behaviour live in `engineering/ui.css` and `engineering/ui.js`; bump `V` in `build.py` after changing them.
+
+## Home page
+
+`index.html` and `en/index.html` are generated. Do not edit them by hand:
+
+1. Page content is `tools/home/body.html`, `home.css` and `home.js`. Head, nav and footer come from `tools/home/live-source.html` (English: `live-source.en.html`).
+2. Every Vietnamese string of the page needs its English in `tools/home/en.py`; the English build fails on a missing one.
+3. Build both: `python3 -I tools/home/build.py --live` and `python3 -I tools/home/build.py --live --lang en`. Without `--live` the draft goes to `v/home/`, which git ignores.
+4. After changing `samples.json`, run `python3 -I tools/home/bake.py`: it asks the production classifier (`POST https://console.embra.cloud/v1/migrations/classify`) and stores the answers. The editor on the page calls the same endpoint.
