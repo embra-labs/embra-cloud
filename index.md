@@ -6,7 +6,7 @@ Embra là hosting app và PostgreSQL cho developer và team nhỏ tại Việt N
 
 Bạn đang xây website, web app hoặc API; người viết code cũng là người cấu hình server và deploy. Embra hướng tới việc giảm phần vận hành bạn phải tự nối giữa app và database. Có thể bắt đầu từ frontend rồi thêm backend.
 
-**Cập nhật 14/12/2026:** agent build và deploy qua MCP, production mặc định chờ bạn duyệt; cam kết uptime 99,9% mỗi tháng cho app và database production. Tự đăng ký được: đăng nhập console bằng GitHub (tài khoản từ 30 ngày tuổi) là có workspace dùng thử miễn phí 14 ngày. Giá theo usage: phí tài khoản 49.000đ, mỗi database production 79.000đ, RAM 260.000đ mỗi GiB dùng thật: [bảng giá](https://embra.cloud/bang-gia/).
+**Cập nhật 14/12/2026:** agent build và deploy qua MCP, production mặc định chờ bạn duyệt; cam kết uptime 99,9% mỗi tháng cho app và database production. Tự đăng ký được: đăng nhập console bằng GitHub (tài khoản từ 30 ngày tuổi) là có workspace miễn phí, không hết hạn (3 app, mỗi app một PostgreSQL 500 MB, 500 giờ chạy và 5 GB băng thông mỗi tháng). Giá theo usage: phí tài khoản 49.000đ, mỗi database production 79.000đ, RAM 260.000đ mỗi GiB dùng thật: [bảng giá](https://embra.cloud/bang-gia/).
 
 [Bắt đầu ở đây](https://docs.embra.cloud/bat-dau/bat-dau-nhanh/) · [Hỏi đáp](https://embra.cloud/hoi-dap/) · [Kết nối agent qua MCP](https://docs.embra.cloud/huong-dan/ket-noi-app/) · [Tài liệu](https://docs.embra.cloud/) · [Trạng thái hệ thống](https://status.embra.cloud/) · [Đăng nhập console](https://console.embra.cloud/) · [Engineering](https://embra.cloud/engineering/) · [Bảng giá](https://embra.cloud/bang-gia/) · [Về Embra](https://embra.cloud/ve-embra/) · [Hỗ trợ](https://github.com/embra-labs/.github/blob/main/SUPPORT.md)
 
@@ -18,7 +18,7 @@ Stack: Embra tự build từ source bằng Railpack hoặc Dockerfile. Có hư�
 
 Migration được chấm theo lớp, từ nhẹ tới nặng: A an toàn, C khoá bảng lâu, D không chạy trong transaction, B đổi hoặc xoá data; E (không đọc được) và F (bị cấm) thì Embra không chạy.
 
-App kiểu Supabase (có từ 29/12/2026): Auth, REST, Storage và Realtime của Supabase chạy cạnh PostgreSQL của app, code `supabase-js` giữ nguyên, chỉ đổi địa chỉ API và key; chưa có Edge Functions, GraphQL, Vault, Studio: https://docs.embra.cloud/chuyen-nha/tu-supabase/. Extension dùng được: citext, pg_trgm, pgcrypto, unaccent, uuid-ossp. Chưa có: pgvector (đang làm), PostGIS, Redis/queue, dịch vụ gửi email.
+App kiểu Supabase (có từ 29/12/2026, cần gói trả tiền theo usage): Auth, REST, Storage và Realtime của Supabase chạy cạnh PostgreSQL của app, code `supabase-js` giữ nguyên, chỉ đổi địa chỉ API và key; chưa có Edge Functions, GraphQL, Vault, Studio: https://docs.embra.cloud/chuyen-nha/tu-supabase/. Extension dùng được: citext, pg_trgm, pgcrypto, unaccent, uuid-ossp. Chưa có: pgvector (đang làm), PostGIS, Redis/queue, dịch vụ gửi email.
 
 ## Có thể kiểm chứng ngay
 
@@ -56,9 +56,9 @@ Bạn chịu trách nhiệm code và logic ứng dụng. Hoàng Xuân trực ti�
 
 ## Bắt đầu
 
-1. Đăng nhập [console](https://console.embra.cloud/) bằng GitHub; workspace dùng thử 14 ngày được tạo ngay.
+1. Đăng nhập [console](https://console.embra.cloud/) bằng GitHub; workspace miễn phí được tạo ngay, không cần thẻ.
 2. Deploy theo [Bắt đầu nhanh](https://docs.embra.cloud/bat-dau/bat-dau-nhanh/).
-3. Nạp tiền bằng VietQR trước khi hết dùng thử nếu muốn giữ app ([bảng giá](https://embra.cloud/bang-gia/)). Chưa từng nạp thì hết dùng thử app tạm dừng, dữ liệu giữ 30 ngày rồi bị xoá.
+3. Cần nhiều hơn [hạn mức miễn phí](https://embra.cloud/bang-gia/) thì nạp tiền bằng VietQR, workspace chuyển sang tính theo usage từ ngày nạp.
 
 PostgreSQL có backup offsite, trên object storage tại Hà Nội. File trong bucket chưa có backup. Giá theo usage: phí tài khoản 49.000đ, mỗi database production 79.000đ, RAM 260.000đ mỗi GiB dùng thật, nạp trước bằng VietQR ([bảng giá](https://embra.cloud/bang-gia/)). Máy chủ đặt tại TP.HCM.
 
