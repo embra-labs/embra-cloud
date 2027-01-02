@@ -1,4 +1,5 @@
 [
+ {"slug":"supabase-self-host","kind":"Hướng dẫn","date":"2027-01-02","short":"Supabase self-host trên VPS: cách cài và 4 chỗ dễ sai","desc":"Cổng database lọt qua ufw, key mẫu hết hạn ngày 10/01/2027, link email trỏ về localhost, và bản backup thiếu mà không báo lỗi."},
  {"slug":"webhook-la-gi","kind":"Khái niệm","date":"2027-01-02","short":"Webhook là gì? Khách chuyển 500.000đ, ví cộng 4 triệu","desc":"Một tiệm bánh nhận báo chuyển khoản: tin tới hai lần, app sập giữa chừng, người lạ gửi tin giả."},
  {"slug":"postgresql-la-gi","kind":"Khái niệm","date":"2027-01-02","short":"PostgreSQL là gì? Ngắt điện giữa lúc ghi, xem còn lại gì","desc":"Một app tiệm bánh lưu đơn vào file JSON, làm nó mất đơn, rồi làm lại y hệt với PostgreSQL 19."},
  {"slug":"coolify-hay-dokploy","kind":"So sánh","date":"2026-12-26","short":"Coolify hay Dokploy cho VPS 2 GB: cài cả hai rồi restore thử","desc":"Cùng một app, hai máy giống nhau: RAM, thời gian deploy, request rớt và lần restore bị chặn."},
