@@ -24,18 +24,18 @@ table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.6}th,td{p
 <script src="/engineering/ui.js?v=20270105" defer></script>
 </head>
 <body class="pg-post"><a class="skip" href="#main">Đến nội dung</a><header class="sb"><div class="sx"><a class="sb-brand" href="/" aria-label="Embra, trang chủ"><span class="sb-logo" aria-hidden="true"><svg viewBox="13.5 8 37 40" aria-hidden="true" focusable="false"><path fill="currentColor" d="M25.5 8L30.5 8L29.5 12L50.5 12L48.5 20L30.5 20L29.5 24L42.5 24L40.5 32L27.5 32L26.5 36L44.5 36L43.5 40L38.5 44L21.5 44L20.5 48L15.5 48L16.5 44L13.5 44L20.5 16L21.5 12L24.5 12Z"/></svg></span>Embra</a><nav class="sb-links" aria-label="Chính"><a href="/bang-gia/">Bảng giá</a><a href="/so-sanh/">So sánh</a><a href="/engineering/" aria-current="page">Engineering</a><a href="https://docs.embra.cloud/">Tài liệu</a><a href="/hoi-dap/">Hỏi đáp</a></nav><span class="sb-sp"></span><a class="sb-lang" href="/en/" hreflang="en" lang="en">English</a><a class="sb-btn line sb-login" href="https://console.embra.cloud/">Đăng nhập</a><a class="sb-btn dark" href="https://console.embra.cloud/">Dùng thử</a><button class="sb-menu" type="button" aria-expanded="false" aria-controls="sb-drop" aria-label="Menu"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 5h12M2 11h12"/></svg></button></div><div class="sb-drop" id="sb-drop"><a href="/bang-gia/">Bảng giá</a><a href="/so-sanh/">So sánh</a><a href="/engineering/">Engineering</a><a href="https://docs.embra.cloud/">Tài liệu</a><a href="/hoi-dap/">Hỏi đáp</a><a href="https://console.embra.cloud/">Đăng nhập</a><a href="/en/" hreflang="en" lang="en">English</a></div></header>
-<main id="main"><header class="p-head"><div><p class="kicker"><a href="/engineering/">Engineering</a> / <a href="/engineering/#huong-dan">Hướng dẫn</a></p><h1>Supabase <span style="white-space:nowrap">self-host</span> trên VPS: cách cài và 4 chỗ dễ sai</h1><p class="byline"><em>Hoàng Xuân · 02/01/2027 · Khoảng 11 phút đọc.</em></p></div><div class="p-art"><img src="/engineering/art/supabase-self-host.svg?v=20270105" width="640" height="360" alt=""></div></header>
+<main id="main"><header class="p-head"><div><p class="kicker"><a href="/engineering/">Engineering</a> / <a href="/engineering/#huong-dan">Hướng dẫn</a></p><h1>Supabase <span style="white-space:nowrap">self-host</span> trên VPS: cách cài và 4 chỗ dễ sai</h1><p class="byline"><em>Hoàng Xuân · 02/01/2027 · Khoảng 15 phút đọc.</em></p></div><div class="p-art"><img src="/engineering/art/supabase-self-host.svg?v=20270105" width="640" height="360" alt=""></div></header>
 <article>
-<aside class="key-points" aria-label="Kết luận chính"><p class="kp-title">Kết luận chính</p><ul><li>Máy 4 GB RAM là mức để bắt đầu. Lúc chưa có ai dùng, cả máy đã hết khoảng 1,6 GB.</li><li>Bộ file của Supabase mở cổng database ra internet, và <code>ufw</code>, firewall của Ubuntu, không chặn được. Bạn sửa ba dòng trước khi bật.</li><li>Server cài bằng key mẫu sẽ lỗi từ 6 giờ sáng ngày 10/01/2027, mà trước hay sau giờ đó người lạ đều vào được. <a href="#server-cu-con-dung-key-mau">Cách kiểm và đổi</a> ở bên dưới.</li><li>Quên sửa <code>SITE_URL</code>, link xác nhận trong email sẽ đưa khách về <code>localhost</code>.</li><li>Lệnh backup của Supabase bỏ sót luật phân quyền của kho file và trigger trên bảng user. Restore xong không có lỗi nào báo.</li></ul></aside>
-<p>Self-host Supabase là tự cài nó lên VPS của bạn, bằng bộ file Docker mà Supabase đưa sẵn. Tải về và bật lên mất chừng năm phút. Lâu hơn là mấy việc quanh nó: đóng cổng, bật HTTPS, gửi mail, backup.</p>
-<p>Ngày 02/01/2027 mình cài bản v0.8.7 lên một máy ảo Ubuntu 24.04 có 2 CPU và 4 GB RAM, đúng mức thấp nhất Supabase ghi. Để có cái mà thử, mình tạo bảng đơn hàng cho một tiệm bánh, một khách tên Lan và vài file tải lên, rồi thử từng chỗ mình nghĩ sẽ vướng.</p>
+<aside class="key-points" aria-label="Kết luận chính"><p class="kp-title">Kết luận chính</p><ul><li>4 GB RAM là mức để bắt đầu. Lúc chưa có ai dùng, cả máy đã hết khoảng 1,6 GB.</li><li>Bộ file của Supabase mở cổng database ra internet, mà <code style="white-space:nowrap">ufw</code>, firewall của Ubuntu, lại không chặn được. Bạn đóng cổng trước rồi hãy bật.</li><li>Server cài mà không tạo key riêng sẽ lỗi từ 6 giờ sáng ngày 10/01/2027, và trước hay sau giờ đó người lạ đều vào được. <a href="#server-cu-con-dung-key-mau">Cách kiểm và đổi</a> nằm ở bên dưới.</li><li>Quên sửa <code style="white-space:nowrap">SITE_URL</code> thì link xác nhận trong email sẽ đưa khách về <code style="white-space:nowrap">localhost</code>.</li><li>Lệnh backup của Supabase bỏ sót policy của Storage và trigger trên bảng user, và lúc restore cũng không báo lỗi gì.</li></ul></aside>
+<p>Self-host Supabase là tự cài nó lên VPS của bạn, bằng bộ file Docker mà Supabase đưa sẵn. Tải về rồi bật lên chỉ mất chừng năm phút, còn mất thời gian hơn là mấy việc quanh nó như đóng cổng, bật HTTPS, gửi mail và backup.</p>
+<p>Ngày 02/01/2027 mình cài bản v0.8.7 lên một máy ảo Ubuntu 24.04 có 2 CPU và 4 GB RAM, đúng mức thấp nhất mà Supabase ghi. Để có cái mà thử, mình tạo bảng đơn hàng cho một tiệm bánh, thêm một khách tên Lan với vài file tải lên. Thử xong mình thấy có bốn chỗ dễ sai nhất, là cổng database, key mẫu, link trong email và bản backup.</p>
 <h2 id="may-can-bao-nhieu-ram">Máy cần bao nhiêu RAM?</h2>
-<p>Supabase ghi mức tối thiểu là <a href="https://supabase.com/docs/guides/self-hosting/docker">4 GB RAM, 2 CPU và 40 GB ổ SSD</a>, thoải mái hơn là 8 GB RAM, 4 CPU và 80 GB. Máy ảo của mình lúc chưa có ai dùng đã hết khoảng 1,6 GB RAM, tính cả Ubuntu và Docker, và phần tải về tốn gần 9 GB đĩa. Mình chưa thử lúc đông người dùng, nên cứ coi 4 GB là mức để bắt đầu thôi.</p>
-<p>Nó nặng vì Supabase là nhiều phần mềm ghép lại, mỗi phần chạy trong một container riêng:</p>
-<figure class="ram"><table><caption>RAM lúc không có ai gọi vào</caption><tbody><tr><th scope="row"><code>studio</code><span>trang quản trị</span></th><td><i style="--v:1.000"></i><b>304 MB</b></td></tr><tr><th scope="row"><code>realtime</code><span>báo cho trình duyệt khi dữ liệu đổi</span></th><td><i style="--v:0.641"></i><b>195 MB</b></td></tr><tr><th scope="row"><code>supavisor</code><span>gom kết nối vào database</span></th><td><i style="--v:0.562"></i><b>171 MB</b></td></tr><tr><th scope="row"><code>storage</code><span>chứa file</span></th><td><i style="--v:0.526"></i><b>160 MB</b></td></tr><tr><th scope="row"><code>db</code><span>PostgreSQL 17, chứa mọi dữ liệu</span></th><td><i style="--v:0.421"></i><b>128 MB</b></td></tr><tr><th scope="row"><code>meta</code><span>đọc cấu trúc database cho studio</span></th><td><i style="--v:0.349"></i><b>106 MB</b></td></tr><tr><th scope="row"><code>functions</code><span>chạy Edge Functions</span></th><td><i style="--v:0.112"></i><b>34 MB</b></td></tr><tr><th scope="row"><code>api-gw</code><span>cổng vào chung</span></th><td><i style="--v:0.062"></i><b>19 MB</b></td></tr><tr><th scope="row"><code>imgproxy</code><span>thu nhỏ ảnh</span></th><td><i style="--v:0.059"></i><b>18 MB</b></td></tr><tr><th scope="row"><code>rest</code><span>biến bảng thành API</span></th><td><i style="--v:0.049"></i><b>15 MB</b></td></tr><tr><th scope="row"><code>auth</code><span>đăng ký, đăng nhập</span></th><td><i style="--v:0.030"></i><b>9 MB</b></td></tr></tbody></table><figcaption>Đo bằng <code>docker stats</code> ngày 02/01/2027, cộng lại khoảng 1,2 GB.</figcaption></figure>
-<p>App không dùng tới realtime, storage, imgproxy hay functions thì bạn xoá các phần đó khỏi <code>docker-compose.yml</code> rồi chạy <code>sh run.sh start</code>. Bỏ cả bốn thì máy ảo của mình giảm từ 1.752 xuống 1.252 MB. Còn studio nặng nhất nhưng chỉ cần lúc bạn vào quản trị, bình thường cứ tắt bằng <code>docker compose stop studio</code>, API với đăng nhập vẫn chạy.</p>
+<p>Supabase ghi mức tối thiểu là <a href="https://supabase.com/docs/guides/self-hosting/docker">4 GB RAM, 2 CPU và 40 GB ổ SSD</a>, còn muốn thoải mái thì 8 GB RAM, 4 CPU và 80 GB. Máy ảo của mình lúc chưa có ai dùng đã hết khoảng 1,6 GB RAM, tính cả Ubuntu và Docker, và phần tải về tốn gần 9 GB đĩa. Mình chưa thử lúc đông người dùng, nên cứ coi 4 GB là mức để bắt đầu thôi.</p>
+<p>Supabase nặng vì nó gồm nhiều phần mềm ghép lại, mỗi phần chạy trong một container riêng:</p>
+<figure class="ram"><table><caption>RAM lúc không có ai gọi vào</caption><tbody><tr><th scope="row"><code style="white-space:nowrap">studio</code><span>trang quản trị</span></th><td><i style="--v:1.000"></i><b>304 MB</b></td></tr><tr><th scope="row"><code style="white-space:nowrap">realtime</code><span>báo cho trình duyệt khi dữ liệu đổi</span></th><td><i style="--v:0.641"></i><b>195 MB</b></td></tr><tr><th scope="row"><code style="white-space:nowrap">supavisor</code><span>gom kết nối vào database</span></th><td><i style="--v:0.562"></i><b>171 MB</b></td></tr><tr><th scope="row"><code style="white-space:nowrap">storage</code><span>chứa file</span></th><td><i style="--v:0.526"></i><b>160 MB</b></td></tr><tr><th scope="row"><code style="white-space:nowrap">db</code><span>PostgreSQL 17, chứa mọi dữ liệu</span></th><td><i style="--v:0.421"></i><b>128 MB</b></td></tr><tr><th scope="row"><code style="white-space:nowrap">meta</code><span>đọc cấu trúc database cho studio</span></th><td><i style="--v:0.349"></i><b>106 MB</b></td></tr><tr><th scope="row"><code style="white-space:nowrap">functions</code><span>chạy Edge Functions</span></th><td><i style="--v:0.112"></i><b>34 MB</b></td></tr><tr><th scope="row"><code style="white-space:nowrap">api-gw</code><span>cổng vào chung</span></th><td><i style="--v:0.062"></i><b>19 MB</b></td></tr><tr><th scope="row"><code style="white-space:nowrap">imgproxy</code><span>thu nhỏ ảnh</span></th><td><i style="--v:0.059"></i><b>18 MB</b></td></tr><tr><th scope="row"><code style="white-space:nowrap">rest</code><span>biến bảng thành API</span></th><td><i style="--v:0.049"></i><b>15 MB</b></td></tr><tr><th scope="row"><code style="white-space:nowrap">auth</code><span>đăng ký, đăng nhập</span></th><td><i style="--v:0.030"></i><b>9 MB</b></td></tr></tbody></table><figcaption>Đo bằng <code style="white-space:nowrap">docker stats</code> ngày 02/01/2027, cộng lại khoảng 1,2 GB.</figcaption></figure>
+<p>Phần nào app không dùng thì bạn bỏ bớt được, cách làm mình ghi ở <a href="#bot-ram">cuối mục Cài</a>.</p>
 <h2 id="cai-supabase-bang-docker">Cài Supabase bằng Docker</h2>
-<p>VPS cần có sẵn Docker, <code>git</code> và <code>jq</code>. Bạn chạy lần lượt:</p>
+<p>VPS cần có sẵn <a href="https://docs.docker.com/engine/install/ubuntu/">Docker</a>, <code style="white-space:nowrap">git</code> và <code style="white-space:nowrap">jq</code>. Nếu không đăng nhập bằng root, bạn <a href="https://docs.docker.com/engine/install/linux-postinstall/">thêm user vào nhóm <code style="white-space:nowrap">docker</code></a> trước, vì mấy script bên dưới tự gọi <code style="white-space:nowrap">docker</code>. Xong bạn SSH vào VPS rồi chạy lần lượt:</p>
 <pre><code class="language-sh">git clone --filter=blob:none --no-checkout --depth 1 \
   --branch self-hosted/v0.8.7 https://github.com/supabase/supabase
 cd supabase
@@ -47,104 +47,153 @@ printf 'ref=self-hosted/v0.8.7\n' &gt; .supabase-version
 sh utils/generate-keys.sh --update-env
 sh utils/add-new-auth-keys.sh --update-env
 docker compose pull</code></pre>
-<p>Hai dòng <code>utils/</code> tạo key và mật khẩu riêng cho server của bạn, đừng bỏ qua dòng nào. File <code>.supabase-version</code> ghi lại bản đang cài, để sau này lệnh nâng bản biết mà so.</p>
+<p>Hai dòng <code style="white-space:nowrap">utils/</code> tạo key và mật khẩu riêng cho server của bạn, nên đừng bỏ qua dòng nào. Còn file <code style="white-space:nowrap">.supabase-version</code> ghi lại bản đang cài, để sau này lệnh nâng bản biết mà so. Từ đây trở đi, lệnh nào bạn cũng chạy trong thư mục <code style="white-space:nowrap">supabase-project</code>.</p>
+<p>Supabase còn có một <a href="https://supabase.com/docs/guides/self-hosting/docker">script cài nhanh</a>, tự tạo key và đặt mật khẩu giùm bạn. Mình làm tay để thấy từng bước nên chưa thử script đó.</p>
 <h3 id="dong-cong-truoc-khi-bat">Đóng cổng trước khi bật</h3>
-<p>Khoan hãy bật. Bộ file này mở ba cổng 5432, 6543 và 8000 trên mọi địa chỉ mạng của máy, trong đó 5432 với 6543 dẫn thẳng vào database. Bạn có bật <code>ufw</code> cũng không ăn thua, vì <a href="https://docs.docker.com/engine/network/packet-filtering-firewalls/#docker-and-ufw">cổng do Docker mở đi vòng qua <code>ufw</code></a>.</p>
-<p>Mình thử đúng chuyện đó. Mình cho <code>ufw</code> chỉ mở cổng 22, rồi đứng ở laptop, ngoài máy ảo, gõ vào từng cổng. Cả ba vẫn trả lời, trong khi một web server chạy ngoài Docker ở cổng 443 bị chặn ngay.</p>
-<p>Cách chữa là thêm <code>127.0.0.1:</code> vào trước số cổng, nghĩa là chỉ chính máy đó mới gọi vào được. Trong <code>docker-compose.yml</code> có ba dòng phải sửa:</p>
-<pre><code class="language-yaml"># ở service api-gw
-- 127.0.0.1:${API_GW_HTTP_PORT:-${KONG_HTTP_PORT:-8000}}:8000/tcp
-# ở service supavisor
+<p>Khoan hãy bật. Bộ file này mở ba cổng 5432, 6543 và 8000 ra mọi địa chỉ mạng của máy, trong đó 5432 với 6543 dẫn thẳng vào database. Bạn có bật <code style="white-space:nowrap">ufw</code> cũng không ăn thua, vì <a href="https://docs.docker.com/engine/network/packet-filtering-firewalls/#docker-and-ufw">cổng do Docker mở đi vòng qua <code style="white-space:nowrap">ufw</code></a>.</p>
+<p>Mình thử đúng chuyện đó. Mình cho <code style="white-space:nowrap">ufw</code> chỉ mở cổng 22, rồi từ laptop ở ngoài thử nối vào từng cổng. Cả ba đều trả lời, trong khi một web server chạy ngoài Docker ở cổng 443 bị chặn.</p>
+<p>Cách chữa là thêm <code style="white-space:nowrap">127.0.0.1:</code> vào trước số cổng, nghĩa là chỉ chính cái máy đó mới gọi vào được. Lệnh này sửa giùm bạn trong <code style="white-space:nowrap">docker-compose.yml</code>:</p>
+<pre><code class="language-sh">sed -i -E 's/^( *- )((\$\{(API_GW_HTTP_PORT|KONG_HTTP_PORT|KONG_HTTPS_PORT|POSTGRES_PORT|POOLER_PROXY_PORT_TRANSACTION)\b|4000:4000).*)/\1127.0.0.1:\2/' docker-compose.yml</code></pre>
+<p>Sửa xong, ba dòng đó trông như vầy:</p>
+<pre><code class="language-yaml">- 127.0.0.1:${API_GW_HTTP_PORT:-${KONG_HTTP_PORT:-8000}}:8000/tcp
 - 127.0.0.1:${POSTGRES_PORT}:5432
 - 127.0.0.1:${POOLER_PROXY_PORT_TRANSACTION}:6543</code></pre>
-<figure><a class="zoom" href="assets/cong.png" target="_blank" rel="noopener" title="Mở ảnh cỡ gốc"><picture><source media="(max-width:600px)" srcset="assets/cong-m.png" width="350" height="574"><img src="assets/cong.png" width="720" height="310" alt="Bên trái, bộ file gốc: ufw chỉ cho cổng 22 nhưng 5432, 6543 và 8000 vẫn vào được từ ngoài, còn web server ngoài Docker ở cổng 443 bị chặn. Bên phải, sau khi thêm 127.0.0.1: 5432, 6543 và 8000 chỉ mở trong máy, từ ngoài không vào được" loading="lazy"></picture></a><figcaption>Gõ từ laptop vào máy ảo, trước và sau khi sửa ba dòng.</figcaption></figure>
-<p>Sửa xong mình gõ lại, cả ba cổng đều không vào được nữa, tắt luôn <code>ufw</code> cũng vậy. Docker cũ hơn bản 28 vẫn để <a href="https://docs.docker.com/engine/network/port-publishing/">máy cùng mạng nội bộ</a> gọi vào được, nên bạn nâng Docker luôn cho chắc.</p>
-<p>Giờ mới bật:</p>
-<pre><code class="language-sh">docker compose up -d --wait</code></pre>
+<p>Giờ mới bật, rồi kiểm lại cổng:</p>
+<pre><code class="language-sh">docker compose up -d --wait
+ss -ltn | grep -E ':(5432|6543|8000) '</code></pre>
+<p>Dòng nào cũng phải là <code style="white-space:nowrap">127.0.0.1</code>. Lần bật đầu tiên, máy mình hay dừng với câu <code>container supabase-storage is unhealthy</code>, chỉ là nó khởi động chậm thôi, chờ nửa phút rồi gõ lại lệnh đầu là được.</p>
+<figure><a class="zoom" href="assets/cong.png" target="_blank" rel="noopener" title="Mở ảnh cỡ gốc"><picture><source media="(max-width:600px)" srcset="assets/cong-m.png" width="350" height="574"><img src="assets/cong.png" width="720" height="310" alt="Bên trái, bộ file gốc: ufw chỉ cho cổng 22 nhưng 5432, 6543 và 8000 vẫn vào được từ ngoài, còn web server ngoài Docker ở cổng 443 bị chặn. Bên phải, sau khi thêm 127.0.0.1: 5432, 6543 và 8000 chỉ mở trong máy, từ ngoài không vào được" loading="lazy"></picture></a><figcaption>Thử nối từ laptop vào máy ảo, trước và sau khi sửa ba dòng.</figcaption></figure>
+<p>Mình thử lại từ ngoài, cả ba cổng đều không vào được nữa, mà tắt luôn <code style="white-space:nowrap">ufw</code> cũng vậy. Có điều Docker cũ hơn bản 28 vẫn để <a href="https://docs.docker.com/engine/network/port-publishing/">máy cùng mạng nội bộ</a> gọi vào được, nên bạn nâng Docker luôn cho chắc.</p>
 <h3 id="mo-trang-quan-tri">Mở trang quản trị</h3>
-<p>Cổng 8000 giờ chỉ mở trong VPS, nên bạn nối tạm từ máy của mình bằng SSH:</p>
+<p>Cổng 8000 giờ chỉ mở trong VPS, nên bạn mở thêm một cửa sổ trên laptop rồi nối vào bằng SSH:</p>
 <pre><code class="language-sh">ssh -L 8000:127.0.0.1:8000 user@ip-vps</code></pre>
-<p>Cứ để cửa sổ đó chạy, rồi mở <code>localhost:8000</code> trên trình duyệt. Tên đăng nhập và mật khẩu là <code>DASHBOARD_USERNAME</code> với <code>DASHBOARD_PASSWORD</code> trong file <code>.env</code>.</p>
-<p>Supabase còn có một <a href="https://supabase.com/docs/guides/self-hosting/docker">script cài nhanh</a>, tự tạo key và đặt mật khẩu giùm. Mình làm tay để thấy từng bước, nên chưa thử script đó.</p>
+<p>Cứ để cửa sổ đó chạy, rồi mở <code style="white-space:nowrap">localhost:8000</code> trên trình duyệt. Tên đăng nhập với mật khẩu là hai dòng <code style="white-space:nowrap">DASHBOARD_USERNAME</code> và <code style="white-space:nowrap">DASHBOARD_PASSWORD</code> trong file <code style="white-space:nowrap">.env</code> trên VPS.</p>
+<h3 id="bot-ram">Bớt RAM</h3>
+<p>App không dùng tới realtime, storage, imgproxy hay functions thì bạn xoá mấy phần đó khỏi <code style="white-space:nowrap">docker-compose.yml</code>, rồi chạy <code style="white-space:nowrap">sh run.sh start</code>. Mình bỏ cả bốn, máy ảo bớt được khoảng 350 tới 500 MB, tuỳ lần đo.</p>
+<p>Còn studio là phần nặng nhất mà chỉ cần lúc bạn vào trang quản trị, nên bình thường cứ tắt bằng <code>docker compose stop studio</code>. API với đăng nhập vẫn chạy, và lần sau bạn chạy <code style="white-space:nowrap">up</code> là nó bật lại.</p>
 <h2 id="mo-cho-nguoi-khac-dung">Mở cho người khác dùng</h2>
 <h3 id="https">HTTPS</h3>
-<p>Supabase có sẵn cấu hình cho Caddy, một web server tự xin chứng chỉ HTTPS. Bạn trỏ tên miền về VPS, mở cổng 80 và 443, rồi <a href="https://supabase.com/docs/guides/self-hosting/self-hosted-proxy-https">sửa bốn dòng</a> trong <code>.env</code>:</p>
+<p>Supabase có sẵn cấu hình cho Caddy, một web server tự xin chứng chỉ HTTPS. Bạn trỏ tên miền về VPS, và nếu nhà cung cấp có firewall riêng, bạn mở cổng 80 với 443 ở đó. Sau đó bạn <a href="https://supabase.com/docs/guides/self-hosting/self-hosted-proxy-https">sửa ba dòng</a> này trong <code style="white-space:nowrap">.env</code>:</p>
 <pre><code class="language-sh">PROXY_DOMAIN=sb.tenmien.vn
 SUPABASE_PUBLIC_URL=https://sb.tenmien.vn
-API_EXTERNAL_URL=https://sb.tenmien.vn/auth/v1
-SITE_URL=https://tenmien.vn</code></pre>
-<p>Dòng cuối là địa chỉ app của bạn. Mình thử để nguyên nó, link xác nhận trong email trỏ về <code>localhost:3000</code>, tức là máy của chính người bấm. Sửa xong bạn chạy:</p>
+API_EXTERNAL_URL=https://sb.tenmien.vn/auth/v1</code></pre>
+<p>Rồi bật Caddy:</p>
 <pre><code class="language-sh">sh run.sh config add caddy
 sh run.sh start</code></pre>
-<p>Từ đây mọi thứ đi qua cổng 443, kể cả trang quản trị, nên giữ kỹ mật khẩu của nó. Mình thử bằng một tên miền nội bộ, phần xin chứng chỉ thật mình chưa kiểm.</p>
+<p>Từ lúc này mọi thứ đi qua cổng 443, kể cả trang quản trị, nên bạn giữ kỹ mật khẩu của nó. Mình thử bằng một tên miền nội bộ, còn phần xin chứng chỉ thật thì mình chưa kiểm.</p>
 <h3 id="email">Email</h3>
-<p>Mình đăng ký thử một tài khoản, lỗi ngay:</p>
+<p>Chỗ dễ quên nhất ở đây là dòng <code style="white-space:nowrap">SITE_URL</code>, tức là địa chỉ app của bạn. Mình thử để nguyên giá trị mẫu, và link xác nhận trong email đưa người bấm về <code style="white-space:nowrap">localhost:3000</code>, tức là máy của chính họ. Bạn sửa nó trong <code style="white-space:nowrap">.env</code>:</p>
+<pre><code class="language-sh">SITE_URL=https://tenmien.vn</code></pre>
+<p>Còn để gửi được mail, bạn cần một dịch vụ gửi mail. File mẫu trỏ tới một server mail không có thật, nên mình đăng ký thử một tài khoản là lỗi ngay:</p>
 <pre><code class="language-">Error sending confirmation email</code></pre>
-<p>File mẫu trỏ tới một server mail không có thật. Bạn cần một dịch vụ gửi mail, điền mấy dòng <code>SMTP_…</code> trong <code>.env</code>, rồi chạy lại <code>docker compose up -d --wait</code>.</p>
+<p>Bạn điền mấy dòng <code style="white-space:nowrap">SMTP_…</code> trong <code style="white-space:nowrap">.env</code> theo dịch vụ bạn dùng, rồi chạy lại <code>docker compose up -d --wait</code>. Mình thử với một máy nhận mail giả và thấy link đã trỏ đúng, còn gửi mail thật thì mình chưa thử.</p>
 <h3 id="noi-app-vao">Nối app vào</h3>
 <pre><code class="language-js">import { createClient } from '@supabase/supabase-js'
 
-const supabase = createClient('https://sb.tenmien.vn', 'sb_publishable_…')</code></pre>
-<p>Key đó là dòng <code>SUPABASE_PUBLISHABLE_KEY</code> trong <code>.env</code>. Nó nằm trong app, ai cũng xem được, và chỉ làm được những gì luật phân quyền của bạn cho phép. Còn <code>SUPABASE_SECRET_KEY</code> bỏ qua mọi luật, bạn chỉ để nó trên server.</p>
+const supabase = createClient(
+  'https://sb.tenmien.vn',
+  'sb_publishable_…'
+)</code></pre>
+<p>Key đó là dòng <code style="white-space:nowrap">SUPABASE_PUBLISHABLE_KEY</code> trong <code style="white-space:nowrap">.env</code>. Nó nằm trong app nên ai cũng xem được, và nó chỉ làm được những gì luật phân quyền của bạn cho phép. Luật này tên đầy đủ là Row Level Security, hay gọi tắt là RLS. Còn <code style="white-space:nowrap">SUPABASE_SECRET_KEY</code> bỏ qua hết RLS, nên bạn chỉ để nó trên server.</p>
+<p>Bảng mới tạo bằng SQL chưa gọi được ngay, API sẽ báo <code>permission denied for table</code>. Bạn cấp quyền cho nó trước, ví dụ:</p>
+<pre><code class="language-sql">grant select, insert on public.don to authenticated;</code></pre>
 <h2 id="server-cu-con-dung-key-mau">Server cũ còn dùng key mẫu?</h2>
-<p>Phần này dành cho server đã cài từ trước mà bỏ qua bước tạo key. Bỏ qua cũng không có lỗi gì, nên rất dễ không để ý. Lúc đó key và mật khẩu của bạn là bộ có sẵn trong <code>.env.example</code>, ai cũng xem được trên GitHub. Bạn kiểm bằng lệnh này:</p>
-<pre><code class="language-sh">grep '^ANON_KEY=' .env | cut -d. -f2 | tr '_-' '/+' | base64 -d 2&gt;/dev/null</code></pre>
-<p>Có chữ <code>supabase-demo</code> là key mẫu. Key riêng chỉ ghi <code>supabase</code>.</p>
-<p>Cầm <code>SERVICE_ROLE_KEY</code> mẫu gọi vào API, mình đọc được đơn của mọi khách trong bảng, dù bảng đã bật luật ai chỉ xem được đơn của người đó. Cầm mật khẩu database mẫu, mình vào thẳng cổng 5432 từ ngoài máy ảo và đọc được cả bảng user.</p>
-<p>Hai key mẫu còn có hạn dùng. Mình chỉnh đồng hồ máy ảo tới đúng lúc đó:</p>
-<pre><code class="language-">05:59 ngày 10/01/2027  200
-06:01 ngày 10/01/2027  401  JWT expired</code></pre>
-<p>Sau 6 giờ sáng, giờ Việt Nam, trang chưa đăng nhập, Realtime và code phía server đều lỗi. Người đang đăng nhập vẫn đọc được dữ liệu, nên app lúc được lúc không, rất khó đoán. Mà key hết hạn rồi server cũng không an toàn hơn. <code>JWT_SECRET</code> mẫu vẫn công khai, mình lấy nó tự ký một key mới và lại đọc được hết.</p>
-<p>Cách đổi:</p>
-<ol><li>Chép <code>.env</code> ra một chỗ khác, phòng khi sửa hỏng.</li><li>Chạy <code>sh utils/generate-keys.sh</code>, trả lời N khi nó hỏi. Nó in ra một bộ mới mà chưa ghi gì.</li><li>Chép sáu dòng từ bộ đó vào <code>.env</code>: <code>JWT_SECRET</code>, <code>ANON_KEY</code>, <code>SERVICE_ROLE_KEY</code>, <code>DASHBOARD_PASSWORD</code>, <code>S3_PROTOCOL_ACCESS_KEY_ID</code> và <code>S3_PROTOCOL_ACCESS_KEY_SECRET</code>. Các dòng khác để nguyên.</li><li>Chạy <code>sh utils/db-passwd.sh</code>, trả lời y. Lệnh này đổi mật khẩu trong database lẫn trong <code>.env</code>.</li><li>Chạy <code>sh utils/add-new-auth-keys.sh --update-env</code> để tạo key kiểu mới, loại bắt đầu bằng <code>sb_</code>. Server đã có key kiểu này cũng phải chạy lại, không thì key mới bị từ chối.</li><li>Chạy <code>docker compose up -d --wait</code>, rồi đóng ba cổng như ở trên nếu bạn chưa làm.</li></ol>
-<p>Xong bạn đưa key mới vào app và deploy lại. Khách đang đăng nhập không phải đăng nhập lại, app tự lấy được phiên mới.</p>
-<p>Có một lệnh đừng gõ trên server đang có dữ liệu, là <code>generate-keys.sh --update-env</code>. Mình gõ thử, nó đổi một lúc 14 giá trị, có cả mật khẩu database, trong khi database vẫn giữ mật khẩu cũ. Đăng nhập với API chết cả hai. Lỡ gõ rồi vẫn cứu được, bạn chép <code>.env.old</code> đè lên <code>.env</code> rồi bật lại. Chỉ cứu được một lần thôi, gõ lần nữa là <code>.env.old</code> cũng bị ghi đè.</p>
+<p>Phần này dành cho server đã cài từ trước mà lúc đó bỏ qua bước tạo key. Bỏ qua mà mọi thứ vẫn chạy bình thường, nên rất dễ không để ý. Nhưng key và mật khẩu lúc đó là bộ có sẵn trong <code style="white-space:nowrap">.env.example</code>, ai lên GitHub cũng xem được.</p>
+<p>Bạn đứng trong thư mục có file <code style="white-space:nowrap">.env</code> rồi chạy hai lệnh này:</p>
+<pre><code class="language-sh">grep '^ANON_KEY=' .env | cut -d. -f2 | tr '_-' '/+' | base64 -d 2&gt;/dev/null; echo
+grep -E '=(your-super-secret|this_password_is)' .env | cut -d= -f1</code></pre>
+<p>Lệnh đầu hiện chữ <code style="white-space:nowrap">supabase-demo</code> là bạn đang dùng key mẫu, còn key riêng chỉ ghi <code style="white-space:nowrap">supabase</code>. Lệnh sau in ra tên những dòng còn giữ mật khẩu mẫu, không in gì là ổn.</p>
+<h3 id="key-mau-nguy-hiem-toi-dau">Key mẫu nguy hiểm tới đâu</h3>
+<p>Mình cầm <code style="white-space:nowrap">SERVICE_ROLE_KEY</code> mẫu gọi vào API và đọc được đơn của mọi khách, dù bảng đã bật RLS để mỗi người chỉ xem được đơn của mình. Còn cầm mật khẩu database mẫu, mình vào thẳng cổng 5432 từ ngoài máy ảo, đọc được cả bảng user, và dùng được luôn tài khoản có quyền cao nhất.</p>
+<p>Hai key mẫu còn có hạn dùng nữa. Mình chỉnh đồng hồ máy ảo tới đúng lúc đó:</p>
+<pre><code class="language-">10/01/2027 05:59  200
+10/01/2027 06:01  401 JWT expired</code></pre>
+<p>Sau 6 giờ sáng, giờ Việt Nam, khách chưa đăng nhập sẽ không xem được gì, Realtime với code phía server cũng lỗi. Nhưng người đang đăng nhập thì vẫn đọc được dữ liệu, nên app lúc được lúc không, rất khó đoán. Mà key hết hạn rồi, server cũng không an toàn hơn, vì <code style="white-space:nowrap">JWT_SECRET</code> mẫu vẫn công khai. Mình lấy nó tự ký một key mới rồi lại đọc được hết.</p>
+<h3 id="cach-doi">Cách đổi</h3>
+<p>Mình thử cách này trên bản 0.8.7. Nếu server cài trước tháng 3/2026 thì bạn xem <a href="#server-cai-truoc-thang-3-2026">phần dưới</a> trước đã. Bạn <a href="#backup-roi-restore-thu">backup</a> trước, chọn lúc vắng khách, rồi chạy:</p>
+<pre><code class="language-sh">cp .env ~/env.truoc-khi-doi
+sh utils/generate-keys.sh --update-env
+sh utils/add-new-auth-keys.sh --update-env</code></pre>
+<p>Ba lệnh này mới chỉ sửa file, app vẫn chạy bình thường. Bạn chưa <a href="#dong-cong-truoc-khi-bat">đóng cổng</a> thì chạy luôn lệnh <code style="white-space:nowrap">sed</code> ở trên. Xong hết rồi mới tới hai lệnh cuối, và bạn chạy từng lệnh một. Lệnh này đổi mật khẩu ngay trong database:</p>
+<pre><code class="language-sh">sh utils/db-passwd.sh</code></pre>
+<p>Nó hỏi thì bạn trả lời <code style="white-space:nowrap">y</code>. Thấy chữ <code style="white-space:nowrap">Success</code> là bật lại liền, vì đăng nhập đã ngừng từ lúc đó:</p>
+<pre><code class="language-sh">docker compose up -d --wait</code></pre>
+<p>Cả hai lệnh mất khoảng nửa phút, trong lúc đó API không trả lời. Chạy xong, mình thử lại từ ngoài bằng key mẫu, mật khẩu mẫu và key tự ký, cái nào cũng bị từ chối, còn dữ liệu với file vẫn đủ.</p>
+<p>Bạn đừng bỏ qua <code style="white-space:nowrap">db-passwd.sh</code>. Mình thử bỏ nó, lúc đó <code style="white-space:nowrap">.env</code> có mật khẩu mới mà database vẫn giữ mật khẩu cũ, thế là API với đăng nhập chết cả hai. Còn chạy nó rồi thì đừng chép <code style="white-space:nowrap">.env</code> cũ về nữa, cũng lệch mật khẩu y như vậy. Lỡ hỏng ở bước nào, cứ chạy lại hai lệnh cuối là server sống lại, mình thử rồi.</p>
+<p>Đổi xong còn ba việc:</p>
+<ul><li><strong>App:</strong> bạn đưa key mới vào rồi deploy lại. Phần nào nối thẳng vào database, như Prisma hay script backup, cũng phải đổi mật khẩu.</li><li><strong>Khách đang đăng nhập:</strong> họ không phải gõ lại mật khẩu, nhưng app sẽ báo lỗi <code style="white-space:nowrap">PGRST301</code> cho tới lúc nó lấy phiên mới, có thể gần một giờ. Muốn khỏi ngay thì bạn cho app gọi <code>supabase.auth.refreshSession()</code> một lần khi gặp lỗi đó.</li><li><strong>Dấu vết lạ:</strong> nếu server từng mở cổng với mật khẩu mẫu, bạn xem trong database có role, trigger hay function nào lạ không. Đổi key không gỡ được mấy thứ đó, nên nếu thấy thì bạn dựng lại ở máy mới.</li></ul>
+<h3 id="server-cai-truoc-thang-3-2026">Server cài trước tháng 3/2026</h3>
+<p>Mấy bản này có thể thiếu script, nên bạn tải về từ bản 0.8.7:</p>
+<pre><code class="language-sh">mkdir -p utils
+for f in generate-keys db-passwd add-new-auth-keys; do
+  curl -fsSL -o utils/$f.sh https://raw.githubusercontent.com/supabase/supabase/self-hosted/v0.8.7/docker/utils/$f.sh
+done
+grep -c SUPABASE_PUBLISHABLE_KEY docker-compose.yml</code></pre>
+<p>Dòng cuối ra <code style="white-space:nowrap">0</code> là bản của bạn chưa có loại key <code style="white-space:nowrap">sb_</code>. Lúc đó bạn bỏ lệnh <code style="white-space:nowrap">add-new-auth-keys.sh</code> đi, rồi dùng <code style="white-space:nowrap">ANON_KEY</code> với <code style="white-space:nowrap">SERVICE_ROLE_KEY</code> mới trong <code style="white-space:nowrap">.env</code>. Các bản này còn mở thêm cổng 8443, có bản mở cả 4000, và lệnh <code style="white-space:nowrap">sed</code> ở trên đóng luôn hai cổng đó.</p>
+<p>Mình mới thử mấy lệnh này trên file của ba bản cũ, chưa bật chúng lên chạy thật. Nếu server đang có khách, bạn thử trên một bản sao trước đã.</p>
 <h2 id="backup-roi-restore-thu">Backup rồi restore thử</h2>
-<p>Bản tự cài <a href="https://supabase.com/docs/guides/self-hosting">không có backup tự động</a>, nên bạn phải tự xuất dữ liệu ra. Lệnh nằm trong <a href="https://supabase.com/docs/guides/local-development/cli/getting-started">Supabase CLI</a>, còn địa chỉ database bạn ghép từ hai dòng trong <code>.env</code>:</p>
-<pre><code class="language-sh">DB_URL="postgresql://postgres.&lt;POOLER_TENANT_ID&gt;:&lt;POSTGRES_PASSWORD&gt;@127.0.0.1:5432/postgres"
+<p>Bản tự cài <a href="https://supabase.com/docs/guides/self-hosting">không có backup tự động</a>, nên bạn phải tự xuất dữ liệu ra. Lệnh nằm trong Supabase CLI, bạn cài nó ngay trên VPS bằng file <code style="white-space:nowrap">.deb</code> ở <a href="https://github.com/supabase/cli/releases">trang phát hành</a>, vì cổng database giờ chỉ mở trong máy đó.</p>
+<pre><code class="language-sh">umask 077
+v() { grep "^$1=" .env | head -1 | cut -d= -f2-; }
+DB_URL="postgresql://postgres.$(v POOLER_TENANT_ID):$(v POSTGRES_PASSWORD)@127.0.0.1:5432/postgres"
 
 supabase db dump --remote="$DB_URL" -f vai-tro.sql --role-only
 supabase db dump --remote="$DB_URL" -f cau-truc.sql
-supabase db dump --remote="$DB_URL" --data-only --use-copy -f du-lieu.sql</code></pre>
-<p>File <code>cau-truc.sql</code> không có dòng dữ liệu nào, nên ai chỉ chạy một lệnh đó mỗi đêm, tới lúc cần thì chỉ có một database rỗng. Dữ liệu nằm ở <code>du-lieu.sql</code>, kèm email, mật khẩu đã băm và phiên đăng nhập của user, nên bạn cất nó cho kỹ. Lần đầu chạy, CLI còn tải thêm một image Postgres khoảng 3 GB.</p>
-<h3 id="ba-file-do-van-thieu">Ba file đó vẫn thiếu</h3>
-<p>Ba lệnh trên bỏ qua những gì bạn tự thêm vào bảng của Auth và Storage. Mình thêm luật cho khách tải file riêng của họ lên, thêm một trigger tạo hồ sơ mỗi khi có user mới, rồi backup và restore sang một bộ trống.</p>
-<p>Restore không báo lỗi gì. Đơn hàng và user về đủ, Lan đăng nhập được bằng mật khẩu cũ. Nhưng Lan không mở được file của mình, không tải được file mới, còn người mới đăng ký không có hồ sơ. Luật và trigger đã mất mà không có dòng nào nhắc.</p>
-<p>Docs của Supabase <a href="https://supabase.com/docs/guides/self-hosting/restore-from-platform">có ghi chuyện này</a>, kèm lệnh lấy riêng phần thiếu:</p>
+supabase db dump --remote="$DB_URL" -f du-lieu.sql --data-only --use-copy</code></pre>
+<p>Ba dòng đầu lấy địa chỉ database từ <code style="white-space:nowrap">.env</code> và để chỉ mình bạn đọc được file backup. File <code style="white-space:nowrap">cau-truc.sql</code> không có dòng dữ liệu nào, nên ai chỉ chạy một lệnh đó mỗi đêm, tới lúc cần sẽ chỉ có một database rỗng. Dữ liệu nằm ở <code style="white-space:nowrap">du-lieu.sql</code>, có cả email, mật khẩu đã băm và phiên đăng nhập của user. Lần đầu chạy, CLI còn tải thêm một image Postgres khoảng 3 GB.</p>
+<h3 id="ba-file-do-van-chua-du">Ba file đó vẫn chưa đủ</h3>
+<p>Ba lệnh trên bỏ qua những gì bạn tự thêm vào bảng của Auth và Storage. Mình thêm policy để khách tải lên và mở file riêng của họ, thêm một trigger tạo hồ sơ mỗi khi có user mới, rồi backup và restore sang một máy mới cài.</p>
+<p>Restore chạy xong mà không báo lỗi gì. Đơn hàng với user về đủ, Lan đăng nhập được bằng mật khẩu cũ. Nhưng Lan không mở được file của mình, cũng không tải file mới lên được, còn người mới đăng ký thì không có hồ sơ. Vậy là policy với trigger đã mất mà không có dòng nào nhắc.</p>
+<p>Docs của Supabase <a href="https://supabase.com/docs/guides/self-hosting/restore-from-platform">có ghi chuyện này</a>, kèm lệnh để lấy riêng phần thiếu:</p>
 <pre><code class="language-sh">supabase db dump --remote="$DB_URL" -f auth_storage.sql --schema auth,storage
 awk -v RS= '
   /^CREATE (POLICY|OR REPLACE TRIGGER|CONSTRAINT TRIGGER) / &amp;&amp;
   !/EXECUTE FUNCTION "(auth|storage)"\./ { print $0 "\n" }
 ' auth_storage.sql &gt; custom.sql</code></pre>
-<p>App có cron job hay dùng Vault thì bạn lấy thêm theo <a href="https://supabase.com/docs/guides/platform/migrating-within-supabase/backup-restore">trang này</a>. Còn file người dùng tải lên nằm ngoài database, trong <code>volumes/storage</code>. Bạn gói bằng <code>tar</code> có cờ <code>--xattrs</code>, vì <code>scp</code> với <code>rsync -a</code> làm rơi mất loại file, ảnh PNG sẽ không còn được nhận là ảnh:</p>
-<pre><code class="language-sh">sudo tar --xattrs -cf storage.tar volumes/storage</code></pre>
-<p>Tất cả những thứ này cất ở một máy khác, vì VPS hỏng ổ là mất cả database lẫn backup:</p>
-<div class="table-scroll two-col" tabindex="0"><table><thead><tr><th scope="col">Cất gì</th><th scope="col">Thiếu nó</th></tr></thead><tbody><tr><td><code>vai-tro.sql</code>, <code>cau-truc.sql</code>, <code>du-lieu.sql</code></td><td>Mất bảng, dữ liệu và user</td></tr><tr><td><code>custom.sql</code></td><td>Khách không mở được file của mình</td></tr><tr><td><code>storage.tar</code></td><td>Mở file nào cũng lỗi</td></tr><tr><td><code>.env</code></td><td>App đang chạy phải đổi key</td></tr><tr><td><code>docker-compose.yml</code> đã sửa, <code>volumes/functions</code></td><td>Cổng database mở lại, mất code Edge Functions</td></tr></tbody></table></div>
-<h3 id="nap-lai-vao-bo-trong">Nạp lại vào bộ trống</h3>
-<p>Bạn dựng bộ trống ở một máy khác, đừng dựng trên server đang chạy. Hai bộ trùng tên container nên Docker thay luôn bộ cũ mà không hỏi câu nào. Mình thử rồi, app cũ chết ngay, may là dữ liệu còn nằm trong thư mục cũ nên bật lại được.</p>
-<p>Ở máy mới, bạn chép các file backup vào thư mục <code>supabase-project</code> rồi đứng ở đó mà chạy. <code>DB_URL</code> lúc này ghép từ <code>.env</code> của máy mới:</p>
-<pre><code class="language-sh">nap() { docker run --rm --network host -v "$PWD":/bk --entrypoint psql \
-  supabase/postgres:17.6.1.136 "$DB_URL" --single-transaction -v ON_ERROR_STOP=1 "$@"; }
+<p>Nếu app có cron job hay dùng Vault, bạn lấy thêm theo <a href="https://supabase.com/docs/guides/platform/migrating-within-supabase/backup-restore">trang này</a>, phần đó mình chưa thử restore.</p>
+<h3 id="goi-lai-roi-cat-o-may-khac">Gói lại rồi cất ở máy khác</h3>
+<p>File khách tải lên không nằm trong database mà nằm trong <code style="white-space:nowrap">volumes/storage</code>. Key nằm ở <code style="white-space:nowrap">.env</code>, còn mấy dòng đóng cổng nằm ở <code style="white-space:nowrap">docker-compose.yml</code>. Vậy nên cách gọn nhất là gói luôn cả thư mục, trừ thư mục dữ liệu thô của Postgres, vì phần đó đã có trong mấy file <code style="white-space:nowrap">.sql</code>:</p>
+<pre><code class="language-sh">sudo tar --xattrs --exclude=volumes/db/data -cf ~/supabase.tar .
+sudo chown "$USER" ~/supabase.tar</code></pre>
+<p>Cờ <code style="white-space:nowrap">--xattrs</code> giữ lại loại của từng file. Mình thử chép thư mục đó bằng <code style="white-space:nowrap">scp</code> với <code style="white-space:nowrap">rsync -a</code>, loại file mất hết, ảnh PNG không còn được nhận là ảnh nữa. Gói vào <code style="white-space:nowrap">tar</code> rồi, bạn chép đi bằng gì cũng được.</p>
+<p>Bạn đứng ở laptop hay một máy khác mà kéo nó về, vì để trên VPS, ổ hỏng là mất luôn cả backup:</p>
+<pre><code class="language-sh">scp user@ip-vps:supabase.tar .</code></pre>
+<p>Trong file này có mọi key và mật khẩu, nên bạn cất nó cho kỹ.</p>
+<h3 id="restore-o-may-moi">Restore ở máy mới</h3>
+<p>Bạn làm việc này ở một máy khác, đừng làm trên server đang chạy. Hai bản cài trùng tên container nên Docker sẽ thay luôn bản cũ mà không hỏi câu nào. Mình thử rồi, app cũ chết ngay, may là dữ liệu còn nằm trong thư mục cũ nên bật lại được.</p>
+<p>Máy mới chỉ cần có Docker và file <code style="white-space:nowrap">supabase.tar</code> ở thư mục home:</p>
+<pre><code class="language-sh">mkdir supabase-project &amp;&amp; cd supabase-project
+sudo tar --xattrs --xattrs-include='*' -xf ~/supabase.tar
+docker compose up -d --wait</code></pre>
+<p>Lúc này Supabase đã chạy với đúng key cũ, nhưng database còn trống. Bạn nạp dữ liệu vào:</p>
+<pre><code class="language-sh">v() { grep "^$1=" .env | head -1 | cut -d= -f2-; }
+DB_URL="postgresql://postgres.$(v POOLER_TENANT_ID):$(v POSTGRES_PASSWORD)@127.0.0.1:5432/postgres"
+
+nap() {
+  docker run --rm --network host -v "$PWD":/bk --entrypoint psql \
+    supabase/postgres:17.6.1.136 "$DB_URL" \
+    --single-transaction -v ON_ERROR_STOP=1 "$@"
+}
 
 nap -f /bk/vai-tro.sql -f /bk/cau-truc.sql \
   -c 'SET session_replication_role = replica' -f /bk/du-lieu.sql
-nap -f /bk/custom.sql
-sudo tar --xattrs --xattrs-include='*' -xf storage.tar</code></pre>
-<p>Làm đủ mấy bước này, Lan mở được file cũ, tải được file mới, và người mới đăng ký lại có hồ sơ.</p>
+nap -f /bk/custom.sql</code></pre>
+<p>Làm đủ mấy bước này thì Lan mở được file cũ, tải lên được file mới, người mới đăng ký lại có hồ sơ. App cũng không phải đổi key, vì <code style="white-space:nowrap">.env</code> cũ đã đi theo. Lúc chuyển thật, bạn trỏ tên miền về máy mới nữa là xong.</p>
 <h2 id="nang-ban">Nâng bản</h2>
-<p>Supabase ra một bộ bản mới khoảng mỗi tháng. Lệnh nâng <a href="https://supabase.com/docs/guides/self-hosting/updating">không backup giùm bạn</a>, nên làm xong phần trên rồi hãy chạy:</p>
+<p>Từ tháng 6 tới tháng 12/2026 Supabase ra 13 bản, tính ra hơn hai tuần một bản. Lệnh nâng <a href="https://supabase.com/docs/guides/self-hosting/updating">chỉ backup file cấu hình</a> chứ không backup database với file khách tải lên, nên bạn làm xong phần trên rồi hãy chạy:</p>
 <pre><code class="language-sh">sh update.sh --dry-run
 sh update.sh
 sh run.sh pull
 sh run.sh recreate</code></pre>
-<p>Dòng đầu chỉ cho xem file nào sẽ đổi. Bạn đọc thêm <a href="https://github.com/supabase/supabase/blob/master/docker/CHANGELOG.md">ghi chú phát hành</a>, vì có bản đổi cấu trúc database theo kiểu không lùi lại được, như 0.8.3. Mình mới chạy dòng đầu trên một server 0.8.6 giả lập, nó giữ được ba dòng cổng đã sửa. Ba dòng sau mình chưa chạy thật.</p>
+<p>Dòng đầu chỉ cho xem file nào sẽ đổi. Bạn đọc thêm <a href="https://github.com/supabase/supabase/blob/master/docker/CHANGELOG.md">ghi chú phát hành</a> nữa, vì có bản đổi cấu trúc database theo kiểu không lùi lại được, như 0.8.3. Mình mới chạy dòng đầu trên một server 0.8.6 giả lập, nó báo gộp được và không đụng tới ba dòng cổng đã sửa. Còn ba dòng sau thì mình chưa chạy thật.</p>
 <h2 id="co-nen-tu-cai-khong">Có nên tự cài không?</h2>
-<p>So với supabase.com, bản tự cài <a href="https://supabase.com/docs/guides/self-hosting">không có</a> backup tự động, không quay database về một thời điểm trong quá khứ được, và không có branching, tức là database riêng cho từng nhánh code. Một bộ chỉ chạy một project, nên hai app là hai VPS.</p>
-<p>Về tiền, gói Pro của Supabase <a href="https://supabase.com/pricing">từ 25 USD một tháng</a>. Bên VPS, lấy ví dụ <a href="https://azdigi.com/x-platinum-vps/">gói Tăng Tốc 5 của AZDIGI</a> có 8 GB RAM và 55 GB đĩa, giá 449.000đ một tháng khi trả trước 12 tháng, chưa VAT (xem ngày 02/01/2027).</p>
-<p>Mình sẽ tự cài khi dữ liệu không được để ở nước ngoài, hoặc khi đã có người quen trông server. Việc đều đặn là backup mỗi ngày, nâng bản mỗi tháng và canh ổ đĩa, vì riêng image đã gần 9 GB. Còn app nhỏ, ít người dùng thì gói Free của Supabase đỡ mệt hơn nhiều, miễn bạn chịu được chuyện project bị tạm dừng sau một tuần không hoạt động. Mình có <a href="/engineering/supabase-la-gi/">thử tạm dừng một project rồi bật lại</a> để xem app lỗi gì.</p>
-<p>Nếu bạn muốn máy ở Việt Nam mà không phải tự trông, Embra bên mình chạy sẵn Auth, REST, Storage và Realtime của Supabase cạnh database của app, và lo backup database. File tải lên chưa có backup, mỗi file tối đa 32 MB. Embra cũng chưa có Edge Functions, GraphQL, Vault, Studio, đăng nhập bằng SMS và pgvector, nên app cần mấy thứ đó thì tự cài hoặc ở lại Supabase. Bạn xem <a href="/bang-gia/">giá</a> và <a href="https://docs.embra.cloud/chuyen-nha/tu-supabase/">cách chuyển</a> trước khi quyết.</p>
+<p>So với gói trả phí của supabase.com, bản tự cài <a href="https://supabase.com/docs/guides/self-hosting">không có</a> backup tự động, không quay database về một thời điểm trong quá khứ được, và không có branching, tức là database riêng cho từng nhánh code. Một bản cài cũng chỉ chạy được một project.</p>
+<p>Về tiền, gói Pro của Supabase <a href="https://supabase.com/pricing">từ 25 USD một tháng</a>. Bên VPS, lấy ví dụ <a href="https://azdigi.com/x-platinum-vps/">gói Tăng Tốc 5 của AZDIGI</a> có 8 GB RAM và 55 GB đĩa, giá gốc 449.000đ một tháng khi trả trước 12 tháng, chưa VAT (mình xem ngày 02/01/2027).</p>
+<p>Mình sẽ tự cài khi dữ liệu không được để ở nước ngoài, hoặc khi đã có người quen trông server. Việc đều đặn là backup mỗi ngày, xem bản mới và canh ổ đĩa, vì riêng image đã gần 9 GB rồi.</p>
+<p>Còn app nhỏ, ít người dùng thì gói Free của Supabase đỡ mệt hơn nhiều. Có điều gói đó <a href="https://supabase.com/docs/guides/platform/backups">cũng không có backup tự động</a>, và project bị tạm dừng sau một tuần không hoạt động. Mình có <a href="/engineering/supabase-la-gi/">thử tạm dừng một project rồi bật lại</a> để xem app lỗi gì.</p>
+<p>Nếu bạn muốn máy ở Việt Nam mà không phải tự trông thì Embra bên mình chạy sẵn Auth, REST, Storage và Realtime của Supabase cạnh database của app, và lo luôn backup database. Riêng file khách tải lên <a href="https://docs.embra.cloud/huong-dan/luu-file/">chưa có backup</a>, mỗi file tối đa 32 MB. Embra cũng chưa có Edge Functions, GraphQL, Vault, Studio, đăng nhập bằng SMS và pgvector, nên app cần mấy thứ đó, bạn cứ tự cài hoặc ở lại Supabase. Bạn xem <a href="/bang-gia/">giá</a> và <a href="https://docs.embra.cloud/chuyen-nha/tu-supabase/">cách chuyển</a> trước khi quyết nhé.</p>
 <h2 id="cau-hoi-thuong-gap">Câu hỏi thường gặp</h2>
-<p><strong>Máy 2 GB RAM chạy được không?</strong> Không nên. Máy của mình chưa có ai dùng đã hết khoảng 1,6 GB, gần như không còn chỗ cho database.</p>
-<p><strong>Hai project trên một VPS được không?</strong> Với bộ file gốc là không, bộ sau sẽ thay bộ trước. Muốn chạy chung thì bạn phải tự đổi tên container và cổng, cách đó mình chưa thử.</p>
-<p><strong>Chuyển từ supabase.com về server của mình được không?</strong> Được, Supabase có <a href="https://supabase.com/docs/guides/self-hosting/restore-from-platform">hướng dẫn riêng</a>, dùng đúng mấy lệnh backup ở trên. Chiều này mình chưa thử.</p>
+<p><strong>Máy 2 GB RAM chạy được không?</strong> Không nên. Máy của mình chưa có ai dùng đã hết khoảng 1,6 GB, tới lúc có người vào gần như không còn chỗ.</p>
+<p><strong>Hai project trên một VPS được không?</strong> Với bộ file gốc là không, bản cài sau sẽ thay bản trước. Muốn chạy chung thì bạn phải tự đổi tên container và cổng, mà cách đó mình chưa thử.</p>
+<p><strong>Chuyển từ supabase.com về server của mình được không?</strong> Được, và Supabase có <a href="https://supabase.com/docs/guides/self-hosting/restore-from-platform">hướng dẫn riêng</a>. Các lệnh gần giống phần backup ở trên nhưng thêm vài bước, nên bạn theo đúng trang đó.</p>
 </article><section class="post-end" aria-label="Cuối bài"><div class="read-next"><h2>Đọc tiếp</h2><ul><li><a href="/engineering/supabase-la-gi/"><img class="rn-art" src="/engineering/art/supabase-la-gi.svg?v=20270105" width="640" height="360" alt="" loading="lazy">Supabase là gì? Gói free dùng được tới đâu</a></li><li><a href="/engineering/backup-postgresql/"><img class="rn-art" src="/engineering/art/backup-postgresql.svg?v=20270105" width="640" height="360" alt="" loading="lazy">Backup PostgreSQL: chưa restore thử thì chưa phải backup</a></li></ul></div><div class="author-box"><img src="/favicon.svg" alt="" width="40" height="40"><p><a href="/ve-embra/"><strong>Hoàng Xuân</strong></a><br>Founder của Embra. <a href="https://www.linkedin.com/in/hxuan190">LinkedIn</a> · <a href="https://github.com/hxuan190">GitHub</a></p></div><div class="cta-box"><p><strong>Chạy app có Postgres tại Việt Nam, Embra lo rehearsal migration, backup và restore.</strong></p><p><a class="btn" href="https://console.embra.cloud/">Bắt đầu</a> <a href="/bang-gia/">Bảng giá</a> · <a href="https://docs.embra.cloud/">Tài liệu</a></p></div></section></main><footer class="sf"><div class="sx sf-in"><div><a class="sb-brand" href="/" aria-label="Embra, trang chủ"><span class="sb-logo" aria-hidden="true"><svg viewBox="13.5 8 37 40" aria-hidden="true" focusable="false"><path fill="currentColor" d="M25.5 8L30.5 8L29.5 12L50.5 12L48.5 20L30.5 20L29.5 24L42.5 24L40.5 32L27.5 32L26.5 36L44.5 36L43.5 40L38.5 44L21.5 44L20.5 48L15.5 48L16.5 44L13.5 44L20.5 16L21.5 12L24.5 12Z"/></svg></span>Embra</a><p><a href="mailto:hello@embra.cloud">hello@embra.cloud</a></p></div><div><h3>Sản phẩm</h3><ul><li><a href="https://console.embra.cloud/">Đăng nhập</a></li><li><a href="/bang-gia/">Bảng giá</a></li><li><a href="/so-sanh/">So sánh</a></li><li><a href="https://status.embra.cloud/">Trạng thái</a></li></ul></div><div><h3>Tài nguyên</h3><ul><li><a href="https://docs.embra.cloud/">Tài liệu</a></li><li><a href="/engineering/">Engineering</a></li><li><a href="https://github.com/embra-labs/.github/blob/main/docs/changelog.md">Changelog</a></li><li><a href="/hoi-dap/">Hỏi đáp</a></li><li><a href="/llms.txt">llms.txt</a></li></ul></div><div><h3>Hỗ trợ</h3><ul><li><a href="https://github.com/embra-labs/.github/blob/main/SUPPORT.md">GitHub</a></li><li><a href="https://t.me/hxuan190">Telegram</a></li><li><a href="https://www.facebook.com/embracloud">Facebook</a></li></ul></div></div><div class="sx sf-legal"><span>© 2026 Embra.</span><span><a href="/terms/">Điều khoản</a> · <a href="/privacy/">Quyền riêng tư</a> · <a href="/chinh-sach-du-lieu.html">Dữ liệu cá nhân</a></span></div></footer><script src="/nav.js?v=20270102" defer></script></body></html>
