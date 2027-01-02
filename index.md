@@ -55,9 +55,9 @@ Bạn chịu trách nhiệm code và logic ứng dụng. Hoàng Xuân trực ti�
 
 ## Bắt đầu
 
-1. Đăng nhập [console](https://console.embra.cloud/) bằng GitHub; workspace dùng thử 14 ngày được tạo ngay.
+1. Đăng nhập [console](https://console.embra.cloud/) bằng GitHub; workspace miễn phí được tạo ngay, không cần thẻ.
 2. Deploy theo [Bắt đầu nhanh](https://docs.embra.cloud/bat-dau/bat-dau-nhanh/).
-3. Nạp tiền bằng VietQR trước khi hết dùng thử nếu muốn giữ app ([bảng giá](https://embra.cloud/bang-gia/)). Chưa từng nạp thì hết dùng thử app tạm dừng, dữ liệu giữ 30 ngày rồi bị xoá.
+3. Cần nhiều hơn [hạn mức miễn phí](https://embra.cloud/bang-gia/) thì nạp tiền bằng VietQR, workspace chuyển sang tính theo usage từ ngày nạp.
 
 PostgreSQL có backup offsite, trên object storage tại Hà Nội. File trong bucket chưa có backup. Giá theo usage: phí tài khoản 49.000đ, mỗi database production 79.000đ, RAM 260.000đ mỗi GiB dùng thật, nạp trước bằng VietQR ([bảng giá](https://embra.cloud/bang-gia/)). Máy chủ đặt tại TP.HCM.
 

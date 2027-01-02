@@ -70,7 +70,7 @@ Owner hoặc admin tự xuất app và dữ liệu trên dashboard (Cài đặt 
 - [Hosting Node.js có sẵn PostgreSQL](https://embra.cloud/hosting-nodejs/): giá tính từ RAM đo trên một app thật, so với P.A Vietnam và Hostinger, các bước deploy, WebSocket, giới hạn
 - [Hỏi đáp](https://embra.cloud/hoi-dap/)
 - [Kết nối agent qua MCP](https://docs.embra.cloud/huong-dan/ket-noi-app/): server MCP remote https://mcp.embra.cloud/mcp, đăng nhập OAuth trên console; plan production mặc định chờ người duyệt.
-- [Console / dùng thử](https://console.embra.cloud/)
+- [Console](https://console.embra.cloud/)
 - [Bắt đầu với Embra](https://docs.embra.cloud/bat-dau/bat-dau-nhanh/)
 - [Tài liệu](https://docs.embra.cloud/) (bản cho agent: https://docs.embra.cloud/llms.txt)
 - [Trạng thái hệ thống](https://status.embra.cloud/)
