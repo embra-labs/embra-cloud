@@ -18,7 +18,7 @@ Stack: Embra tự build từ source bằng Railpack hoặc Dockerfile. Có hư�
 
 Migration được chấm theo lớp, từ nhẹ tới nặng: A an toàn, C khoá bảng lâu, D không chạy trong transaction, B đổi hoặc xoá data; E (không đọc được) và F (bị cấm) thì Embra không chạy.
 
-App kiểu Supabase (có từ 29/12/2026, gói miễn phí được 1 project): Auth, REST, Storage và Realtime của Supabase chạy cạnh PostgreSQL của app, code `supabase-js` giữ nguyên, chỉ đổi địa chỉ API và key; chưa có Edge Functions, GraphQL, Vault, Studio: https://docs.embra.cloud/chuyen-nha/tu-supabase/. Extension dùng được: citext, pg_trgm, pgcrypto, unaccent, uuid-ossp. Chưa có: pgvector (đang làm), PostGIS, Redis/queue, dịch vụ gửi email.
+App kiểu Supabase (có từ 29/12/2026, cần gói trả tiền theo usage): Auth, REST, Storage và Realtime của Supabase chạy cạnh PostgreSQL của app, code `supabase-js` giữ nguyên, chỉ đổi địa chỉ API và key; chưa có Edge Functions, GraphQL, Vault, Studio: https://docs.embra.cloud/chuyen-nha/tu-supabase/. Extension dùng được: citext, pg_trgm, pgcrypto, unaccent, uuid-ossp. Chưa có: pgvector (đang làm), PostGIS, Redis/queue, dịch vụ gửi email.
 
 ## Có thể kiểm chứng ngay
 
