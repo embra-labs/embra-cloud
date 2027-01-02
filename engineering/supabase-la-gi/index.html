@@ -107,7 +107,7 @@ docker compose up -d --wait</code></pre>
 <p>Mình thử đăng ký một tài khoản thì lỗi ngay:</p>
 <pre><code class="language-log">Error sending confirmation email</code></pre>
 <p>Lý do là file cấu hình mẫu trỏ tới một server mail không có thật. Bạn phải điền thông tin SMTP của mình vào <code>.env</code> trước, không thì chẳng ai đăng ký được. Còn phần phân quyền thì chạy đúng như trên mạng: mình tạo hai khách, Lan chỉ thấy hai đơn của Lan, Minh chỉ thấy đơn của Minh, còn người chưa đăng nhập thì không thấy đơn nào.</p>
-<p>Còn nếu bạn cài lên VPS cho người khác dùng thì phải sửa thêm key mẫu, cổng database và HTTPS. Mình thử từng chỗ, rồi backup và restore thử, trong bài <a href="/engineering/supabase-self-host/">Supabase self-host trên VPS</a>.</p>
+<p>Nếu bạn cài lên VPS thì phải sửa thêm trước khi bật, vì bộ file này mở cổng database ra internet và <code>ufw</code> không chặn được. Mình ghi từng bước, kèm key mẫu, HTTPS và backup, trong bài <a href="/engineering/supabase-self-host/">Supabase self-host trên VPS</a>.</p>
 <p>Tự cài rồi thì backup, nâng bản và trông máy là việc của bạn, vì <a href="https://supabase.com/docs/guides/self-hosting">bản này không có phần backup mà Supabase lo giùm</a>, cũng không có branching. Để học, hoặc khi dữ liệu bắt buộc phải nằm trên máy của mình thì đáng làm. Còn chỉ vì muốn khỏi trả 25 USD thì bạn tính luôn cả công của mình vào đã.</p>
 <h2 id="khi-nao-thi-free-khong-con-hop">Khi nào thì Free không còn hợp?</h2>
 <ul>
